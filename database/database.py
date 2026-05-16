@@ -4,6 +4,7 @@ from pymongo import MongoClient
 from utils import *
 import bcrypt
 
+load_dotenv()
 MONGO_URI = os.getenv("MONGO_URI")
 
 try:

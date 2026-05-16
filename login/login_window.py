@@ -1,8 +1,8 @@
 import re
 import tkinter as tk
 from tkinter import messagebox
-from database import database
-from game import start_game
+import database.database as database
+from game.game import start_game
 
 root = tk.Tk()
 root.title("Login")
