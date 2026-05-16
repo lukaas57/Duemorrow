@@ -1,5 +1,6 @@
 import pygame
 from utils import *
+from game.entities.player import Player
 
 def start_game(username):
     pygame.init()
@@ -7,8 +8,10 @@ def start_game(username):
     clock = pygame.time.Clock()
     running = True
 
-    font = pygame.font.SysFont("Arial", 30, bold=True)
-    text_surface = font.render(f"Player: {username}", True, "white")
+    font = pygame.font.Font(resource_path("game/assets/fonts/PressStart2P.ttf"), 30)
+    text_surface = font.render(f"Player: {username}", False, "white")
+
+    player = Player()
 
     while running:
         for event in pygame.event.get():
@@ -18,8 +21,11 @@ def start_game(username):
         screen.fill("black")
         screen.blit(text_surface, (20,20))
 
+        player.update()
+        player.draw(screen)
+
         pygame.display.flip()
 
-        clock.tick(60)
+        clock.tick(FPS)
 
     pygame.quit()

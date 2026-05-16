@@ -1,11 +1,12 @@
-import entity
+import pygame.key
+from utils import *
+from game.entities import entity
 
 class Player(entity.Entity):
 
-    def __init__(self, x, y, nickname):
-        super().__init__(x,y)
+    def __init__(self, image="game/assets/placeholder.png", size=TILE_SIZE, x=WIDTH//2, y=HEIGHT//2, speed=10):
+        super().__init__(image, size, x, y, speed)
 
-        self.nickname = nickname
         self.inventory = []
 
 
@@ -13,6 +14,19 @@ class Player(entity.Entity):
         inv = []
         self.inventory = inv
 
-    # TODO: need to overwrite entity draw to draw nickname as well
-    def draw(self):
-        pass
+
+    def update(self):
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_UP]:
+            self.y -= self.speed
+
+        if keys[pygame.K_DOWN]:
+            self.y += self.speed
+
+        if keys[pygame.K_RIGHT]:
+            self.x += self.speed
+
+        if keys[pygame.K_LEFT]:
+            self.x -= self.speed
+

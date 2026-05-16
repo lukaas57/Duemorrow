@@ -4,11 +4,6 @@ from tkinter import messagebox
 from database import database
 from game.game import start_game
 
-root = tk.Tk()
-root.title("Login")
-root.geometry("300x250")
-root.resizable(False, False)
-
 components = []
 
 password2_entry = None
@@ -119,23 +114,30 @@ def draw_ui():
     else:
         draw_login()
 
+def show_login_window():
+    global username_entry, password_entry, var, root
 
-username_label = tk.Label(root, text="Username:")
-username_label.pack()
-username_entry = tk.Entry(root)
-username_entry.pack(padx=5,pady=5)
+    root = tk.Tk()
+    root.title("Login")
+    root.geometry("300x250")
+    root.resizable(False, False)
 
-password_label = tk.Label(root, text="Password:")
-password_label.pack()
-password_entry = tk.Entry(root, show="*")
-password_entry.pack(padx=5,pady=5)
+    username_label = tk.Label(root, text="Username:")
+    username_label.pack()
+    username_entry = tk.Entry(root)
+    username_entry.pack(padx=5,pady=5)
 
-var = tk.BooleanVar()
-register_checkbox = tk.Checkbutton(root, text="Register", variable=var, command=draw_ui)
-register_checkbox.pack(side="bottom", padx=5,pady=5)
+    password_label = tk.Label(root, text="Password:")
+    password_label.pack()
+    password_entry = tk.Entry(root, show="*")
+    password_entry.pack(padx=5,pady=5)
 
-draw_ui()
+    var = tk.BooleanVar()
+    register_checkbox = tk.Checkbutton(root, text="Register", variable=var, command=draw_ui)
+    register_checkbox.pack(side="bottom", padx=5,pady=5)
 
-root.mainloop()
+    draw_ui()
+
+    root.mainloop()
 
 

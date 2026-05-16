@@ -1,2 +1,14 @@
+import os
+import sys
+
 WIDTH = 800
 HEIGHT = 600
+FPS = 60
+TILE_SIZE = 64
+
+def resource_path(relative_path):
+    if hasattr(sys, '_MEIPASS'):
+        return os.path.join(sys._MEIPASS, relative_path)
+
+    project_base = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(project_base, relative_path)
