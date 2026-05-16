@@ -19,10 +19,12 @@ def start_game(username):
                 running = False
 
         screen.fill("black")
-        screen.blit(text_surface, (20,20))
 
         player.update()
         player.draw(screen)
+
+        screen.blit(text_surface, (20,20))
+
 
         pygame.display.flip()
 

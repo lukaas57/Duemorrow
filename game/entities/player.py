@@ -17,16 +17,22 @@ class Player(entity.Entity):
 
     def update(self):
         keys = pygame.key.get_pressed()
+        speed = self.speed
+
+        if (keys[pygame.K_DOWN] and (keys[pygame.K_RIGHT] or keys[pygame.K_LEFT])) or (
+                keys[pygame.K_UP] and (keys[pygame.K_RIGHT] or keys[pygame.K_LEFT])):
+            speed = self.speed * 0.7
+
 
         if keys[pygame.K_UP]:
-            self.y -= self.speed
+            self.y -= speed
 
         if keys[pygame.K_DOWN]:
-            self.y += self.speed
+            self.y += speed
 
         if keys[pygame.K_RIGHT]:
-            self.x += self.speed
+            self.x += speed
 
         if keys[pygame.K_LEFT]:
-            self.x -= self.speed
+            self.x -= speed
 
