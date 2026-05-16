@@ -1,7 +1,7 @@
 import re
 import tkinter as tk
 from tkinter import messagebox
-import database.database as database
+from database import database
 from game.game import start_game
 
 root = tk.Tk()

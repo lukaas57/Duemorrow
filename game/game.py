@@ -1,8 +1,9 @@
 import pygame
+from utils import *
 
 def start_game(username):
     pygame.init()
-    screen = pygame.display.set_mode((800, 600))
+    screen = pygame.display.set_mode((WIDTH, HEIGHT))
     clock = pygame.time.Clock()
     running = True
 
