@@ -1,9 +1,9 @@
 import os
 import sys
 
-WIDTH = 800
-HEIGHT = 600
-FPS = 60
+WIDTH = 1000
+HEIGHT = 720
+FPS = 75
 TILE_SIZE = 64
 
 def resource_path(relative_path):

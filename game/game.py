@@ -18,6 +18,8 @@ def start_game(username):
             if event.type == pygame.QUIT:
                 running = False
 
+            player.handle_event(event)
+
         screen.fill("black")
 
         player.update()

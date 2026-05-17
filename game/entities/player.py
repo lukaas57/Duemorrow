@@ -1,6 +1,7 @@
 import pygame.key
 from utils import *
 from game.entities import entity
+from game.effects import particle
 
 class Player(entity.Entity):
 
@@ -9,10 +10,23 @@ class Player(entity.Entity):
 
         self.inventory = []
 
+        self.slash_sound = pygame.mixer.Sound(resource_path("game/assets/sounds/slash.mp3"))
+        self.slash_frames = [pygame.transform.scale(pygame.image.load(resource_path(f"game/assets/textures/slash{i}.png")).convert_alpha(), (TILE_SIZE,TILE_SIZE*3)) for i in range(1,5)]
+        self.active_slash = None
+        self.facing_left = False
+
+
 
     def get_items(self):
         inv = []
         self.inventory = inv
+
+    def draw(self, screen):
+        super().draw(screen)
+        if self.active_slash and not self.active_slash.is_finished:
+            self.active_slash.draw(screen)
+
+
 
 
     def update(self):
@@ -32,7 +46,25 @@ class Player(entity.Entity):
 
         if keys[pygame.K_RIGHT]:
             self.x += speed
+            self.facing_left = False
 
         if keys[pygame.K_LEFT]:
             self.x -= speed
+            self.facing_left = True
+
+        if self.active_slash:
+            self.active_slash.update()
+
+            if self.active_slash.is_finished:
+                self.active_slash = None
+
+    def handle_event(self, event):
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                if self.active_slash is None:
+                    self.slash_sound.play()
+
+                    offset_x = -64 if self.facing_left else 64
+
+                    self.active_slash = particle.Particle(self.x + offset_x, self.y, self.slash_frames, flip_x=self.facing_left)
 
