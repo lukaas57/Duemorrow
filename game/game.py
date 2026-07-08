@@ -27,7 +27,6 @@ def start_game(username):
 
         screen.blit(text_surface, (20,20))
 
-
         pygame.display.flip()
 
         clock.tick(FPS)
