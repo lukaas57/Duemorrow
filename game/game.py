@@ -14,22 +14,22 @@ def start_game(username):
     player = Player()
 
     while running:
+        time = clock.tick(FPS)
+        dt = time / 1000.0
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-
             player.handle_event(event)
 
         screen.fill("black")
 
-        player.update()
+        player.update(dt)
         player.draw(screen)
 
         screen.blit(text_surface, (20,20))
 
-
         pygame.display.flip()
 
-        clock.tick(FPS)
 
     pygame.quit()
