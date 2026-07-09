@@ -1,3 +1,4 @@
+from game.components.combat import CombatComponent
 from game.components.movement import MovementComponent
 from game.components.sprite import SpriteComponent
 from game.components.stats import StatsComponent
@@ -9,14 +10,19 @@ class Player:
     def __init__(self):
         self.transform = TransformComponent(WIDTH//2,HEIGHT//2)
         self.stats = StatsComponent(100, 10)
-        self.movement = MovementComponent(self)
         self.sprite = SpriteComponent(self.transform)
+
+        self.movement = MovementComponent(self)
+        self.combat = CombatComponent(self)
 
     def draw(self, screen):
         self.sprite.draw(screen)
+        self.combat.draw(screen)
 
-    def update(self):
+    def update(self, dt):
         self.movement.update()
+        self.combat.update(dt)
 
     def handle_event(self, event):
         self.movement.handle_event(event)
+        self.combat.handle_event(event)

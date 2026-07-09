@@ -30,7 +30,6 @@ class MovementComponent:
 
     def update(self):
         keys = pygame.key.get_pressed()
-        direction = self.player.transform.direction
 
         dx = 0
         dy = 0
@@ -46,7 +45,7 @@ class MovementComponent:
 
 
         if self.input_stack:
-            direction = self.input_stack[-1]
+            self.player.transform.direction = self.input_stack[-1]
 
 
         if dx != 0 and dy != 0:
