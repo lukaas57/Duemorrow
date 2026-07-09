@@ -19,10 +19,18 @@ class SpriteComponent:
 
 
 class DirectionalSpriteComponent(SpriteComponent):
-    def __init__(self, transform, image_path="game/assets/placeholder.png"):
+    def __init__(self, transform, initial_image_path):
         self.transform = transform
-        self.image = None
+        self.current_path = None
+        self.sprites = {}
 
+        self.update_textures(initial_image_path)
+
+    def update_textures(self, image_path):
+        if self.current_path == image_path:
+            return
+
+        self.current_path = image_path
         raw_image = pygame.image.load(resource_path(image_path)).convert_alpha()
 
         raw_sprites = {
@@ -41,5 +49,35 @@ class DirectionalSpriteComponent(SpriteComponent):
 
     def draw(self, screen):
         direction = getattr(self.transform, "direction", "right")
-        image_to_draw = self.sprites.get(direction, self.image)
+        image_to_draw = self.sprites.get(direction, pygame.Surface((0, 0)))
         screen.blit(image_to_draw, (self.transform.x, self.transform.y))
+
+
+class AnimationComponent:
+    def __init__(self, image_paths, frame_duration=0.05, loop=False):
+        self.image_paths = image_paths
+        self.frame_duration = frame_duration
+        self.loop = loop
+
+        self.current_frame_index = 0
+        self.timer = 0.0
+        self.is_finished = False
+
+    def update(self, dt):
+        if self.is_finished:
+            return
+
+        self.timer += dt
+        if self.timer >= self.frame_duration:
+            self.timer = 0.0
+            self.current_frame_index += 1
+
+            if self.current_frame_index >= len(self.image_paths):
+                if self.loop:
+                    self.current_frame_index = 0
+                else:
+                    self.current_frame_index = len(self.image_paths) - 1
+                    self.is_finished = True
+
+    def get_current_path(self):
+        return self.image_paths[self.current_frame_index]
