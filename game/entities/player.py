@@ -8,7 +8,7 @@ from utils import *
 class Player:
 
     def __init__(self):
-        self.transform = TransformComponent(WIDTH//2,HEIGHT//2)
+        self.transform = TransformComponent(WIDTH//2 - TILE_SIZE//2,HEIGHT//2 - TILE_SIZE//2)
         self.stats = StatsComponent(100, 10)
         self.sprite = SpriteComponent(self.transform)
 
