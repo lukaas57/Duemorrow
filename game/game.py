@@ -1,4 +1,6 @@
 import pygame
+
+from game.entities.enemy import Enemy
 from utils import *
 from game.entities.player import Player
 
@@ -12,6 +14,7 @@ def start_game(username):
     text_surface = font.render(f"Player: {username}", False, "white")
 
     player = Player()
+    enemy = Enemy()
 
     while running:
         time = clock.tick(FPS)
@@ -26,6 +29,10 @@ def start_game(username):
 
         player.update(dt)
         player.draw(screen)
+
+        enemy.update()
+        enemy.draw(screen)
+
 
         screen.blit(text_surface, (20,20))
 

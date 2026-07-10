@@ -1,3 +1,5 @@
+from idlelib.colorizer import color_config
+
 from game.components.combat import CombatComponent
 from game.components.movement import MovementComponent
 from game.components.sprite import SpriteComponent
@@ -11,7 +13,7 @@ class Player:
     def __init__(self):
         self.transform = TransformComponent(WIDTH//2 - TILE_SIZE//2,HEIGHT//2 - TILE_SIZE//2)
         self.stats = StatsComponent(100, 10)
-        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
+        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color='green')
 
         self.sprite = SpriteComponent(self.transform)
 
