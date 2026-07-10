@@ -54,7 +54,7 @@ class MovementComponent:
 
 
         transform = self.player.transform
-        speed = self.player.stats.current_speed
+        speed = self.player.stats.current_speed.value
 
         transform.x += dx * speed
         transform.y += dy * speed
