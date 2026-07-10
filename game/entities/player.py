@@ -3,6 +3,7 @@ from game.components.movement import MovementComponent
 from game.components.sprite import SpriteComponent
 from game.components.stats import StatsComponent
 from game.components.transform import TransformComponent
+from game.components.ui.bar import BarComponent
 from utils import *
 
 class Player:
@@ -10,6 +11,8 @@ class Player:
     def __init__(self):
         self.transform = TransformComponent(WIDTH//2 - TILE_SIZE//2,HEIGHT//2 - TILE_SIZE//2)
         self.stats = StatsComponent(100, 10)
+        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
+
         self.sprite = SpriteComponent(self.transform)
 
         self.movement = MovementComponent(self)
@@ -17,6 +20,7 @@ class Player:
 
     def draw(self, screen):
         self.sprite.draw(screen)
+        self.hp_bar.draw(screen)
         self.combat.draw(screen)
 
     def update(self, dt):
