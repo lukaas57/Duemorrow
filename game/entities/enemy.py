@@ -8,7 +8,7 @@ from utils import *
 class Enemy:
     def __init__(self, x=200, y=200):
         self.transform = TransformComponent(x,y)
-        self.stats = StatsComponent(100, 7)
+        self.stats = StatsComponent(100, 7, 10)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
 
         self.sprite = SpriteComponent(self.transform)

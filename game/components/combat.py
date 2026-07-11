@@ -27,7 +27,7 @@ class CombatComponent:
         for entity in entities:
             if self.slash_transform:
                 if self.slash_transform.get_rect().colliderect(entity.transform.get_rect()):
-                    entity.stats.current_hp.value = max(0, entity.stats.current_hp.value - 10)
+                    entity.stats.current_hp.value = max(0, entity.stats.current_hp.value - self.entity.stats.damage.value)
 
     def start_attack(self):
         self.is_attacking = True
