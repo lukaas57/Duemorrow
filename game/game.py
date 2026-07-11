@@ -14,7 +14,10 @@ def start_game(username):
     text_surface = font.render(f"Player: {username}", False, "white")
 
     player = Player()
-    enemy = Enemy()
+    enemy1 = Enemy()
+    enemy2 = Enemy(x=400, y=200)
+
+    enemies = [enemy1, enemy2]
 
     while running:
         time = clock.tick(FPS)
@@ -23,15 +26,19 @@ def start_game(username):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-            player.handle_event(event)
+            player.handle_event(event, enemies)
 
         screen.fill("black")
 
         player.update(dt)
         player.draw(screen)
 
-        enemy.update()
-        enemy.draw(screen)
+        for enemy in enemies:
+            enemy.update()
+            enemy.draw(screen)
+
+            if enemy.stats.current_hp.value <= 0:
+                enemies.remove(enemy)
 
 
         screen.blit(text_surface, (20,20))

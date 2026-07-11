@@ -17,10 +17,17 @@ class CombatComponent:
 
         self.slash_frames = [f"game/assets/textures/slash{i}.png" for i in range(1, 5)]
 
-    def handle_event(self, event):
+    def handle_event(self, event, entities):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             if not self.is_attacking:
                 self.start_attack()
+                self.check_collison(entities)
+
+    def check_collison(self, entities):
+        for entity in entities:
+            if self.slash_transform:
+                if self.slash_transform.get_rect().colliderect(entity.transform.get_rect()):
+                    entity.stats.current_hp.value = max(0, entity.stats.current_hp.value - 10)
 
     def start_attack(self):
         self.is_attacking = True

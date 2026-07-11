@@ -29,6 +29,6 @@ class Player:
         self.movement.update()
         self.combat.update(dt)
 
-    def handle_event(self, event):
+    def handle_event(self, event, entities):
         self.movement.handle_event(event)
-        self.combat.handle_event(event)
+        self.combat.handle_event(event, entities)
