@@ -1,4 +1,8 @@
+import random
+
 import pygame.key
+
+from utils import TILE_SIZE
 
 
 class MovementComponent:
@@ -58,3 +62,30 @@ class MovementComponent:
 
         transform.x += dx * speed
         transform.y += dy * speed
+
+class AiMovementComponent:
+    def __init__(self, entity, following=None, following_distance=250):
+        self.entity = entity
+
+        self.timer = 0
+        self.direction_x = 0
+        self.direction_y = 0
+
+    def update(self):
+        if self.timer <= 0:
+            self.timer = random.randint(60, 180)
+            directions = [-1,0,1]
+
+            self.direction_x = random.choice(directions)
+            self.direction_y = random.choice(directions)
+
+        elif self.timer >= 0:
+            current_speed = self.entity.stats.current_speed.value
+
+            if self.direction_x != 0 and self.direction_y != 0:
+                current_speed = int(current_speed * 0.7)
+
+            self.entity.transform.x += self.direction_x * current_speed
+            self.entity.transform.y += self.direction_y * current_speed
+
+            self.timer -= 1

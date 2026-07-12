@@ -21,9 +21,9 @@ class CombatComponent:
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             if not self.is_attacking:
                 self.start_attack()
-                self.check_collison(entities)
+                self.check_collision(entities)
 
-    def check_collison(self, entities):
+    def check_collision(self, entities):
         for entity in entities:
             if self.slash_transform:
                 if self.slash_transform.get_rect().colliderect(entity.transform.get_rect()):

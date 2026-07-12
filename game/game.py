@@ -1,3 +1,5 @@
+import random
+
 import pygame
 
 from game.entities.enemy import Enemy
@@ -14,10 +16,13 @@ def start_game(username):
     text_surface = font.render(f"Player: {username}", False, "white")
 
     player = Player()
-    enemy1 = Enemy()
-    enemy2 = Enemy(x=400, y=200)
 
-    enemies = [enemy1, enemy2]
+    enemies = []
+    for i in range(5):
+        x = random.randint(0, 500)
+        y = random.randint(0, 500)
+        enemies.append(Enemy(x,y))
+
 
     while running:
         time = clock.tick(FPS)
