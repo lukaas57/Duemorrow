@@ -24,7 +24,7 @@ class Enemy:
         if self.combat_physics.is_being_knocked_back():
             return
 
-        # self.movement.update()
+        self.movement.update()
 
     def draw(self, screen):
         self.sprite.draw(screen)
