@@ -11,3 +11,7 @@ class StatsComponent:
         self.current_speed = Stat(speed)
 
         self.damage = Stat(damage)
+
+    def take_damage(self, attacker):
+        dmg = attacker.stats.damage.value
+        self.current_hp.value = max(0, self.current_hp.value - dmg)

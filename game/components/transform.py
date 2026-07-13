@@ -16,7 +16,7 @@ class TransformComponent:
         self.direction = direction
 
     def get_center(self):
-        return self.x + self.width / 2, self.y + self.height / 2
+        return self.x + self.width // 2, self.y + self.height // 2
 
     def get_distance(self, other_transform):
         ax, ay = self.get_center()
@@ -37,3 +37,19 @@ class TransformComponent:
             int(new_width),
             int(new_height)
         )
+
+    def check_collision(self, transform):
+        return self.get_rect().colliderect(transform.get_rect())
+
+    #TODO: maybe won't use this ever
+    def get_relative_side(self, transform):
+        a = self.get_center()
+        b = transform.get_center()
+
+        dx = b[0] - a[0]
+        dy = b[1] - a[1]
+
+        if abs(dx) > abs(dy):
+            return "right" if dx > 0 else "left"
+        else:
+            return "down" if dy > 0 else "up"

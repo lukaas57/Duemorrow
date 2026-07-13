@@ -1,4 +1,5 @@
 from game.components.movement import AiMovementComponent
+from game.components.physics import CombatPhysicsComponent
 from game.components.sprite import SpriteComponent
 from game.components.stats import StatsComponent
 from game.components.transform import TransformComponent
@@ -13,11 +14,17 @@ class Enemy:
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
 
         self.movement = AiMovementComponent(self)
+        self.combat_physics = CombatPhysicsComponent(self) #TODO: maybe make it part of CombatComponent and refactor it so it's more universal
 
         self.sprite = SpriteComponent(self.transform)
 
     def update(self):
-        self.movement.update()
+        self.combat_physics.update()
+
+        if self.combat_physics.is_being_knocked_back():
+            return
+
+        # self.movement.update()
 
     def draw(self, screen):
         self.sprite.draw(screen)

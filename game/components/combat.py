@@ -14,6 +14,7 @@ class CombatComponent:
         self.attack_direction = self.entity.transform.direction
 
         self.slash_sound = SoundComponent("game/assets/sounds/slash.mp3")
+        self.damage_sound = SoundComponent("game/assets/sounds/damage.mp3")
 
         self.slash_frames = [f"game/assets/textures/slash{i}.png" for i in range(1, 5)]
 
@@ -21,13 +22,16 @@ class CombatComponent:
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             if not self.is_attacking:
                 self.start_attack()
-                self.check_collision(entities)
 
-    def check_collision(self, entities):
-        for entity in entities:
-            if self.slash_transform:
-                if self.slash_transform.get_rect().colliderect(entity.transform.get_rect()):
-                    entity.stats.current_hp.value = max(0, entity.stats.current_hp.value - self.entity.stats.damage.value)
+                if self.slash_transform:
+                    for entity in entities:
+                        if entity == self.entity:
+                            continue
+
+                        if self.slash_transform.check_collision(entity.transform):
+                            entity.stats.take_damage(self.entity)
+                            self.damage_sound.play()
+                            entity.combat_physics.apply_knockback(self.entity.transform)
 
     def start_attack(self):
         self.is_attacking = True
