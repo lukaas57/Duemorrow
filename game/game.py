@@ -21,7 +21,7 @@ def start_game(username):
     for i in range(5):
         x = random.randint(0, 500)
         y = random.randint(0, 500)
-        enemies.append(Enemy(x,y))
+        enemies.append(Enemy(x,y, target=player))
 
 
     while running:

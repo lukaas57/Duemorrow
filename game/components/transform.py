@@ -22,7 +22,7 @@ class TransformComponent:
         ax, ay = self.get_center()
         bx, by = other_transform.get_center()
 
-        return math.sqrt((ax - bx) ** 2 + (ay - by) ** 2)
+        return int(math.sqrt((ax - bx) ** 2 + (ay - by) ** 2))
 
     def get_rect(self, scale=1.0):
         new_width = self.width * scale

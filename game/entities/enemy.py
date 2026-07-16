@@ -8,12 +8,12 @@ from utils import *
 
 
 class Enemy:
-    def __init__(self, x=200, y=200):
+    def __init__(self, x=200, y=200, target=None):
         self.transform = TransformComponent(x,y)
         self.stats = StatsComponent(100, 5, 10)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
 
-        self.movement = AiMovementComponent(self)
+        self.movement = AiMovementComponent(self, target)
         self.combat_physics = CombatPhysicsComponent(self) #TODO: maybe make it part of CombatComponent and refactor it so it's more universal
 
         self.sprite = SpriteComponent(self.transform)
