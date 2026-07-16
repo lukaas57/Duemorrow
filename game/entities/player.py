@@ -15,7 +15,7 @@ class Player:
         self.stats = StatsComponent(100, 7, 20)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color='green')
 
-        self.sprite = SpriteComponent(self.transform)
+        self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/player.png")
 
         self.movement = MovementComponent(self)
         self.combat = CombatComponent(self)

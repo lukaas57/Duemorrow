@@ -16,7 +16,7 @@ class CombatComponent:
         self.slash_sound = SoundComponent("game/assets/sounds/slash.mp3")
         self.damage_sound = SoundComponent("game/assets/sounds/damage.mp3")
 
-        self.slash_frames = [f"game/assets/textures/slash{i}.png" for i in range(1, 5)]
+        self.slash_frames = [f"game/assets/textures/slash/slash{i}.png" for i in range(1, 5)]
 
     def handle_event(self, event, entities):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:

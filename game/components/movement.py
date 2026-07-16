@@ -64,7 +64,7 @@ class MovementComponent:
         transform.y += dy * speed
 
 class AiMovementComponent:
-    def __init__(self, entity, target=None, following_distance=250):
+    def __init__(self, entity, target=None, following_distance=300):
         self.entity = entity
 
         self.timer = 0
