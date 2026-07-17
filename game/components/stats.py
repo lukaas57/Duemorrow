@@ -1,26 +1,27 @@
 from game.components.sound import SoundComponent
 
 
-class Stat:
+class Value:
     def __init__(self, value):
         self.value = value
 
+
 class StatsComponent:
-    def __init__(self, hp, speed, damage):
-        self.max_hp = Stat(hp)
-        self.current_hp = Stat(hp)
+    def __init__(self, hp: Value, speed: Value, damage: Value):
+        self.max_hp = Value(hp)
+        self.current_hp = Value(hp)
 
-        self.base_speed = Stat(speed)
-        self.current_speed = Stat(speed)
+        self.base_speed = Value(speed)
+        self.current_speed = Value(speed)
 
-        self.damage = Stat(damage)
+        self.damage = Value(damage)
 
         self.is_dead = False
         self.death_timer = 40
 
         self.death_sound = SoundComponent("game/assets/sounds/death.mp3")
 
-    def take_damage(self, attacker):
+    def take_damage(self, attacker) -> None:
         if self.is_dead:
             return
 
@@ -31,6 +32,6 @@ class StatsComponent:
             self.is_dead = True
             self.death_sound.play()
 
-    def update(self):
+    def update(self) -> None:
         if self.is_dead and self.death_timer > 0:
             self.death_timer -= 1

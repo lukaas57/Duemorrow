@@ -3,7 +3,7 @@ from utils import resource_path
 
 
 class SpriteComponent:
-    def __init__(self, transform, image_path="game/assets/placeholder.png"):
+    def __init__(self, transform, image_path="game/assets/textures/placeholder.png"):
         self.transform = transform
         self.image = None
         self.set_image(image_path)

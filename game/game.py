@@ -46,7 +46,7 @@ def start_game(username):
                 enemies.remove(enemy)
 
 
-        screen.blit(text_surface, (20,20))
+        screen.blit(text_surface, (20,620))
 
         pygame.display.flip()
 
