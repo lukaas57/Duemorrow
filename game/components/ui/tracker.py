@@ -36,7 +36,8 @@ class StatsTrackerComponent:
         stats_data = [
             (self.stats.current_hp, "game/assets/textures/icons/heart.png"),
             (self.stats.damage, "game/assets/textures/icons/damage.png"),
-            (self.stats.current_speed, "game/assets/textures/icons/speed.png")
+            (self.stats.current_speed, "game/assets/textures/icons/speed.png"),
+            (self.stats.coins, "game/assets/textures/icons/coin.png")
         ]
 
         current_y = y
