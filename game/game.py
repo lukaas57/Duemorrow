@@ -42,7 +42,7 @@ def start_game(username):
             enemy.update()
             enemy.draw(screen)
 
-            if enemy.stats.current_hp.value <= 0:
+            if enemy.stats.death_timer <= 0:
                 enemies.remove(enemy)
 
 

@@ -17,8 +17,19 @@ class Enemy:
         self.combat_physics = CombatPhysicsComponent(self) #TODO: maybe make it part of CombatComponent and refactor it so it's more universal
 
         self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/zombie.png")
+        self.death_visual_set = False
 
     def update(self):
+        self.stats.update()
+
+        if self.stats.is_dead:
+            if not self.death_visual_set:
+                self.sprite.set_image("game/assets/textures/entities/zombie_dead.png")
+                self.death_visual_set = True
+
+            self.combat_physics.update()
+            return
+
         self.combat_physics.update()
 
         if self.combat_physics.is_being_knocked_back():
@@ -28,4 +39,5 @@ class Enemy:
 
     def draw(self, screen):
         self.sprite.draw(screen)
-        self.hp_bar.draw(screen)
+        if not self.stats.is_dead:
+            self.hp_bar.draw(screen)
