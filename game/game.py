@@ -2,6 +2,7 @@ import random
 
 import pygame
 
+from game.components.ui.tracker import StatsTrackerComponent
 from game.entities.enemy import Enemy
 from utils import *
 from game.entities.player import Player
@@ -16,6 +17,7 @@ def start_game(username):
     text_surface = font.render(f"Player: {username}", False, "white")
 
     player = Player()
+    ui_stats = StatsTrackerComponent(player.stats)
 
     enemies = []
     for i in range(5):
@@ -45,8 +47,10 @@ def start_game(username):
             if enemy.stats.death_timer <= 0:
                 enemies.remove(enemy)
 
+        ui_stats.update()
+        ui_stats.draw(screen)
 
-        screen.blit(text_surface, (20,620))
+        screen.blit(text_surface, (20,670))
 
         pygame.display.flip()
 

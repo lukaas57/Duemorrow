@@ -1,7 +1,7 @@
 from pygame import Surface
 
 from game.components.sprite import SpriteComponent
-from game.components.stats import Value
+from game.components.stats import Value, StatsComponent
 from game.components.transform import TransformComponent
 from game.components.ui.text import TextComponent
 from utils import TILE_SIZE
@@ -9,10 +9,10 @@ from utils import TILE_SIZE
 
 class ValueTrackerComponent:
 
-    def __init__(self, x: int, y: int, value: Value, image_path: str, size=24, spacing=8):
+    def __init__(self, x: int, y: int, value: Value, image_path="game/assets/textures/placeholder.png", size=24, spacing=8):
         self.value = value
 
-        self.transform = TransformComponent(x, y, width=TILE_SIZE//2, height=TILE_SIZE//2)
+        self.transform = TransformComponent(x, y, width=TILE_SIZE // 2, height=TILE_SIZE // 2)
         self.sprite = SpriteComponent(self.transform, image_path=image_path)
 
         text_x = self.transform.x + self.transform.width + spacing
@@ -26,3 +26,33 @@ class ValueTrackerComponent:
     def draw(self, screen: Surface) -> None:
         self.sprite.draw(screen)
         self.text.draw(screen)
+
+
+class StatsTrackerComponent:
+    def __init__(self, stats: StatsComponent, x=20, y=20, spacing=8):
+        self.stats = stats
+        self.trackers = []
+
+        stats_data = [
+            (self.stats.current_hp, "game/assets/textures/icons/heart.png"),
+            (self.stats.damage, "game/assets/textures/icons/damage.png"),
+            (self.stats.current_speed, "game/assets/textures/icons/speed.png")
+        ]
+
+        current_y = y
+        for value, icon_path in stats_data:
+            if icon_path:
+                tracker = ValueTrackerComponent(x, current_y, value, icon_path)
+            else:
+                tracker = ValueTrackerComponent(x, current_y, value)
+            self.trackers.append(tracker)
+
+            current_y += tracker.transform.height + spacing
+
+    def update(self) -> None:
+        for tracker in self.trackers:
+            tracker.update()
+
+    def draw(self, screen: Surface) -> None:
+        for tracker in self.trackers:
+            tracker.draw(screen)
