@@ -7,14 +7,21 @@ class Value:
 
 
 class StatsComponent:
-    def __init__(self, hp: Value, speed: Value, damage: Value, coins=0):
+    def __init__(self, hp: Value, speed: Value, damage: Value, energy=0, armor=0, xp=0, coins=0):
         self.max_hp = Value(hp)
         self.current_hp = Value(hp)
+
+        self.xp = Value(xp)
+
+        self.max_energy = Value(energy)
+        self.current_energy = Value(energy)
 
         self.base_speed = Value(speed)
         self.current_speed = Value(speed)
 
         self.damage = Value(damage)
+
+        self.armor = Value(armor)
 
         self.coins = Value(coins)
 

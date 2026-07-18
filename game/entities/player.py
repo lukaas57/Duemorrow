@@ -23,8 +23,8 @@ class Player:
 
     def draw(self, screen):
         self.sprite.draw(screen)
-        self.hp_bar.draw(screen)
         self.combat.draw(screen)
+        self.hp_bar.draw(screen)
 
     def update(self, dt):
         self.movement.update()
