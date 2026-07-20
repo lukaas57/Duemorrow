@@ -25,6 +25,8 @@ def start_game(username):
         y = random.randint(0, 500)
         enemies.append(Enemy(x,y, target=player))
 
+    resource_drops = []
+
 
     while running:
         time = clock.tick(FPS)
@@ -40,12 +42,20 @@ def start_game(username):
         player.update(dt)
         player.draw(screen)
 
-        for enemy in enemies:
+        for enemy in enemies[:]:
             enemy.update()
             enemy.draw(screen)
 
             if enemy.stats.death_timer <= 0:
+                resource_drops.extend(enemy.drop_resources())
                 enemies.remove(enemy)
+
+        for resource in resource_drops[:]:
+            resource.update(player)
+            resource.draw(screen)
+
+            if resource.collected:
+                resource_drops.remove(resource)
 
         ui_stats.update()
         ui_stats.draw(screen)

@@ -30,6 +30,18 @@ class StatsComponent:
 
         self.death_sound = SoundComponent("game/assets/sounds/death.mp3")
 
+    def add_xp(self, value: int) -> None:
+        self.xp.value += value
+
+    def heal(self, value: int):
+        self.current_hp.value = min(self.current_hp.value + value, self.max_hp.value)
+
+    def add_coins(self, value: int):
+        self.coins.value += value
+
+    def restore_energy(self, value: int):
+        self.current_energy.value = min(self.current_energy.value + value, self.max_energy.value)
+
     def take_damage(self, attacker) -> None:
         if self.is_dead:
             return

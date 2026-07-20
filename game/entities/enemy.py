@@ -1,3 +1,6 @@
+import random
+
+from game.collectibles.resource import ResourceDrop
 from game.components.movement import AiMovementComponent
 from game.components.physics import CombatPhysicsComponent
 from game.components.sprite import SpriteComponent
@@ -18,6 +21,15 @@ class Enemy:
 
         self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/zombie.png")
         self.death_visual_set = False
+
+    def drop_resources(self) -> list[ResourceDrop]:
+        coin_count = random.randint(1,3)
+
+        resources = [
+            ResourceDrop(self.transform, coin_count, "coin"),
+            ResourceDrop(self.transform, 5, "xp"),
+        ]
+        return resources
 
     def update(self):
         self.stats.update()

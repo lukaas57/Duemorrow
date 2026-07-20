@@ -1,0 +1,51 @@
+import random
+
+from pygame import Surface
+
+from game.components.sprite import SpriteComponent
+from game.components.transform import TransformComponent
+from game.components.ui.tracker import Value
+from game.entities.player import Player
+from utils import TILE_SIZE, PIXEL_SIZE
+
+
+class ResourceDrop:
+    def __init__(self, transform: TransformComponent, value: int, resource_type: str):
+        offset_x = random.randint(-5,5)
+        offset_y = random.randint(-5,5)
+
+
+        # TODO: Rename images so it matches the type
+        # "xp", "coin", "energy", "hp"
+        self.resource_type = resource_type
+
+        self.transform = TransformComponent(transform.x + offset_x * PIXEL_SIZE,transform.y + offset_y * PIXEL_SIZE, width=TILE_SIZE//2, height=TILE_SIZE//2)
+        self.sprite = SpriteComponent(self.transform, image_path=f"game/assets/textures/icons/{self.resource_type}.png")
+        self.value = value
+
+
+        self.collected = False
+
+    def add_resource(self, player: Player) -> None:
+        match self.resource_type:
+            case "xp":
+                player.stats.add_xp(self.value)
+            case "coin":
+                player.stats.add_coins(self.value)
+            case "energy":
+                player.stats.restore_energy(self.value)
+            case "hp":
+                player.stats.heal(self.value)
+            case _:
+                print("Unknown type of resource")
+
+    def update(self, player: Player) -> None:
+        if self.collected:
+            return
+
+        if self.transform.check_collision(player.transform):
+            self.add_resource(player)
+            self.collected = True
+
+    def draw(self, screen: Surface) -> None:
+        self.sprite.draw(screen)

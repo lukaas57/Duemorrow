@@ -5,6 +5,7 @@ WIDTH = 1000
 HEIGHT = 720
 FPS = 75
 TILE_SIZE = 64
+PIXEL_SIZE = TILE_SIZE // 8
 
 def resource_path(relative_path):
     if hasattr(sys, '_MEIPASS'):
