@@ -42,6 +42,13 @@ def start_game(username):
         player.update(dt)
         player.draw(screen)
 
+        for resource in resource_drops[:]:
+            resource.update(player)
+            resource.draw(screen)
+
+            if resource.collected:
+                resource_drops.remove(resource)
+
         for enemy in enemies[:]:
             enemy.update()
             enemy.draw(screen)
@@ -49,13 +56,6 @@ def start_game(username):
             if enemy.stats.death_timer <= 0:
                 resource_drops.extend(enemy.drop_resources())
                 enemies.remove(enemy)
-
-        for resource in resource_drops[:]:
-            resource.update(player)
-            resource.draw(screen)
-
-            if resource.collected:
-                resource_drops.remove(resource)
 
         ui_stats.update()
         ui_stats.draw(screen)

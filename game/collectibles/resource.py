@@ -2,6 +2,7 @@ import random
 
 from pygame import Surface
 
+from game.components.sound import SoundComponent
 from game.components.sprite import SpriteComponent
 from game.components.transform import TransformComponent
 from game.components.ui.tracker import Value
@@ -19,10 +20,11 @@ class ResourceDrop:
         # "xp", "coin", "energy", "hp"
         self.resource_type = resource_type
 
-        self.transform = TransformComponent(transform.x + offset_x * PIXEL_SIZE,transform.y + offset_y * PIXEL_SIZE, width=TILE_SIZE//2, height=TILE_SIZE//2)
+        self.transform = TransformComponent(transform.x + offset_x * PIXEL_SIZE,transform.y + offset_y * PIXEL_SIZE , width=TILE_SIZE//2, height=TILE_SIZE//2)
         self.sprite = SpriteComponent(self.transform, image_path=f"game/assets/textures/icons/{self.resource_type}.png")
         self.value = value
 
+        self.sound = SoundComponent("game/assets/sounds/collect3.mp3")
 
         self.collected = False
 
@@ -46,6 +48,7 @@ class ResourceDrop:
         if self.transform.check_collision(player.transform):
             self.add_resource(player)
             self.collected = True
+            self.sound.play()
 
     def draw(self, screen: Surface) -> None:
         self.sprite.draw(screen)
