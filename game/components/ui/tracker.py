@@ -40,7 +40,7 @@ class StatsTrackerComponent:
             (self.stats.coins, "game/assets/textures/icons/coin.png"),
 
             (self.stats.damage, "game/assets/textures/icons/damage.png"),
-            (self.stats.armor, "game/assets/textures/icons/armor.png"),
+            (self.stats.defense, "game/assets/textures/icons/defense.png"),
             (self.stats.current_speed, "game/assets/textures/icons/speed.png")
         ]
 
