@@ -40,14 +40,17 @@ class ResourceDrop:
             case _:
                 print("Unknown type of resource")
 
+    def collect(self, player: Player) -> None:
+        self.add_resource(player)
+        self.collected = True
+        self.sound.play()
+
     def update(self, player: Player) -> None:
         if self.collected:
             return
 
         if self.transform.check_collision(player.transform):
-            self.add_resource(player)
-            self.collected = True
-            self.sound.play()
+            self.collect(player)
 
     def draw(self, screen: Surface) -> None:
         self.sprite.draw(screen)
