@@ -2,7 +2,29 @@ import random
 
 import pygame.key
 
+from game.components.transform import TransformComponent
 from utils import TILE_SIZE
+
+
+def follow_target(self_transform: TransformComponent, target_transform: TransformComponent, self_speed: int | float):
+    dx = target_transform.x - self_transform.x
+    dy = target_transform.y - self_transform.y
+
+    direction_x = 1 if dx > 0 else (-1 if dx < 0 else 0)
+    direction_y = 1 if dy > 0 else (-1 if dy < 0 else 0)
+
+    if direction_x != 0 and direction_y != 0:
+        self_speed = int(self_speed * 0.7)
+
+    if abs(dx) < self_speed:
+        self_transform.x = target_transform.x
+    else:
+        self_transform.x += direction_x * self_speed
+
+    if abs(dy) < self_speed:
+        self_transform.y = target_transform.y
+    else:
+        self_transform.y += direction_y * self_speed
 
 
 class MovementComponent:
@@ -47,21 +69,19 @@ class MovementComponent:
         if keys[pygame.K_DOWN]:
             dy += 1
 
-
         if self.input_stack:
             self.player.transform.direction = self.input_stack[-1]
-
 
         if dx != 0 and dy != 0:
             dx *= 0.7
             dy *= 0.7
-
 
         transform = self.player.transform
         speed = self.player.stats.current_speed.value
 
         transform.x += dx * speed
         transform.y += dy * speed
+
 
 class AiMovementComponent:
     def __init__(self, entity, target=None, following_distance=300):
@@ -77,15 +97,14 @@ class AiMovementComponent:
     def update(self):
         if self.target:
             if self.entity.transform.get_distance(self.target.transform) <= self.following_distance:
-                self.follow_target()
+                follow_target(self.entity.transform, self.target.transform, self.entity.stats.current_speed.value)
                 return
         self.random_movement()
-
 
     def random_movement(self):
         if self.timer <= 0:
             self.timer = random.randint(60, 180)
-            directions = [-1,0,1]
+            directions = [-1, 0, 1]
 
             self.direction_x = random.choice(directions)
             self.direction_y = random.choice(directions)
@@ -100,28 +119,3 @@ class AiMovementComponent:
             self.entity.transform.y += self.direction_y * current_speed
 
             self.timer -= 1
-
-    def follow_target(self):
-        target_transform = self.target.transform
-        self_transform = self.entity.transform
-
-        self_speed = self.entity.stats.current_speed.value
-
-        dx = target_transform.x - self_transform.x
-        dy = target_transform.y - self_transform.y
-
-        direction_x = 1 if dx > 0 else (-1 if dx < 0 else 0)
-        direction_y = 1 if dy > 0 else (-1 if dy < 0 else 0)
-
-        if direction_x != 0 and direction_y != 0:
-            self_speed *= 0.7
-
-        if abs(dx) < self_speed:
-            self_transform.x = target_transform.x
-        else:
-            self_transform.x += direction_x * self_speed
-
-        if abs(dy) < self_speed:
-            self_transform.y = target_transform.y
-        else:
-            self_transform.y += direction_y * self_speed

@@ -2,6 +2,7 @@ import random
 
 from pygame import Surface
 
+from game.components.movement import follow_target
 from game.components.sound import SoundComponent
 from game.components.sprite import SpriteComponent
 from game.components.transform import TransformComponent
@@ -27,6 +28,9 @@ class ResourceDrop:
 
         self.collected = False
 
+        self.magnet_strength = 2
+        self.magnet_distance = 150
+
     def add_resource(self, player: Player) -> None:
         match self.resource_type:
             case "xp":
@@ -48,6 +52,12 @@ class ResourceDrop:
     def update(self, player: Player) -> None:
         if self.collected:
             return
+
+        if player.transform.get_distance(self.transform) <= self.magnet_distance:
+            follow_target(self.transform, player.transform, self.magnet_strength)
+            self.magnet_strength *= 1.05
+        else:
+            self.magnet_strength = 2
 
         if self.transform.check_collision(player.transform):
             self.collect(player)
