@@ -16,7 +16,6 @@ class ResourceDrop:
         offset_y = random.randint(-5,5)
 
 
-        # TODO: Rename images so it matches the type
         # "xp", "coin", "energy", "hp"
         self.resource_type = resource_type
 
