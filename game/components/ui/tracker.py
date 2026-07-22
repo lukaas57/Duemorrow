@@ -18,10 +18,10 @@ class ValueTrackerComponent:
         text_x = self.transform.x + self.transform.width + spacing
         text_y = self.transform.get_center()[1] - (size // 2)
 
-        self.text = TextComponent(text_x, text_y, str(self.value.value), size=size)
+        self.text = TextComponent(text_x, text_y, str(int(self.value.value)), size=size)
 
     def update(self) -> None:
-        self.text.set_text(str(self.value.value))
+        self.text.set_text(str(int(self.value.value)))
 
     def draw(self, screen: Surface) -> None:
         self.sprite.draw(screen)

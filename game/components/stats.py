@@ -7,7 +7,7 @@ class Value:
 
 
 class StatsComponent:
-    def __init__(self, hp: Value, speed: Value, damage: Value, energy=0, defense=0, xp=0, coins=0):
+    def __init__(self, hp: int, speed: int, damage: int, energy=0, defense=0, xp=0, coins=0):
         self.max_hp = Value(hp)
         self.current_hp = Value(hp)
 
@@ -15,6 +15,7 @@ class StatsComponent:
 
         self.max_energy = Value(energy)
         self.current_energy = Value(energy)
+        self.energy_regen = 0.02
 
         self.base_speed = Value(speed)
         self.current_speed = Value(speed)
@@ -33,14 +34,25 @@ class StatsComponent:
     def add_xp(self, value: int) -> None:
         self.xp.value += value
 
-    def heal(self, value: int):
+    def heal(self, value: int) -> None:
         self.current_hp.value = min(self.current_hp.value + value, self.max_hp.value)
 
-    def add_coins(self, value: int):
+    def add_coins(self, value: int) -> None:
         self.coins.value += value
 
-    def restore_energy(self, value: int):
+    def add_energy(self, value: int) -> None:
         self.current_energy.value = min(self.current_energy.value + value, self.max_energy.value)
+
+    def restore_energy(self) -> None:
+        if self.max_energy.value != 0 and self.max_energy.value != self.current_energy.value:
+            self.current_energy.value = min(self.current_energy.value + self.energy_regen, self.max_energy.value)
+
+    def use_energy(self, value: int) -> bool:
+        if self.current_energy.value - value < 0:
+            return False
+
+        self.current_energy.value -= value
+        return True
 
     def take_damage(self, attacker) -> None:
         if self.is_dead:
@@ -56,3 +68,5 @@ class StatsComponent:
     def update(self) -> None:
         if self.is_dead and self.death_timer > 0:
             self.death_timer -= 1
+
+        self.restore_energy()

@@ -38,7 +38,7 @@ class ResourceDrop:
             case "coin":
                 player.stats.add_coins(self.value)
             case "energy":
-                player.stats.restore_energy(self.value)
+                player.stats.add_energy(self.value)
             case "hp":
                 player.stats.heal(self.value)
             case _:

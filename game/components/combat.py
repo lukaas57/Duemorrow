@@ -20,7 +20,7 @@ class CombatComponent:
 
     def handle_event(self, event, entities):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            if not self.is_attacking:
+            if not self.is_attacking and self.entity.stats.use_energy(2):
                 self.start_attack()
 
                 if self.slash_transform:
