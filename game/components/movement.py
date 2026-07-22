@@ -96,7 +96,7 @@ class AiMovementComponent:
 
     def update(self):
         if self.target:
-            if self.entity.transform.get_distance(self.target.transform) <= self.following_distance:
+            if self.entity.transform.get_distance(self.target.transform) <= self.following_distance and not self.target.stats.is_dead:
                 follow_target(self.entity.transform, self.target.transform, self.entity.stats.current_speed.value)
                 return
         self.random_movement()

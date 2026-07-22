@@ -21,16 +21,28 @@ class Player:
         self.movement = MovementComponent(self)
         self.combat = CombatComponent(self)
 
+        self.death_visual_set = False
+
     def draw(self, screen):
         self.sprite.draw(screen)
         self.combat.draw(screen)
-        self.hp_bar.draw(screen)
+        if not self.stats.is_dead:
+            self.hp_bar.draw(screen)
 
     def update(self, dt):
-        self.movement.update()
-        self.combat.update(dt)
         self.stats.update()
 
+        if self.stats.is_dead:
+            if not self.death_visual_set:
+                self.sprite.set_image("game/assets/textures/entities/player_dead.png")
+                self.death_visual_set = True
+            return
+
+        self.movement.update()
+        self.combat.update(dt)
+
     def handle_event(self, event, entities):
+        if self.stats.is_dead:
+            return
         self.movement.handle_event(event)
         self.combat.handle_event(event, entities)

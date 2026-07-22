@@ -30,6 +30,7 @@ class StatsComponent:
         self.death_timer = 40
 
         self.death_sound = SoundComponent("game/assets/sounds/death.mp3")
+        self.damage_sound = SoundComponent("game/assets/sounds/damage.mp3")
 
     def add_xp(self, value: int) -> None:
         self.xp.value += value
@@ -60,6 +61,8 @@ class StatsComponent:
 
         dmg = attacker.stats.damage.value
         self.current_hp.value = max(0, self.current_hp.value - dmg)
+
+        self.damage_sound.play()
 
         if self.current_hp.value == 0:
             self.is_dead = True

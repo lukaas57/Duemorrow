@@ -1,6 +1,7 @@
 import random
 
 from game.collectibles.resource import ResourceDrop
+from game.components.combat import AiBasicCombatComponent
 from game.components.movement import AiMovementComponent
 from game.components.physics import CombatPhysicsComponent
 from game.components.sprite import SpriteComponent
@@ -16,8 +17,12 @@ class Enemy:
         self.stats = StatsComponent(100, 3, 10)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
 
-        self.movement = AiMovementComponent(self, target)
+        self.target = target
+
+        self.movement = AiMovementComponent(self, self.target)
         self.combat_physics = CombatPhysicsComponent(self) #TODO: maybe make it part of CombatComponent and refactor it so it's more universal
+
+        self.combat = AiBasicCombatComponent(self)
 
         self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/zombie.png")
         self.death_visual_set = False
@@ -48,6 +53,9 @@ class Enemy:
             return
 
         self.movement.update()
+
+        if self.target:
+            self.combat.update(self.target)
 
     def draw(self, screen):
         self.sprite.draw(screen)

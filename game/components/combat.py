@@ -2,6 +2,7 @@ import pygame
 from game.components.sprite import DirectionalSpriteComponent, AnimationComponent
 from game.components.transform import TransformComponent
 from game.components.sound import SoundComponent
+from utils import *
 
 class CombatComponent:
     def __init__(self, entity):
@@ -14,7 +15,6 @@ class CombatComponent:
         self.attack_direction = self.entity.transform.direction
 
         self.slash_sound = SoundComponent("game/assets/sounds/slash.mp3")
-        self.damage_sound = SoundComponent("game/assets/sounds/damage.mp3")
 
         self.slash_frames = [f"game/assets/textures/slash/slash{i}.png" for i in range(1, 5)]
 
@@ -30,7 +30,6 @@ class CombatComponent:
 
                         if self.slash_transform.check_collision(entity.transform):
                             entity.stats.take_damage(self.entity)
-                            self.damage_sound.play()
                             entity.combat_physics.apply_knockback(self.entity.transform)
 
     def start_attack(self):
@@ -95,3 +94,21 @@ class CombatComponent:
     def draw(self, screen):
         if self.is_attacking and self.slash_sprite:
             self.slash_sprite.draw(screen)
+
+class AiBasicCombatComponent:
+    def __init__(self, entity):
+        self.entity = entity
+
+        self.attack_cooldown = FPS
+        self.timer = FPS // 2
+
+    def update(self, player):
+        if self.entity.transform.check_collision(player.transform):
+            if self.timer > 0:
+                self.timer -= 1
+
+            if self.timer == 0:
+                player.stats.take_damage(self.entity)
+                self.timer = FPS
+        else:
+            self.timer = FPS // 2
