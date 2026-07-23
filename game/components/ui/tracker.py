@@ -4,6 +4,7 @@ from game.components.sprite import SpriteComponent
 from game.components.stats import Value, StatsComponent
 from game.components.transform import TransformComponent
 from game.components.ui.text import TextComponent
+from game.tools.camera import Camera
 from utils import TILE_SIZE
 
 
@@ -23,9 +24,9 @@ class ValueTrackerComponent:
     def update(self) -> None:
         self.text.set_text(str(int(self.value.value)))
 
-    def draw(self, screen: Surface) -> None:
-        self.sprite.draw(screen)
-        self.text.draw(screen)
+    def draw(self, screen: Surface, camera: Camera) -> None:
+        self.sprite.draw(screen, camera)
+        self.text.draw(screen, camera)
 
 
 class StatsTrackerComponent:
@@ -58,6 +59,6 @@ class StatsTrackerComponent:
         for tracker in self.trackers:
             tracker.update()
 
-    def draw(self, screen: Surface) -> None:
+    def draw(self, screen: Surface, camera: Camera) -> None:
         for tracker in self.trackers:
-            tracker.draw(screen)
+            tracker.draw(screen, camera)

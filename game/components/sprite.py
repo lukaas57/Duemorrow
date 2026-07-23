@@ -15,14 +15,9 @@ class SpriteComponent:
             (int(self.transform.width), int(self.transform.height))
         )
 
-    def draw(self, screen, camera: Camera | None):
-        draw_x, draw_y = self.transform.x, self.transform.y
-
-        if camera:
-            draw_x = draw_x - camera.x
-            draw_y = draw_y - camera.y
-
-        screen.blit(self.image, (draw_x, draw_y))
+    def draw(self, screen, camera: Camera):
+        draw_pos = camera.apply(self.transform)
+        screen.blit(self.image, draw_pos)
 
 
 class DirectionalSpriteComponent(SpriteComponent):
@@ -54,10 +49,13 @@ class DirectionalSpriteComponent(SpriteComponent):
                 (int(self.transform.width), int(self.transform.height))
             )
 
-    def draw(self, screen):
+    def draw(self, screen, camera: Camera):
         direction = getattr(self.transform, "direction", "right")
         image_to_draw = self.sprites.get(direction, pygame.Surface((0, 0)))
-        screen.blit(image_to_draw, (self.transform.x, self.transform.y))
+
+        draw_pos = camera.apply(self.transform)
+
+        screen.blit(image_to_draw, draw_pos)
 
 
 class AnimationComponent:

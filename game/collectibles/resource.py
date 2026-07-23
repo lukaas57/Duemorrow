@@ -8,6 +8,7 @@ from game.components.sprite import SpriteComponent
 from game.components.transform import TransformComponent
 from game.components.ui.tracker import Value
 from game.entities.player import Player
+from game.tools.camera import Camera
 from utils import TILE_SIZE, PIXEL_SIZE, FPS
 
 
@@ -69,9 +70,9 @@ class ResourceDrop:
         if self.transform.check_collision(player.transform):
             self.collect(player)
 
-    def draw(self, screen: Surface) -> None:
+    def draw(self, screen: Surface, camera: Camera) -> None:
         if self.despawn_timer < FPS * 2:
             if (self.despawn_timer // 10) % 2 == 0:
                 return
 
-        self.sprite.draw(screen)
+        self.sprite.draw(screen, camera)
