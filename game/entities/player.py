@@ -6,8 +6,8 @@ from game.components.sprite import SpriteComponent
 from game.components.stats import StatsComponent
 from game.components.transform import TransformComponent
 from game.components.ui.bar import BarComponent
-from game.components.ui.tracker import ValueTrackerComponent
 from utils import *
+from  game.tools.camera import Camera
 
 class Player:
 
@@ -23,11 +23,11 @@ class Player:
 
         self.death_visual_set = False
 
-    def draw(self, screen):
-        self.sprite.draw(screen)
-        self.combat.draw(screen)
+    def draw(self, screen, camera: Camera):
+        self.sprite.draw(screen, camera)
+        self.combat.draw(screen, camera)
         if not self.stats.is_dead:
-            self.hp_bar.draw(screen)
+            self.hp_bar.draw(screen, camera)
 
     def update(self, dt):
         self.stats.update()

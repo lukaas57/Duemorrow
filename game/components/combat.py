@@ -91,9 +91,9 @@ class CombatComponent:
                 self.slash_sprite = None
                 self.slash_animation = None
 
-    def draw(self, screen):
+    def draw(self, screen, camera=None):
         if self.is_attacking and self.slash_sprite:
-            self.slash_sprite.draw(screen)
+            self.slash_sprite.draw(screen, camera)
 
 class AiBasicCombatComponent:
     def __init__(self, entity):

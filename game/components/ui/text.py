@@ -1,6 +1,7 @@
 import pygame
 from pygame import Surface
 
+from game.tools.camera import Camera
 from utils import resource_path
 
 
@@ -15,11 +16,13 @@ class TextComponent:
     def set_text(self, text: str) -> None:
         self.text = text
 
-    def draw(self, screen: Surface, center=False) -> None:
+    def draw(self, screen: Surface, camera: Camera, center=False) -> None:
         text_surface = self.font.render(self.text, False, self.color)
 
+        draw_pos = camera.apply(self)
+
         if center:
-            text_rect = text_surface.get_rect(center=(self.x, self.y))
+            text_rect = text_surface.get_rect(center=draw_pos)
             screen.blit(text_surface, text_rect)
         else:
-            screen.blit(text_surface, (self.x, self.y))
+            screen.blit(text_surface, draw_pos)

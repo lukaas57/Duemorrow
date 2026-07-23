@@ -8,6 +8,7 @@ from game.components.sprite import SpriteComponent
 from game.components.stats import StatsComponent
 from game.components.transform import TransformComponent
 from game.components.ui.bar import BarComponent
+from game.tools.camera import Camera
 from utils import *
 
 
@@ -57,7 +58,7 @@ class Enemy:
         if self.target:
             self.combat.update(self.target)
 
-    def draw(self, screen):
-        self.sprite.draw(screen)
+    def draw(self, screen, camera: Camera):
+        self.sprite.draw(screen, camera)
         if not self.stats.is_dead:
-            self.hp_bar.draw(screen)
+            self.hp_bar.draw(screen, camera)

@@ -4,6 +4,7 @@ import pygame
 
 from game.components.ui.text import TextComponent
 from game.components.ui.tracker import StatsTrackerComponent
+from game.tools.camera import Camera
 from game.tools.dev_tools import DevTools
 from game.entities.enemy import Enemy
 from utils import *
@@ -30,6 +31,8 @@ def start_game(username, dev=False):
     resource_drops = []
 
     dev_tools = DevTools(enemies, player, enabled=dev)
+    main_camera = Camera(player.transform)
+    ui_camera = Camera()
 
     while running:
         time = clock.tick(FPS)
@@ -44,33 +47,33 @@ def start_game(username, dev=False):
         screen.fill("black")
 
         player.update(dt)
-        player.draw(screen)
+        main_camera.update()
+
+        player.draw(screen, main_camera)
 
         for resource in resource_drops[:]:
             resource.update(player)
-            resource.draw(screen)
+            resource.draw(screen, main_camera)
 
             if resource.expired:
                 resource_drops.remove(resource)
 
         for enemy in enemies[:]:
             enemy.update()
-            enemy.draw(screen)
+            enemy.draw(screen, main_camera)
 
             if enemy.stats.death_timer <= 0:
                 resource_drops.extend(enemy.drop_resources())
                 enemies.remove(enemy)
 
         ui_stats.update()
-        ui_stats.draw(screen)
+        ui_stats.draw(screen, ui_camera)
 
-        player_text.draw(screen)
+        player_text.draw(screen, ui_camera)
 
         if player.stats.is_dead:
-            death_text.draw(screen,center=True)
+            death_text.draw(screen, ui_camera, center=True)
 
-
-        # screen.blit(text_surface, (20,670))
 
         pygame.display.flip()
 
