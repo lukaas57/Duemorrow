@@ -4,7 +4,7 @@ import pygame
 
 from game.components.ui.text import TextComponent
 from game.components.ui.tracker import StatsTrackerComponent
-from game.dev_tools import DevTools
+from game.tools.dev_tools import DevTools
 from game.entities.enemy import Enemy
 from utils import *
 from game.entities.player import Player

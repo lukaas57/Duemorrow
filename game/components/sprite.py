@@ -1,5 +1,6 @@
 import pygame.transform
 from utils import resource_path
+from game.tools.camera import Camera
 
 
 class SpriteComponent:
@@ -14,8 +15,14 @@ class SpriteComponent:
             (int(self.transform.width), int(self.transform.height))
         )
 
-    def draw(self, screen):
-        screen.blit(self.image, (self.transform.x, self.transform.y))
+    def draw(self, screen, camera: Camera | None):
+        draw_x, draw_y = self.transform.x, self.transform.y
+
+        if camera:
+            draw_x = draw_x - camera.x
+            draw_y = draw_y - camera.y
+
+        screen.blit(self.image, (draw_x, draw_y))
 
 
 class DirectionalSpriteComponent(SpriteComponent):
