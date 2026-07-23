@@ -4,11 +4,12 @@ import pygame
 
 from game.components.ui.text import TextComponent
 from game.components.ui.tracker import StatsTrackerComponent
+from game.dev_tools import DevTools
 from game.entities.enemy import Enemy
 from utils import *
 from game.entities.player import Player
 
-def start_game(username):
+def start_game(username, dev=False):
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     clock = pygame.time.Clock()
@@ -21,12 +22,14 @@ def start_game(username):
     ui_stats = StatsTrackerComponent(player.stats)
 
     enemies = []
-    for i in range(1):
+    for i in range(5):
         x = random.randint(0, 500)
         y = random.randint(0, 500)
         enemies.append(Enemy(x,y, target=player))
 
     resource_drops = []
+
+    dev_tools = DevTools(enemies, player, enabled=dev)
 
     while running:
         time = clock.tick(FPS)
@@ -36,6 +39,7 @@ def start_game(username):
             if event.type == pygame.QUIT:
                 running = False
             player.handle_event(event, enemies)
+            dev_tools.handle_event(event)
 
         screen.fill("black")
 
