@@ -46,7 +46,7 @@ def start_game(username):
             resource.update(player)
             resource.draw(screen)
 
-            if resource.collected:
+            if resource.expired:
                 resource_drops.remove(resource)
 
         for enemy in enemies[:]:

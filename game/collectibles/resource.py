@@ -8,7 +8,7 @@ from game.components.sprite import SpriteComponent
 from game.components.transform import TransformComponent
 from game.components.ui.tracker import Value
 from game.entities.player import Player
-from utils import TILE_SIZE, PIXEL_SIZE
+from utils import TILE_SIZE, PIXEL_SIZE, FPS
 
 
 class ResourceDrop:
@@ -26,7 +26,8 @@ class ResourceDrop:
 
         self.sound = SoundComponent("game/assets/sounds/collect3.mp3")
 
-        self.collected = False
+        self.expired = False
+        self.despawn_timer = FPS * 30
 
         self.magnet_strength = 2
         self.magnet_distance = 150
@@ -46,11 +47,17 @@ class ResourceDrop:
 
     def collect(self, player: Player) -> None:
         self.add_resource(player)
-        self.collected = True
+        self.expired = True
         self.sound.play()
 
     def update(self, player: Player) -> None:
-        if self.collected:
+        if self.expired:
+            return
+
+        if self.despawn_timer > 0:
+            self.despawn_timer -= 1
+        else:
+            self.expired = True
             return
 
         if player.transform.get_distance(self.transform) <= self.magnet_distance:
@@ -63,4 +70,8 @@ class ResourceDrop:
             self.collect(player)
 
     def draw(self, screen: Surface) -> None:
+        if self.despawn_timer < FPS * 2:
+            if (self.despawn_timer // 10) % 2 == 0:
+                return
+
         self.sprite.draw(screen)
