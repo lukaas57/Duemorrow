@@ -59,14 +59,14 @@ class StatsComponent:
         if self.is_dead:
             return
 
-        dmg = attacker.stats.damage.value
+        dmg = max(attacker.stats.damage.value - self.defense.value, 1)
         self.current_hp.value = max(0, self.current_hp.value - dmg)
-
-        self.damage_sound.play()
 
         if self.current_hp.value == 0:
             self.is_dead = True
             self.death_sound.play()
+        else:
+            self.damage_sound.play()
 
     def update(self) -> None:
         if self.is_dead and self.death_timer > 0:
