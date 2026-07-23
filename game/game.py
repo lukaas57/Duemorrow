@@ -30,9 +30,9 @@ def start_game(username, dev=False):
 
     resource_drops = []
 
-    dev_tools = DevTools(enemies, player, enabled=dev)
     main_camera = Camera(player.transform)
     ui_camera = Camera()
+    dev_tools = DevTools(enemies, player, main_camera, enabled=dev)
 
     while running:
         time = clock.tick(FPS)
