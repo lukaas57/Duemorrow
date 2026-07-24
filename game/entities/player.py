@@ -13,8 +13,9 @@ class Player:
 
     def __init__(self):
         self.transform = TransformComponent(WIDTH//2 - TILE_SIZE//2,HEIGHT//2 - TILE_SIZE//2)
-        self.stats = StatsComponent(100, 7, 10, energy=10, defense=0)
+        self.stats = StatsComponent(100, 7, 10, energy=2, defense=0)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color='green')
+        self.energy_bar = BarComponent(self.stats.current_energy, self.stats.max_energy, self.transform, height=4,color='darkgoldenrod2', offset_y=1)
 
         self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/player.png")
 
@@ -28,6 +29,7 @@ class Player:
         self.combat.draw(screen, camera)
         if not self.stats.is_dead:
             self.hp_bar.draw(screen, camera)
+            self.energy_bar.draw(screen, camera)
 
     def update(self, dt):
         self.stats.update()
