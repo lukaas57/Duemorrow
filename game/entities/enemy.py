@@ -16,7 +16,7 @@ class Enemy:
     def __init__(self, x=200, y=200, target=None):
         self.transform = TransformComponent(x,y)
         self.stats = StatsComponent(100, 3, 10)
-        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
+        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color='crimson')
 
         self.target = target
 
@@ -37,7 +37,7 @@ class Enemy:
         ]
         return resources
 
-    def update(self):
+    def update(self, entities):
         self.stats.update()
 
         if self.stats.is_dead:
@@ -53,7 +53,7 @@ class Enemy:
         if self.combat_physics.is_being_knocked_back():
             return
 
-        self.movement.update()
+        self.movement.update(entities)
 
         if self.target:
             self.combat.update(self.target)

@@ -59,7 +59,7 @@ def start_game(username, dev=False):
                 resource_drops.remove(resource)
 
         for enemy in enemies[:]:
-            enemy.update()
+            enemy.update(enemies)
             enemy.draw(screen, main_camera)
 
             if enemy.stats.death_timer <= 0:

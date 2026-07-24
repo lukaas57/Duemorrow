@@ -2,7 +2,7 @@ import random
 
 from pygame import Surface
 
-from game.components.movement import follow_target
+from game.components.movement import move_towards
 from game.components.sound import SoundComponent
 from game.components.sprite import SpriteComponent
 from game.components.transform import TransformComponent
@@ -61,8 +61,8 @@ class ResourceDrop:
             self.expired = True
             return
 
-        if player.transform.get_distance(self.transform) <= self.magnet_distance:
-            follow_target(self.transform, player.transform, self.magnet_strength)
+        if player.transform.position.distance_to(self.transform.position) <= self.magnet_distance:
+            move_towards(self.transform.position, player.transform.position, self.magnet_strength)
             self.magnet_strength *= 1.05
         else:
             self.magnet_strength = 2

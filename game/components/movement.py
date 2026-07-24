@@ -1,30 +1,47 @@
 import random
 
 import pygame.key
+from pygame.math import Vector2
+from utils import FPS, TILE_SIZE
 
-from game.components.transform import TransformComponent
-from utils import TILE_SIZE
+
+def calculate_separation(self_vector: Vector2, entities, radius: float = 40.0) -> Vector2:
+    separation = Vector2(0, 0)
+
+    for entity in entities:
+        if entity.transform.position is self_vector:
+            continue
+
+        dist = self_vector.distance_to(entity.transform.position)
+
+        if 0 < dist < radius:
+            push_dir = self_vector - entity.transform.position
+            separation += push_dir / dist
+
+    return separation
 
 
-def follow_target(self_transform: TransformComponent, target_transform: TransformComponent, self_speed: int | float):
-    dx = target_transform.x - self_transform.x
-    dy = target_transform.y - self_transform.y
+def move_towards_with_separation(self_vector: Vector2, target_vector: Vector2, self_speed: int | float, entities, radius=40.0, separation_weight=30.0, stop_distance=TILE_SIZE//2):
+    dist_to_target = self_vector.distance_to(target_vector)
 
-    direction_x = 1 if dx > 0 else (-1 if dx < 0 else 0)
-    direction_y = 1 if dy > 0 else (-1 if dy < 0 else 0)
+    if dist_to_target <= stop_distance:
+        return
 
-    if direction_x != 0 and direction_y != 0:
-        self_speed = int(self_speed * 0.7)
+    separation = calculate_separation(self_vector, entities, radius)
 
-    if abs(dx) < self_speed:
-        self_transform.x = target_transform.x
-    else:
-        self_transform.x += direction_x * self_speed
+    updated_target = target_vector + (separation * separation_weight)
+    move_towards(self_vector, updated_target, self_speed)
 
-    if abs(dy) < self_speed:
-        self_transform.y = target_transform.y
-    else:
-        self_transform.y += direction_y * self_speed
+
+def move_towards(self_vector: Vector2, target_vector: Vector2, self_speed: int | float):
+    distance = self_vector.distance_to(target_vector)
+
+    if distance == 0:
+        return
+
+    step = min(self_speed, distance)
+    direction = (target_vector - self_vector) / distance
+    self_vector += direction * step
 
 
 class MovementComponent:
@@ -88,34 +105,24 @@ class AiMovementComponent:
         self.entity = entity
 
         self.timer = 0
-        self.direction_x = 0
-        self.direction_y = 0
+        self.destination = Vector2(0,0)
 
         self.target = target
         self.following_distance = following_distance
 
-    def update(self):
+    def update(self, entities):
         if self.target:
             if self.entity.transform.get_distance(self.target.transform) <= self.following_distance and not self.target.stats.is_dead:
-                follow_target(self.entity.transform, self.target.transform, self.entity.stats.current_speed.value)
+                move_towards_with_separation(self.entity.transform.position, self.target.transform.position, self.entity.stats.current_speed.value, entities)
                 return
-        self.random_movement()
+        self.random_movement(entities)
 
-    def random_movement(self):
+    def random_movement(self, entities):
         if self.timer <= 0:
-            self.timer = random.randint(60, 180)
-            directions = [-1, 0, 1]
+            self.timer = random.randint(FPS, FPS*3)
 
-            self.direction_x = random.choice(directions)
-            self.direction_y = random.choice(directions)
+            offset = Vector2(random.randint(-500, 500),random.randint(-500, 500))
+            self.destination = self.entity.transform.position + offset
 
-        elif self.timer >= 0:
-            current_speed = self.entity.stats.current_speed.value
-
-            if self.direction_x != 0 and self.direction_y != 0:
-                current_speed = int(current_speed * 0.7)
-
-            self.entity.transform.x += self.direction_x * current_speed
-            self.entity.transform.y += self.direction_y * current_speed
-
-            self.timer -= 1
+        move_towards_with_separation(self.entity.transform.position, self.destination, self.entity.stats.current_speed.value, entities)
+        self.timer -= 1
