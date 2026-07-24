@@ -1,30 +1,19 @@
 import random
 
 import pygame.key
+from pygame.math import Vector2
+from utils import FPS
 
-from game.components.transform import TransformComponent
-from utils import TILE_SIZE
 
+def move_towards(self_vector: Vector2, target_vector: Vector2, self_speed: int | float):
+    distance = self_vector.distance_to(target_vector)
 
-def follow_target(self_transform: TransformComponent, target_transform: TransformComponent, self_speed: int | float):
-    dx = target_transform.x - self_transform.x
-    dy = target_transform.y - self_transform.y
+    if distance <= self_speed:
+        self_vector.update(target_vector)
+        return
 
-    direction_x = 1 if dx > 0 else (-1 if dx < 0 else 0)
-    direction_y = 1 if dy > 0 else (-1 if dy < 0 else 0)
-
-    if direction_x != 0 and direction_y != 0:
-        self_speed = int(self_speed * 0.7)
-
-    if abs(dx) < self_speed:
-        self_transform.x = target_transform.x
-    else:
-        self_transform.x += direction_x * self_speed
-
-    if abs(dy) < self_speed:
-        self_transform.y = target_transform.y
-    else:
-        self_transform.y += direction_y * self_speed
+    direction = target_vector - self_vector
+    self_vector += (direction / distance) * self_speed
 
 
 class MovementComponent:
@@ -88,8 +77,7 @@ class AiMovementComponent:
         self.entity = entity
 
         self.timer = 0
-        self.direction_x = 0
-        self.direction_y = 0
+        self.destination = Vector2(0,0)
 
         self.target = target
         self.following_distance = following_distance
@@ -97,25 +85,16 @@ class AiMovementComponent:
     def update(self):
         if self.target:
             if self.entity.transform.get_distance(self.target.transform) <= self.following_distance and not self.target.stats.is_dead:
-                follow_target(self.entity.transform, self.target.transform, self.entity.stats.current_speed.value)
+                move_towards(self.entity.transform.position, self.target.transform.position, self.entity.stats.current_speed.value)
                 return
         self.random_movement()
 
     def random_movement(self):
         if self.timer <= 0:
-            self.timer = random.randint(60, 180)
-            directions = [-1, 0, 1]
+            self.timer = random.randint(FPS, FPS*3)
 
-            self.direction_x = random.choice(directions)
-            self.direction_y = random.choice(directions)
+            offset = Vector2(random.randint(-500, 500),random.randint(-500, 500))
+            self.destination = self.entity.transform.position + offset
 
-        elif self.timer >= 0:
-            current_speed = self.entity.stats.current_speed.value
-
-            if self.direction_x != 0 and self.direction_y != 0:
-                current_speed = int(current_speed * 0.7)
-
-            self.entity.transform.x += self.direction_x * current_speed
-            self.entity.transform.y += self.direction_y * current_speed
-
-            self.timer -= 1
+        move_towards(self.entity.transform.position, self.destination, self.entity.stats.current_speed.value)
+        self.timer -= 1

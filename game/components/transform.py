@@ -7,13 +7,28 @@ from utils import TILE_SIZE
 
 class TransformComponent:
     def __init__(self, x, y, width=TILE_SIZE, height=TILE_SIZE, direction="down"):
-        self.x = x
-        self.y = y
+        self.position = pygame.math.Vector2(x,y)
 
         self.width = width
         self.height = height
 
         self.direction = direction
+
+    @property
+    def x(self):
+        return self.position.x
+
+    @property
+    def y(self):
+        return self.position.y
+
+    @x.setter
+    def x(self, value):
+        self.position.x = value
+
+    @y.setter
+    def y(self, value):
+        self.position.y = value
 
     def get_center(self):
         return self.x + self.width // 2, self.y + self.height // 2
@@ -22,7 +37,7 @@ class TransformComponent:
         ax, ay = self.get_center()
         bx, by = other_transform.get_center()
 
-        return int(math.sqrt((ax - bx) ** 2 + (ay - by) ** 2))
+        return math.hypot(ax - bx, ay - by)
 
     def get_rect(self, scale=1.0):
         new_width = self.width * scale

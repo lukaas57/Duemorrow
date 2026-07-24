@@ -16,7 +16,7 @@ class Enemy:
     def __init__(self, x=200, y=200, target=None):
         self.transform = TransformComponent(x,y)
         self.stats = StatsComponent(100, 3, 10)
-        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
+        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color='crimson')
 
         self.target = target
 
