@@ -2,18 +2,46 @@ import random
 
 import pygame.key
 from pygame.math import Vector2
-from utils import FPS
+from utils import FPS, TILE_SIZE
+
+
+def calculate_separation(self_vector: Vector2, entities, radius: float = 40.0) -> Vector2:
+    separation = Vector2(0, 0)
+
+    for entity in entities:
+        if entity.transform.position is self_vector:
+            continue
+
+        dist = self_vector.distance_to(entity.transform.position)
+
+        if 0 < dist < radius:
+            push_dir = self_vector - entity.transform.position
+            separation += push_dir / dist
+
+    return separation
+
+
+def move_towards_with_separation(self_vector: Vector2, target_vector: Vector2, self_speed: int | float, entities, radius=40.0, separation_weight=30.0, stop_distance=TILE_SIZE//2):
+    dist_to_target = self_vector.distance_to(target_vector)
+
+    if dist_to_target <= stop_distance:
+        return
+
+    separation = calculate_separation(self_vector, entities, radius)
+
+    updated_target = target_vector + (separation * separation_weight)
+    move_towards(self_vector, updated_target, self_speed)
 
 
 def move_towards(self_vector: Vector2, target_vector: Vector2, self_speed: int | float):
     distance = self_vector.distance_to(target_vector)
 
-    if distance <= self_speed:
-        self_vector.update(target_vector)
+    if distance == 0:
         return
 
-    direction = target_vector - self_vector
-    self_vector += (direction / distance) * self_speed
+    step = min(self_speed, distance)
+    direction = (target_vector - self_vector) / distance
+    self_vector += direction * step
 
 
 class MovementComponent:
@@ -82,19 +110,19 @@ class AiMovementComponent:
         self.target = target
         self.following_distance = following_distance
 
-    def update(self):
+    def update(self, entities):
         if self.target:
             if self.entity.transform.get_distance(self.target.transform) <= self.following_distance and not self.target.stats.is_dead:
-                move_towards(self.entity.transform.position, self.target.transform.position, self.entity.stats.current_speed.value)
+                move_towards_with_separation(self.entity.transform.position, self.target.transform.position, self.entity.stats.current_speed.value, entities)
                 return
-        self.random_movement()
+        self.random_movement(entities)
 
-    def random_movement(self):
+    def random_movement(self, entities):
         if self.timer <= 0:
             self.timer = random.randint(FPS, FPS*3)
 
             offset = Vector2(random.randint(-500, 500),random.randint(-500, 500))
             self.destination = self.entity.transform.position + offset
 
-        move_towards(self.entity.transform.position, self.destination, self.entity.stats.current_speed.value)
+        move_towards_with_separation(self.entity.transform.position, self.destination, self.entity.stats.current_speed.value, entities)
         self.timer -= 1
