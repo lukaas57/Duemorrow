@@ -7,6 +7,7 @@ from game.components.ui.tracker import StatsTrackerComponent
 from game.tools.camera import Camera
 from game.tools.dev_tools import DevTools
 from game.entities.enemy import Enemy
+from game.tools.tile_manager import TileMap
 from utils import *
 from game.entities.player import Player
 
@@ -18,6 +19,8 @@ def start_game(username, dev=False):
 
     death_text = TextComponent(WIDTH//2, HEIGHT//2, "You have died!", size=50, color="darkred")
     player_text = TextComponent(20,670, f"Player: {username}")
+
+    world_map = TileMap("game/assets/maps/tileset.png", "game/assets/maps/forest_layer1.csv", "game/assets/maps/forest_layer2.csv")
 
     player = Player()
     ui_stats = StatsTrackerComponent(player.stats)
@@ -44,7 +47,8 @@ def start_game(username, dev=False):
             player.handle_event(event, enemies)
             dev_tools.handle_event(event)
 
-        screen.fill("black")
+        screen.fill((109,183,195))
+        world_map.draw(screen, main_camera)
 
         player.update(dt)
         main_camera.update()

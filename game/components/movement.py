@@ -101,7 +101,7 @@ class MovementComponent:
 
 
 class AiMovementComponent:
-    def __init__(self, entity, target=None, following_distance=300):
+    def __init__(self, entity, target=None, following_distance=500):
         self.entity = entity
 
         self.timer = 0

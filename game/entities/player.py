@@ -13,7 +13,7 @@ class Player:
 
     def __init__(self):
         self.transform = TransformComponent(WIDTH//2 - TILE_SIZE//2,HEIGHT//2 - TILE_SIZE//2)
-        self.stats = StatsComponent(3000, 7, 10, energy=2, defense=0)
+        self.stats = StatsComponent(100, 4, 10, energy=2, defense=0)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color='green')
         self.energy_bar = BarComponent(self.stats.current_energy, self.stats.max_energy, self.transform, height=4,color='darkgoldenrod2', offset_y=1)
 
