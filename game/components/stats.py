@@ -73,3 +73,9 @@ class StatsComponent:
             self.death_timer -= 1
 
         self.restore_energy()
+
+
+class LevelingComponent:
+    def __init__(self, xp, level, coefficient=1.5):
+        self.total_xp = Value(xp)
+        self.level = Value(level)
