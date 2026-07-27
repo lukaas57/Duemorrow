@@ -60,5 +60,7 @@ class Enemy:
 
     def draw(self, screen, camera: Camera):
         self.sprite.draw(screen, camera)
+
+    def draw_ui(self, screen, camera: Camera):
         if not self.stats.is_dead:
             self.hp_bar.draw(screen, camera)

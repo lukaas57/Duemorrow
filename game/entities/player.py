@@ -27,6 +27,8 @@ class Player:
     def draw(self, screen, camera: Camera):
         self.sprite.draw(screen, camera)
         self.combat.draw(screen, camera)
+
+    def draw_ui(self, screen, camera: Camera):
         if not self.stats.is_dead:
             self.hp_bar.draw(screen, camera)
             self.energy_bar.draw(screen, camera)

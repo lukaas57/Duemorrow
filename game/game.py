@@ -71,6 +71,11 @@ def start_game(username, dev=False):
                 resource_drops.extend(enemy.drop_resources())
                 enemies.remove(enemy)
 
+        for enemy in enemies[:]:
+            enemy.draw_ui(screen, main_camera)
+
+        player.draw_ui(screen, main_camera)
+
         ui_stats.update()
         ui_stats.draw(screen, ui_camera)
 
