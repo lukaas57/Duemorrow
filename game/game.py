@@ -17,7 +17,7 @@ def start_game(username, dev=False):
     clock = pygame.time.Clock()
     running = True
 
-    death_text = TextComponent(WIDTH//2, HEIGHT//2, "You have died!", size=50, color="darkred")
+    death_text = TextComponent(WIDTH//2, HEIGHT//2, "You have died!", size=50, color=COLORS[14])
     player_text = TextComponent(20,670, f"Player: {username}")
 
     world_map = TileMap("game/assets/maps/tileset.png", "game/assets/maps/forest_layer1.csv", "game/assets/maps/forest_layer2.csv")
@@ -47,10 +47,10 @@ def start_game(username, dev=False):
             player.handle_event(event, enemies)
             dev_tools.handle_event(event)
 
-        screen.fill((109,183,195))
+        screen.fill(COLORS[5])
         world_map.draw(screen, main_camera)
 
-        player.update(dt)
+        player.update(dt, tilemap=world_map)
         main_camera.update()
 
         player.draw(screen, main_camera)
@@ -66,6 +66,7 @@ def start_game(username, dev=False):
             enemy.update(enemies)
             enemy.draw(screen, main_camera)
 
+
             if enemy.stats.death_timer <= 0:
                 resource_drops.extend(enemy.drop_resources())
                 enemies.remove(enemy)
@@ -73,10 +74,10 @@ def start_game(username, dev=False):
         ui_stats.update()
         ui_stats.draw(screen, ui_camera)
 
-        player_text.draw(screen, ui_camera)
+        player_text.draw(screen, ui_camera, shadow=True)
 
         if player.stats.is_dead:
-            death_text.draw(screen, ui_camera, center=True)
+            death_text.draw(screen, ui_camera, center=True, shadow=True)
 
 
         pygame.display.flip()

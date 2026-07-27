@@ -8,7 +8,7 @@ class CombatPhysicsComponent:
         self.knockback_y = 0
         self.friction = 0.85
 
-    def apply_knockback(self, source_transform, force=15):
+    def apply_knockback(self, source_transform, force=5):
         me = self.entity.transform.get_center()
         source = source_transform.get_center()
 

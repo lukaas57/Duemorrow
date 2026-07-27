@@ -26,7 +26,7 @@ class ValueTrackerComponent:
 
     def draw(self, screen: Surface, camera: Camera) -> None:
         self.sprite.draw(screen, camera)
-        self.text.draw(screen, camera)
+        self.text.draw(screen, camera,shadow=True)
 
 
 class StatsTrackerComponent:

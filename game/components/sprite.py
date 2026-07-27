@@ -1,5 +1,5 @@
 import pygame.transform
-from utils import resource_path
+from utils import resource_path, PIXEL_SIZE, COLORS
 from game.tools.camera import Camera
 
 
@@ -15,9 +15,17 @@ class SpriteComponent:
             (int(self.transform.width), int(self.transform.height))
         )
 
-    def draw(self, screen, camera: Camera):
+    def draw(self, screen, camera: Camera, shadow=False):
         draw_pos = camera.apply(self.transform)
+
+        if shadow:
+            shadow_draw_pos = draw_pos[0], draw_pos[1] + PIXEL_SIZE
+            mask = pygame.mask.from_surface(self.image)
+            shadow_surface = mask.to_surface(setcolor=COLORS[0], unsetcolor=(0, 0, 0, 0))
+            screen.blit(shadow_surface, shadow_draw_pos)
+
         screen.blit(self.image, draw_pos)
+
 
 
 class DirectionalSpriteComponent(SpriteComponent):

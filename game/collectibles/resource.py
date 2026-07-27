@@ -75,4 +75,4 @@ class ResourceDrop:
             if (self.despawn_timer // 10) % 2 == 0:
                 return
 
-        self.sprite.draw(screen, camera)
+        self.sprite.draw(screen, camera, True)

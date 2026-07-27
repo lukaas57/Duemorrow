@@ -71,7 +71,7 @@ class MovementComponent:
             elif event.key == pygame.K_DOWN and "down" in self.input_stack:
                 self.input_stack.remove("down")
 
-    def update(self):
+    def update(self, tilemap=None):
         keys = pygame.key.get_pressed()
 
         dx = 0
@@ -95,6 +95,13 @@ class MovementComponent:
 
         transform = self.player.transform
         speed = self.player.stats.current_speed.value
+
+        new_pos = transform.position + (TILE_SIZE//2, TILE_SIZE//2) + (dx * speed,dy * speed)
+
+        if dx != 0 or dy != 0:
+            if tilemap:
+                if tilemap.tile_collision(new_pos):
+                    return
 
         transform.x += dx * speed
         transform.y += dy * speed
@@ -121,8 +128,9 @@ class AiMovementComponent:
         if self.timer <= 0:
             self.timer = random.randint(FPS, FPS*3)
 
-            offset = Vector2(random.randint(-500, 500),random.randint(-500, 500))
-            self.destination = self.entity.transform.position + offset
+            offset = Vector2(random.randint(TILE_SIZE, TILE_SIZE * 29),random.randint(TILE_SIZE, TILE_SIZE * 29))
+            # self.destination = self.entity.transform.position + offset
+            self.destination = offset
 
         move_towards_with_separation(self.entity.transform.position, self.destination, self.entity.stats.current_speed.value, entities)
         self.timer -= 1

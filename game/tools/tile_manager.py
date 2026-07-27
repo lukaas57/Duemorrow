@@ -27,6 +27,17 @@ class TileMap:
         self.map_layer1 = load_map_layer(map_layer1)
         self.map_layer2 = load_map_layer(map_layer2)
 
+        self.noncollide_tiles = ['11', '3', '4']
+        self.obstacles = ['40', '31']
+
+    def tile_collision(self, position):
+        tile_x = int(position.x // TILE_SIZE)
+        tile_y = int(position.y // TILE_SIZE)
+
+        if self.map_layer1[tile_y][tile_x] in self.noncollide_tiles:
+            return False
+        return True
+
     def draw_layer(self, layer, screen, camera):
         for y, row in enumerate(layer):
             for x, tile in enumerate(row):
