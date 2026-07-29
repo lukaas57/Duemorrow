@@ -32,28 +32,8 @@ class TileMap:
         self.noncollide_tiles = ['11', '3', '4']
         self.obstacle = ['40', '31']
 
-    # def obstacle_collision(self, position: Vector2) -> Vector2:
-    #     player_center = position + Vector2(TILE_SIZE // 2, TILE_SIZE // 2)
-    #
-    #     tile_x = int(player_center.x // TILE_SIZE)
-    #     tile_y = int(player_center.y // TILE_SIZE)
-    #
-    #     if self.map_layer2[tile_y][tile_x] in self.obstacle:
-    #         radius = TILE_SIZE // 2
-    #         obstacle_center = Vector2(tile_x * TILE_SIZE + radius, tile_y * TILE_SIZE + radius)
-    #         distance = player_center.distance_to(obstacle_center)
-    #         overlap = (radius * 2) - distance
-    #
-    #         if overlap > 0:
-    #             push_dir = (player_center - obstacle_center).normalize() if distance > 0 else Vector2(0, -1)
-    #             return push_dir * overlap
-    #
-    #     return Vector2(0, 0)
-
-    # def check_obstacle_collision(self, player_pos: Vector2):
-
-    def obstacle_collision(self, player_pos: Vector2, move_vector: Vector2):
-        player_center = player_pos + Vector2(TILE_SIZE // 2, TILE_SIZE // 2)
+    def obstacle_collision(self, entity_pos: Vector2, move_vector: Vector2):
+        player_center = entity_pos + Vector2(TILE_SIZE // 2, TILE_SIZE // 2)
 
         tile_x = int(player_center.x // TILE_SIZE)
         tile_y = int(player_center.y // TILE_SIZE)
