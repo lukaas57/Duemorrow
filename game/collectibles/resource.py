@@ -1,3 +1,4 @@
+import math
 import random
 
 from pygame import Surface
@@ -28,7 +29,7 @@ class ResourceDrop:
         self.sound = SoundComponent("game/assets/sounds/collect3.mp3")
 
         self.expired = False
-        self.despawn_timer = FPS * 30
+        self.despawn_timer = 30
 
         self.magnet_strength = 2
         self.magnet_distance = 150
@@ -51,19 +52,19 @@ class ResourceDrop:
         self.expired = True
         self.sound.play()
 
-    def update(self, player: Player) -> None:
+    def update(self, player: Player, dt) -> None:
         if self.expired:
             return
 
         if self.despawn_timer > 0:
-            self.despawn_timer -= 1
+            self.despawn_timer -= dt
         else:
             self.expired = True
             return
 
         if player.transform.position.distance_to(self.transform.position) <= self.magnet_distance:
-            move_towards(self.transform.position, player.transform.position, self.magnet_strength)
-            self.magnet_strength *= 1.05
+            move_towards(self.transform.position, player.transform.position, self.magnet_strength, dt)
+            self.magnet_strength *= math.exp(3.0 * dt)
         else:
             self.magnet_strength = 2
 
@@ -71,8 +72,8 @@ class ResourceDrop:
             self.collect(player)
 
     def draw(self, screen: Surface, camera: Camera) -> None:
-        if self.despawn_timer < FPS * 2:
-            if (self.despawn_timer // 10) % 2 == 0:
+        if self.despawn_timer < 2.0:
+            if int(self.despawn_timer / 0.15) % 2 == 0:
                 return
 
         self.sprite.draw(screen, camera, True)

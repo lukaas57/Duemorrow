@@ -42,7 +42,7 @@ class Player:
                 self.death_visual_set = True
             return
 
-        self.movement.update(tilemap)
+        self.movement.update(dt, tilemap)
         self.combat.update(dt)
 
     def handle_event(self, event, entities):

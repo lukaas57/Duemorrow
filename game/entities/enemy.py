@@ -37,7 +37,7 @@ class Enemy:
         ]
         return resources
 
-    def update(self, entities, tilemap=None):
+    def update(self, dt, entities, tilemap=None):
         self.stats.update()
 
         if self.stats.is_dead:
@@ -45,18 +45,18 @@ class Enemy:
                 self.sprite.set_image("game/assets/textures/entities/zombie_dead.png")
                 self.death_visual_set = True
 
-            self.combat_physics.update()
+            self.combat_physics.update(dt)
             return
 
-        self.combat_physics.update()
+        self.combat_physics.update(dt)
 
         if self.combat_physics.is_being_knocked_back():
             return
 
-        self.movement.update(entities, tilemap)
+        self.movement.update(dt, entities, tilemap)
 
         if self.target:
-            self.combat.update(self.target)
+            self.combat.update(self.target, dt)
 
     def draw(self, screen, camera: Camera):
         self.sprite.draw(screen, camera)

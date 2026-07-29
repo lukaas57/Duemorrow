@@ -99,16 +99,16 @@ class AiBasicCombatComponent:
     def __init__(self, entity):
         self.entity = entity
 
-        self.attack_cooldown = FPS
-        self.timer = FPS // 2
+        self.attack_cooldown = 1.0
+        self.timer = 0.30
 
-    def update(self, player):
+    def update(self, player, dt):
         if self.entity.transform.check_collision(player.transform):
             if self.timer > 0:
-                self.timer -= 1
+                self.timer -= dt
 
-            if self.timer == 0:
+            if self.timer <= 0:
                 player.stats.take_damage(self.entity)
-                self.timer = FPS
+                self.timer = 1.0
         else:
-            self.timer = FPS // 2
+            self.timer = 0.30

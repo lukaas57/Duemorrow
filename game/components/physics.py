@@ -1,5 +1,8 @@
 import math
 
+from utils import TILE_SIZE
+
+
 class CombatPhysicsComponent:
     def __init__(self, entity):
         self.entity = entity
@@ -26,14 +29,16 @@ class CombatPhysicsComponent:
     def is_being_knocked_back(self):
         return math.sqrt(self.knockback_x**2 + self.knockback_y**2) > 1.5
 
-    def update(self):
+    def update(self, dt):
         transform = self.entity.transform
 
-        transform.x += self.knockback_x
-        transform.y += self.knockback_y
+        transform.x += self.knockback_x * TILE_SIZE * dt
+        transform.y += self.knockback_y * TILE_SIZE * dt
 
-        self.knockback_x *= self.friction
-        self.knockback_y *= self.friction
+        adjusted_friction = self.friction ** (60 * dt)
+
+        self.knockback_x *= adjusted_friction
+        self.knockback_y *= adjusted_friction
 
         if abs(self.knockback_x) < 0.1: self.knockback_x = 0
         if abs(self.knockback_y) < 0.1: self.knockback_y = 0

@@ -45,10 +45,13 @@ def start_game(username, dev=False):
 
 
     # -- | BEFORE GAME SETUP | --
-    for i in range(5):
-        x = random.randint(TILE_SIZE, TILE_SIZE * 29)
-        y = random.randint(TILE_SIZE, TILE_SIZE * 29)
-        entity_manager.add_enemy(Enemy(x,y, target=player))
+    # for i in range(5):
+    #     x = random.randint(TILE_SIZE, TILE_SIZE * 29)
+    #     y = random.randint(TILE_SIZE, TILE_SIZE * 29)
+    #     entity_manager.add_enemy(Enemy(x,y, target=player))
+
+    # SPAWN TIMER
+    spawn_timer = 1
 
 
     # -- | GAME LOOP | --
@@ -77,6 +80,15 @@ def start_game(username, dev=False):
 
         # STATS
         ui_stats.update()
+
+        # SPAWNING
+        spawn_timer -= dt
+        if spawn_timer <= 0:
+            x = random.randint(TILE_SIZE, TILE_SIZE * 29)
+            y = random.randint(TILE_SIZE, TILE_SIZE * 29)
+            entity_manager.add_enemy(Enemy(x, y, target=player))
+            spawn_timer = 10
+
 
 
         # -- | DRAW | --

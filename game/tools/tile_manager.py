@@ -12,7 +12,6 @@ def load_map_layer(layer):
         for row in rows:
             map_layer.append(row.split(','))
 
-    print(map_layer)
     return map_layer
 
 class TileMap:

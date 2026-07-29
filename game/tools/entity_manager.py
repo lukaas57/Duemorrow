@@ -23,14 +23,14 @@ class EntityManager:
 
         # resource drops
         for resource in self.resource_drops[:]:
-            resource.update(self.player)
+            resource.update(self.player, dt)
 
             if resource.expired:
                 self.resource_drops.remove(resource)
 
         # enemies
         for enemy in self.enemies[:]:
-            enemy.update(self.enemies, tilemap)
+            enemy.update(dt, self.enemies, tilemap)
 
             if enemy.stats.death_timer <= 0:
                 self.resource_drops.extend(enemy.drop_resources())
