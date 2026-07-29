@@ -31,6 +31,7 @@ def start_game(username, dev=False):
     # ENTITIES
     player = Player()
     entity_manager = EntityManager(player)
+    entity_manager.set_obstacles(world_map.get_obstacles())
 
     # CAMERAS
     main_camera = Camera(player.transform)
@@ -87,9 +88,6 @@ def start_game(username, dev=False):
 
         # ENTITIES
         entity_manager.draw(screen, main_camera)
-
-        # WORLD OBSTACLES
-        world_map.draw_layer(world_map.map_layer2,screen, main_camera)
 
         # UI BARS
         entity_manager.draw_ui(screen, main_camera)

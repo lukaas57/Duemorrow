@@ -1,6 +1,7 @@
 import pygame
 from pygame import Vector2
 
+from game.entities.obstacle import Obstacle
 from utils import *
 
 def load_map_layer(layer):
@@ -11,6 +12,7 @@ def load_map_layer(layer):
         for row in rows:
             map_layer.append(row.split(','))
 
+    print(map_layer)
     return map_layer
 
 class TileMap:
@@ -31,6 +33,7 @@ class TileMap:
 
         self.noncollide_tiles = ['11', '3', '4']
         self.obstacle = ['40', '31']
+        self.obstacle_parts = ['30',]
 
     def obstacle_collision(self, entity_pos: Vector2, move_vector: Vector2):
         player_center = entity_pos + Vector2(TILE_SIZE // 2, TILE_SIZE // 2)
@@ -59,6 +62,22 @@ class TileMap:
                 return tangent * move_vector.dot(tangent)
         return None
 
+    def get_obstacles(self):
+        obstacles = []
+        for y, row in enumerate(self.map_layer2):
+            for x, tile in enumerate(row):
+                if tile == -1:
+                    continue
+
+                obs_x = x * TILE_SIZE
+                obs_y = y * TILE_SIZE
+
+                if tile in self.obstacle_parts:
+                    obstacles.append(Obstacle(obs_x,obs_y,self.tiles[int(tile)], height=TILE_SIZE + TILE_SIZE * 0.75))
+                else:
+                    obstacles.append(Obstacle(obs_x,obs_y,self.tiles[int(tile)]))
+        return obstacles
+
 
     def tile_collision(self, position):
         tile_x = int(position.x // TILE_SIZE)
@@ -79,8 +98,3 @@ class TileMap:
 
                 if -TILE_SIZE < draw_x < WIDTH and -TILE_SIZE < draw_y < HEIGHT:
                     screen.blit(self.tiles[int(tile)], (draw_x, draw_y))
-
-
-    def draw(self, screen, camera):
-        self.draw_layer(self.map_layer1, screen,camera)
-        self.draw_layer(self.map_layer2, screen,camera)

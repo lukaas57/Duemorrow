@@ -14,6 +14,9 @@ class EntityManager:
     def handle_event(self, event):
         self.player.handle_event(event, self.enemies)
 
+    def set_obstacles(self, obstacles):
+        self.obstacles = obstacles
+
     def update(self, dt, tilemap=None):
         # player
         self.player.update(dt,tilemap)
@@ -35,16 +38,15 @@ class EntityManager:
 
 
     def draw(self, screen, camera):
-        # player
-        self.player.draw(screen, camera)
+        render_list = [self.player]
+        render_list.extend(self.resource_drops)
+        render_list.extend(self.enemies)
+        render_list.extend(self.obstacles)
 
-        # resource drops
-        for resource in self.resource_drops:
-            resource.draw(screen, camera)
+        render_list.sort(key=lambda  obj: (obj.transform.y + obj.transform.height))
 
-        # enemies
-        for enemy in self.enemies:
-            enemy.draw(screen, camera)
+        for obj in render_list:
+            obj.draw(screen, camera)
 
 
     def draw_ui(self, screen, camera):
