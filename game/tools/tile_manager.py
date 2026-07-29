@@ -80,8 +80,8 @@ class TileMap:
 
 
     def tile_collision(self, position):
-        tile_x = int(position.x // TILE_SIZE)
-        tile_y = int(position.y // TILE_SIZE)
+        tile_x = int((position.x + TILE_SIZE//2) // TILE_SIZE)
+        tile_y = int((position.y + TILE_SIZE * 0.8) // TILE_SIZE)
 
         if self.map_layer1[tile_y][tile_x] in self.noncollide_tiles:
             return False
