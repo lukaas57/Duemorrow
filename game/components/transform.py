@@ -1,6 +1,7 @@
 import math
 
 import pygame
+from pygame import Vector2
 
 from utils import TILE_SIZE
 
@@ -31,7 +32,7 @@ class TransformComponent:
         self.position.y = value
 
     def get_center(self):
-        return self.x + self.width // 2, self.y + self.height // 2
+        return Vector2(self.x + self.width // 2, self.y + self.height // 2)
 
     def get_distance(self, other_transform):
         ax, ay = self.get_center()

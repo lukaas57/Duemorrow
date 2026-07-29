@@ -27,7 +27,7 @@ class EntityManager:
 
         # enemies
         for enemy in self.enemies[:]:
-            enemy.update(self.enemies)
+            enemy.update(self.enemies, tilemap)
 
             if enemy.stats.death_timer <= 0:
                 self.resource_drops.extend(enemy.drop_resources())

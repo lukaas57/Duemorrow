@@ -37,7 +37,7 @@ class Enemy:
         ]
         return resources
 
-    def update(self, entities):
+    def update(self, entities, tilemap=None):
         self.stats.update()
 
         if self.stats.is_dead:
@@ -53,7 +53,7 @@ class Enemy:
         if self.combat_physics.is_being_knocked_back():
             return
 
-        self.movement.update(entities)
+        self.movement.update(entities, tilemap)
 
         if self.target:
             self.combat.update(self.target)

@@ -4,7 +4,6 @@ import pygame.key
 from pygame.math import Vector2
 from utils import FPS, TILE_SIZE
 
-
 def calculate_separation(self_vector: Vector2, entities, radius: float = 40.0) -> Vector2:
     separation = Vector2(0, 0)
 
@@ -20,16 +19,23 @@ def calculate_separation(self_vector: Vector2, entities, radius: float = 40.0) -
 
     return separation
 
-
-def move_towards_with_separation(self_vector: Vector2, target_vector: Vector2, self_speed: int | float, entities, radius=40.0, separation_weight=30.0, stop_distance=TILE_SIZE//2):
+def move_towards_with_separation(self_vector: Vector2, target_vector: Vector2, self_speed: int | float, entities, radius=40.0, separation_weight=30.0, stop_distance=TILE_SIZE//2, tilemap=None):
     dist_to_target = self_vector.distance_to(target_vector)
 
     if dist_to_target <= stop_distance:
         return
 
     separation = calculate_separation(self_vector, entities, radius)
-
     updated_target = target_vector + (separation * separation_weight)
+
+    if tilemap and self_vector != updated_target:
+        direction = (updated_target - self_vector).normalize()
+        new_pos = self_vector + direction * self_speed
+
+        slide_vector = tilemap.obstacle_collision(new_pos, direction)
+        if slide_vector:
+            updated_target = self_vector + slide_vector * self_speed
+
     move_towards(self_vector, updated_target, self_speed)
 
 
@@ -74,37 +80,42 @@ class MovementComponent:
     def update(self, tilemap=None):
         keys = pygame.key.get_pressed()
 
-        dx = 0
-        dy = 0
-
-        if keys[pygame.K_LEFT]:
-            dx += -1
-        if keys[pygame.K_RIGHT]:
-            dx += 1
-        if keys[pygame.K_UP]:
-            dy += -1
-        if keys[pygame.K_DOWN]:
-            dy += 1
+        move_vector = Vector2(0,0)
+        if keys[pygame.K_LEFT]:  move_vector.x -= 1
+        if keys[pygame.K_RIGHT]: move_vector.x += 1
+        if keys[pygame.K_UP]:    move_vector.y -= 1
+        if keys[pygame.K_DOWN]:  move_vector.y += 1
 
         if self.input_stack:
             self.player.transform.direction = self.input_stack[-1]
 
-        if dx != 0 and dy != 0:
-            dx *= 0.7
-            dy *= 0.7
+        if move_vector.x != 0 and move_vector.y != 0:
+            move_vector *= 0.7
 
-        transform = self.player.transform
+        player_vector = self.player.transform.position
         speed = self.player.stats.current_speed.value
 
-        new_pos = transform.position + (TILE_SIZE//2, TILE_SIZE//2) + (dx * speed,dy * speed)
-
-        if dx != 0 or dy != 0:
-            if tilemap:
-                if tilemap.tile_collision(new_pos):
+        new_pos = player_vector + move_vector * speed
+        if tilemap:
+            if tilemap.tile_collision(new_pos):
+                pos_x = player_vector + Vector2(move_vector.x * speed, 0)
+                if move_vector.x != 0 and not tilemap.tile_collision(pos_x):
+                    player_vector.update(pos_x)
                     return
 
-        transform.x += dx * speed
-        transform.y += dy * speed
+                pos_y = player_vector + Vector2(0, move_vector.y * speed)
+                if move_vector.y != 0 and not tilemap.tile_collision(pos_y):
+                    player_vector.update(pos_y)
+                    return
+
+                return
+
+            slide_vector = tilemap.obstacle_collision(new_pos, move_vector)
+            if slide_vector:
+                player_vector += slide_vector * speed
+                return
+
+        player_vector.update(new_pos)
 
 
 class AiMovementComponent:
@@ -117,14 +128,14 @@ class AiMovementComponent:
         self.target = target
         self.following_distance = following_distance
 
-    def update(self, entities):
+    def update(self, entities, tilemap=None):
         if self.target:
             if self.entity.transform.get_distance(self.target.transform) <= self.following_distance and not self.target.stats.is_dead:
-                move_towards_with_separation(self.entity.transform.position, self.target.transform.position, self.entity.stats.current_speed.value, entities)
+                move_towards_with_separation(self.entity.transform.position, self.target.transform.position, self.entity.stats.current_speed.value, entities, tilemap=tilemap)
                 return
-        self.random_movement(entities)
+        self.random_movement(entities, tilemap=tilemap)
 
-    def random_movement(self, entities):
+    def random_movement(self, entities, tilemap=None):
         if self.timer <= 0:
             self.timer = random.randint(FPS, FPS*3)
 
@@ -132,5 +143,5 @@ class AiMovementComponent:
             # self.destination = self.entity.transform.position + offset
             self.destination = offset
 
-        move_towards_with_separation(self.entity.transform.position, self.destination, self.entity.stats.current_speed.value, entities)
+        move_towards_with_separation(self.entity.transform.position, self.destination, self.entity.stats.current_speed.value, entities, tilemap=tilemap)
         self.timer -= 1
