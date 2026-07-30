@@ -21,9 +21,18 @@ def start_game(username, dev=False):
 
 
     # -- | GAME OBJECTS | --
+    # STATUS
+    paused = False
+
     # TEXT
     death_text = TextComponent(WIDTH//2, HEIGHT//2, "You have died!", size=50, color=COLORS[14])
+    paused_text = TextComponent(WIDTH//2, HEIGHT//2, "Paused", size=50, color=COLORS[6])
     player_text = TextComponent(20,670, f"Player: {username}")
+
+    # OVERLAY
+    dark_overlay = pygame.Surface((WIDTH, HEIGHT))
+    dark_overlay.set_alpha(160)
+    dark_overlay.fill((0, 0, 0))
 
     # MAP
     world_map = TileMap("game/assets/maps/tileset.png", "game/assets/maps/forest_layer1.csv", "game/assets/maps/forest_layer2.csv")
@@ -64,30 +73,37 @@ def start_game(username, dev=False):
                 running = False
 
             # -- | HANDLE EVENT | --
-            # ENTITIES
-            entity_manager.handle_event(event)
+            if not paused:
+                # ENTITIES
+                entity_manager.handle_event(event)
 
             # DEV TOOLS
             dev_tools.handle_event(event)
 
+            # PAUSE
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE and not player.stats.is_dead:
+                    paused = not paused
+
 
         # -- | UPDATE | --
-        # ENTITIES
-        entity_manager.update(dt, world_map)
+        if not paused:
+            # ENTITIES
+            entity_manager.update(dt, world_map)
 
-        # MOVING CAMERA
-        main_camera.update()
+            # MOVING CAMERA
+            main_camera.update()
 
-        # STATS
-        ui_stats.update()
+            # STATS
+            ui_stats.update()
 
-        # SPAWNING
-        spawn_timer -= dt
-        if spawn_timer <= 0:
-            x = random.randint(TILE_SIZE, TILE_SIZE * 29)
-            y = random.randint(TILE_SIZE, TILE_SIZE * 29)
-            entity_manager.add_enemy(Enemy(x, y, target=player))
-            spawn_timer = 10
+            # SPAWNING
+            spawn_timer -= dt
+            if spawn_timer <= 0:
+                x = random.randint(TILE_SIZE, TILE_SIZE * 29)
+                y = random.randint(TILE_SIZE, TILE_SIZE * 29)
+                entity_manager.add_enemy(Enemy(x, y, target=player))
+                spawn_timer = 10
 
 
 
@@ -107,10 +123,15 @@ def start_game(username, dev=False):
         # OVERLAY
         ui_stats.draw(screen, static_camera)
 
-        # TEXT
+        # TEXT & OVERLAY
         player_text.draw(screen, static_camera, shadow=True)
         if player.stats.is_dead:
+            screen.blit(dark_overlay, (0,0))
             death_text.draw(screen, static_camera, center=True, shadow=True)
+
+        if paused:
+            screen.blit(dark_overlay, (0,0))
+            paused_text.draw(screen, static_camera, center=True, shadow=True)
 
 
         pygame.display.flip()
