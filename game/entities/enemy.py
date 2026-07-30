@@ -33,7 +33,7 @@ class Enemy:
 
         resources = [
             ResourceDrop(self.transform, coin_count, "coin"),
-            ResourceDrop(self.transform, 5, "xp"),
+            ResourceDrop(self.transform, 2, "xp"),
         ]
         return resources
 

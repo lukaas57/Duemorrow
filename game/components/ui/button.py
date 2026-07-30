@@ -15,12 +15,17 @@ class Button:
         self.surface = pygame.Surface((width, height))
         self.set_color(self.color)
 
-        self.on_click = on_click
+        self.on_click = None
+        self.set_on_click(on_click)
+
         self.hovering = False
 
     def set_color(self, new_color):
         self.color = new_color
         self.surface.fill(self.color)
+
+    def set_on_click(self, on_click):
+        self.on_click = on_click
 
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:

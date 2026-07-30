@@ -7,7 +7,7 @@ class Value:
 
 
 class StatsComponent:
-    def __init__(self, hp: int, speed: int, damage: int, energy=0, defense=0, xp=0, coins=0):
+    def __init__(self, hp: int, speed: int, damage: int, energy=0, defense=0, xp=0, coins=0, knockback=5):
         self.max_hp = Value(hp)
         self.current_hp = Value(hp)
 
@@ -15,7 +15,7 @@ class StatsComponent:
 
         self.max_energy = Value(energy)
         self.current_energy = Value(energy)
-        self.energy_regen = 1
+        self.energy_regen = 0.5
 
         self.base_speed = Value(speed)
         self.current_speed = Value(speed)
@@ -23,6 +23,8 @@ class StatsComponent:
         self.damage = Value(damage)
 
         self.defense = Value(defense)
+
+        self.knockback = Value(knockback)
 
         self.coins = Value(coins)
 
@@ -38,8 +40,27 @@ class StatsComponent:
     def heal(self, value: int) -> None:
         self.current_hp.value = min(self.current_hp.value + value, self.max_hp.value)
 
+    def add_max_hp(self, value):
+        self.max_hp.value += value
+
     def add_coins(self, value: int) -> None:
         self.coins.value += value
+
+    def add_speed(self, value):
+        self.base_speed.value += value
+        self.current_speed.value += value
+
+    def add_defense(self, value):
+        self.defense.value += value
+
+    def add_damage(self, value):
+        self.damage.value += value
+
+    def add_max_energy(self, value):
+        self.max_energy.value += value
+
+    def add_knockback(self, value):
+        self.knockback.value += value
 
     def add_energy(self, value: int) -> None:
         self.current_energy.value = min(self.current_energy.value + value, self.max_energy.value)

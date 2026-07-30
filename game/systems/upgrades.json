@@ -1,42 +1,44 @@
 [
   {
     "name" : "Health increase",
-    "description" : "+5 maximum health increase",
-    "icon" : "",
+    "description" : "+5 maximum and\ncurrent health",
+    "icon" : "game/assets/textures/icons/hp.png",
     "stat" : "max_hp",
-    "type" : "flat",
     "value" : 5
   },
   {
     "name" : "Energy increase",
-    "description" : "+1 maximum energy increase",
-    "icon" : "",
+    "description" : "+2 maximum energy",
+    "icon" : "game/assets/textures/icons/energy.png",
     "stat" : "max_energy",
-    "type" : "flat",
-    "value" : 1
+    "value" : 2
   },
   {
     "name" : "Damage increase",
-    "description" : "+2 damage increase",
-    "icon" : "",
+    "description" : "+2 damage",
+    "icon" : "game/assets/textures/icons/damage.png",
     "stat" : "damage",
-    "type" : "flat",
     "value" : 2
   },
   {
     "name" : "Speed increase",
-    "description" : "+1 speed increase",
-    "icon" : "",
+    "description" : "+1 base speed",
+    "icon" : "game/assets/textures/icons/speed.png",
     "stat" : "base_speed",
-    "type" : "flat",
     "value" : 1
   },
   {
     "name" : "Defense increase",
-    "description" : "+1 defense increase",
-    "icon" : "",
+    "description" : "+2 defense",
+    "icon" : "game/assets/textures/icons/defense.png",
     "stat" : "defense",
-    "type" : "flat",
-    "value" : 1
+    "value" : 2
+  },
+  {
+    "name" : "Knockback increase",
+    "description" : "+3 knockback power",
+    "icon" : "game/assets/textures/placeholder.png",
+    "stat" : "knockback",
+    "value" : 3
   }
 ]

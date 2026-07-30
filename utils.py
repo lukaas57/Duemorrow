@@ -1,5 +1,6 @@
 import os
 import sys
+import json
 
 WIDTH = 1000
 HEIGHT = 720
@@ -32,3 +33,8 @@ def resource_path(relative_path):
 
     project_base = os.path.dirname(os.path.abspath(__file__))
     return os.path.join(project_base, relative_path)
+
+def load_json_list(file):
+    with open(file, "r", encoding="utf-8") as file:
+        json_list = json.load(file)
+    return json_list

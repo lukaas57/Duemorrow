@@ -142,9 +142,9 @@ def start_game(username, dev=False):
             death_text.draw(screen, static_camera, center=True, shadow=True)
 
         # UPGRADE SCREEN
-        upgrade_screen.draw(screen)
         if upgrade_screen.active:
             screen.blit(dark_overlay, (0,0))
+        upgrade_screen.draw(screen, static_camera)
 
         if paused:
             screen.blit(dark_overlay, (0,0))

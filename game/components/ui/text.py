@@ -17,21 +17,27 @@ class TextComponent:
         self.text = text
 
     def draw(self, screen: Surface, camera: Camera, center=False, shadow=False) -> None:
-        text_surface = self.font.render(self.text, False, self.color)
-        shadow_surface = self.font.render(self.text, False, COLORS[0])
+        base_pos = camera.apply(self)
+        line_height = self.font.get_linesize() + 4
 
-        draw_pos = camera.apply(self)
+        lines = self.text.split('\n')
 
-        if shadow:
-            shadow_draw_pos = draw_pos[0], draw_pos[1] + PIXEL_SIZE
+        for i, line in enumerate(lines):
+            text_surface = self.font.render(line, False, self.color)
+            shadow_surface = self.font.render(line, False, COLORS[0])
+
+            line_y = base_pos[1] + (i * line_height)
+
+            if shadow:
+                shadow_pos = (base_pos[0], line_y + PIXEL_SIZE)
+                if center:
+                    shadow_rect = shadow_surface.get_rect(center=shadow_pos)
+                    screen.blit(shadow_surface, shadow_rect)
+                else:
+                    screen.blit(shadow_surface, shadow_pos)
+
             if center:
-                shadow_rect = shadow_surface.get_rect(center=shadow_draw_pos)
-                screen.blit(shadow_surface, shadow_rect)
+                text_rect = text_surface.get_rect(center=(base_pos[0], line_y))
+                screen.blit(text_surface, text_rect)
             else:
-                screen.blit(shadow_surface, shadow_draw_pos)
-
-        if center:
-            text_rect = text_surface.get_rect(center=draw_pos)
-            screen.blit(text_surface, text_rect)
-        else:
-            screen.blit(text_surface, draw_pos)
+                screen.blit(text_surface, (base_pos[0], line_y))
