@@ -15,7 +15,7 @@ class StatsComponent:
 
         self.max_energy = Value(energy)
         self.current_energy = Value(energy)
-        self.energy_regen = 0.02
+        self.energy_regen = 1
 
         self.base_speed = Value(speed)
         self.current_speed = Value(speed)
@@ -44,9 +44,9 @@ class StatsComponent:
     def add_energy(self, value: int) -> None:
         self.current_energy.value = min(self.current_energy.value + value, self.max_energy.value)
 
-    def restore_energy(self) -> None:
+    def restore_energy(self, dt) -> None:
         if self.max_energy.value != 0 and self.max_energy.value != self.current_energy.value:
-            self.current_energy.value = min(self.current_energy.value + self.energy_regen, self.max_energy.value)
+            self.current_energy.value = min(self.current_energy.value + self.energy_regen * dt, self.max_energy.value)
 
     def use_energy(self, value: int) -> bool:
         if self.current_energy.value - value < 0:
@@ -68,11 +68,11 @@ class StatsComponent:
         else:
             self.damage_sound.play()
 
-    def update(self) -> None:
+    def update(self, dt) -> None:
         if self.is_dead and self.death_timer > 0:
             self.death_timer -= 1
 
-        self.restore_energy()
+        self.restore_energy(dt)
 
 
 class LevelingComponent:

@@ -34,7 +34,7 @@ class Player:
             self.energy_bar.draw(screen, camera)
 
     def update(self, dt, tilemap=None):
-        self.stats.update()
+        self.stats.update(dt)
 
         if self.stats.is_dead:
             if not self.death_visual_set:

@@ -1,0 +1,45 @@
+import pygame
+from pygame import Vector2
+
+from game.components.transform import TransformComponent
+from utils import TILE_SIZE, COLORS
+
+def placeholder():
+    print("Button has no function yet")
+
+class Button:
+    def __init__(self, x, y, width=TILE_SIZE, height=TILE_SIZE, color=COLORS[1], on_click=placeholder):
+        self.transform = TransformComponent(x, y, width, height)
+        self.color = color
+
+        self.surface = pygame.Surface((width, height))
+        self.set_color(self.color)
+
+        self.on_click = on_click
+        self.hovering = False
+
+    def set_color(self, new_color):
+        self.color = new_color
+        self.surface.fill(self.color)
+
+    def handle_event(self, event):
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:
+                if self.hovering:
+                    self.on_click()
+
+    def update(self, mouse_pos: Vector2):
+        is_mouse_over = (
+                self.transform.x <= mouse_pos.x <= self.transform.x + self.transform.width and
+                self.transform.y <= mouse_pos.y <= self.transform.y + self.transform.height
+        )
+
+        if is_mouse_over and not self.hovering:
+            self.hovering = True
+            self.set_color(COLORS[2])
+        elif not is_mouse_over and self.hovering:
+            self.hovering = False
+            self.set_color(COLORS[1])
+
+    def draw(self, screen):
+        screen.blit(self.surface, self.transform.position)

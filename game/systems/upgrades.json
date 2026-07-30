@@ -1,0 +1,42 @@
+[
+  {
+    "name" : "Health increase",
+    "description" : "+5 maximum health increase",
+    "icon" : "",
+    "stat" : "max_hp",
+    "type" : "flat",
+    "value" : 5
+  },
+  {
+    "name" : "Energy increase",
+    "description" : "+1 maximum energy increase",
+    "icon" : "",
+    "stat" : "max_energy",
+    "type" : "flat",
+    "value" : 1
+  },
+  {
+    "name" : "Damage increase",
+    "description" : "+2 damage increase",
+    "icon" : "",
+    "stat" : "damage",
+    "type" : "flat",
+    "value" : 2
+  },
+  {
+    "name" : "Speed increase",
+    "description" : "+1 speed increase",
+    "icon" : "",
+    "stat" : "base_speed",
+    "type" : "flat",
+    "value" : 1
+  },
+  {
+    "name" : "Defense increase",
+    "description" : "+1 defense increase",
+    "icon" : "",
+    "stat" : "defense",
+    "type" : "flat",
+    "value" : 1
+  }
+]

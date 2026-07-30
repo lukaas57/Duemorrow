@@ -1,9 +1,11 @@
 import random
 
 import pygame
+from pygame import Vector2
 
 from game.components.ui.text import TextComponent
 from game.components.ui.tracker import StatsTrackerComponent
+from game.systems.upgrade import UpgradeScreen
 from game.tools.camera import Camera
 from game.tools.dev_tools import DevTools
 from game.entities.enemy import Enemy
@@ -26,7 +28,7 @@ def start_game(username, dev=False):
 
     # TEXT
     death_text = TextComponent(WIDTH//2, HEIGHT//2, "You have died!", size=50, color=COLORS[14])
-    paused_text = TextComponent(WIDTH//2, HEIGHT//2, "Paused", size=50, color=COLORS[6])
+    paused_text = TextComponent(WIDTH//2, HEIGHT//2, "Paused", size=50, color=COLORS[5])
     player_text = TextComponent(20,670, f"Player: {username}")
 
     # OVERLAY
@@ -52,12 +54,14 @@ def start_game(username, dev=False):
     # DEV TOOLS
     dev_tools = DevTools(entity_manager.enemies, entity_manager.player, main_camera, enabled=dev)
 
-
-    # -- | BEFORE GAME SETUP | --
+    # -- | TESTING | --
     # for i in range(5):
     #     x = random.randint(TILE_SIZE, TILE_SIZE * 29)
     #     y = random.randint(TILE_SIZE, TILE_SIZE * 29)
     #     entity_manager.add_enemy(Enemy(x,y, target=player))
+
+    # UPGRADE SCREEN
+    upgrade_screen = UpgradeScreen(player.stats)
 
     # SPAWN TIMER
     spawn_timer = 1
@@ -73,9 +77,13 @@ def start_game(username, dev=False):
                 running = False
 
             # -- | HANDLE EVENT | --
-            if not paused:
+            if not paused and not upgrade_screen.active:
                 # ENTITIES
                 entity_manager.handle_event(event)
+
+            if not paused:
+                # UPGRADE SCREEN
+                upgrade_screen.handle_event(event)
 
             # DEV TOOLS
             dev_tools.handle_event(event)
@@ -87,7 +95,7 @@ def start_game(username, dev=False):
 
 
         # -- | UPDATE | --
-        if not paused:
+        if not paused and not upgrade_screen.active:
             # ENTITIES
             entity_manager.update(dt, world_map)
 
@@ -103,8 +111,12 @@ def start_game(username, dev=False):
                 x = random.randint(TILE_SIZE, TILE_SIZE * 29)
                 y = random.randint(TILE_SIZE, TILE_SIZE * 29)
                 entity_manager.add_enemy(Enemy(x, y, target=player))
-                spawn_timer = 10
+                spawn_timer = 15
 
+        if not paused:
+            # UPGRADE SCREEN
+            mouse_pos = Vector2(pygame.mouse.get_pos())
+            upgrade_screen.update(mouse_pos)
 
 
         # -- | DRAW | --
@@ -129,10 +141,14 @@ def start_game(username, dev=False):
             screen.blit(dark_overlay, (0,0))
             death_text.draw(screen, static_camera, center=True, shadow=True)
 
+        # UPGRADE SCREEN
+        upgrade_screen.draw(screen)
+        if upgrade_screen.active:
+            screen.blit(dark_overlay, (0,0))
+
         if paused:
             screen.blit(dark_overlay, (0,0))
             paused_text.draw(screen, static_camera, center=True, shadow=True)
-
 
         pygame.display.flip()
     pygame.quit()
