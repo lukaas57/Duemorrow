@@ -1,4 +1,6 @@
 import pygame
+from pygame import Vector2
+
 from game.components.sprite import DirectionalSpriteComponent, AnimationComponent
 from game.components.transform import TransformComponent
 from game.components.sound import SoundComponent
@@ -20,9 +22,17 @@ class CombatComponent:
 
         self.slash_frames = [f"game/assets/textures/slash/slash{i}.png" for i in range(1, 5)]
 
+        self.is_dashing = False
+        self.dash_duration = 0.2
+        self.dash_cooldown = 0
+        self.dash_speed = 800
+        self.dash_direction = Vector2(0,0)
+
+        self.dash_sound = SoundComponent("game/assets/sounds/dash.mp3")
+
     def handle_event(self, event, entities):
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            if not self.is_attacking and self.entity.stats.use_energy(self.energy_cost):
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_x:
+            if not self.is_attacking and not self.is_dashing and self.entity.stats.use_energy(self.energy_cost):
                 self.start_attack()
 
                 if self.slash_transform:
@@ -33,6 +43,34 @@ class CombatComponent:
                         if self.slash_transform.check_collision(entity.transform):
                             entity.stats.take_damage(self.entity)
                             entity.combat_physics.apply_knockback(self.entity.transform, self.entity.stats.knockback.value)
+
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_z:
+            if not self.is_attacking and not self.is_dashing and self.dash_cooldown <= 0:
+                self.start_dash()
+
+
+
+    def start_dash(self):
+        self.is_dashing = True
+        self.dash_sound.play()
+        self.dash_duration = 0.2
+        if self.entity.movement.velocity.length() > 0:
+            self.dash_direction = self.entity.movement.velocity.normalize()
+        else:
+            direction = self.entity.transform.direction
+
+            match direction:
+                case "up":
+                    self.dash_direction = Vector2(0,-1)
+                case "down":
+                    self.dash_direction = Vector2(0, 1)
+                case "right":
+                    self.dash_direction = Vector2(1, 0)
+                case "left":
+                    self.dash_direction = Vector2(-1, 0)
+                case _:
+                    self.dash_direction = Vector2(0, 1)
+
 
     def start_attack(self):
         self.is_attacking = True
@@ -92,6 +130,23 @@ class CombatComponent:
                 self.slash_transform = None
                 self.slash_sprite = None
                 self.slash_animation = None
+
+
+        if self.dash_cooldown > 0:
+            self.dash_cooldown -= dt
+
+        if self.is_dashing:
+            self.dash_duration -= dt
+            move_step = self.dash_direction * self.dash_speed * dt
+            player_vector = self.entity.transform.position
+            new_pos = player_vector + move_step
+
+            player_vector.update(new_pos)
+
+            if self.dash_duration <= 0:
+                self.is_dashing = False
+                self.dash_cooldown = 1
+                self.entity.movement.velocity = Vector2(0,0)
 
     def draw(self, screen, camera=None):
         if self.is_attacking and self.slash_sprite:

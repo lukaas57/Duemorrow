@@ -19,6 +19,7 @@ class UpgradeScreen:
         self.upgrades = load_json_list("game/systems/upgrades.json")
         self.needed_xp = 10
         self.cards = []
+        self.applied_upgrades = []
 
     def get_cards(self, on_click):
         upgrades = self.upgrades
@@ -48,6 +49,8 @@ class UpgradeScreen:
         return cards
 
     def apply_upgrade(self, upgrade_data):
+        self.applied_upgrades.append(upgrade_data)
+
         stat_name = upgrade_data["stat"]
         value = upgrade_data["value"]
 
