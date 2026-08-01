@@ -108,10 +108,12 @@ def start_game(username, dev=False):
             # SPAWNING
             spawn_timer -= dt
             if spawn_timer <= 0:
-                for i in range(1 + len(upgrade_screen.applied_upgrades)//2):
-                    x = random.randint(TILE_SIZE, TILE_SIZE * 29)
-                    y = random.randint(TILE_SIZE, TILE_SIZE * 29)
-                    entity_manager.add_enemy(Enemy(x, y, target=player))
+                print(len(entity_manager.enemies))
+                if len(entity_manager.enemies) < 100:
+                    for i in range(1 + min(len(upgrade_screen.applied_upgrades)//2, 9)):
+                        x = random.randint(TILE_SIZE, TILE_SIZE * 29)
+                        y = random.randint(TILE_SIZE, TILE_SIZE * 29)
+                        entity_manager.add_enemy(Enemy(x, y, target=player))
                 spawn_timer = 15
 
         if not paused:
