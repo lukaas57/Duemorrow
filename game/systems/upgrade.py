@@ -17,7 +17,7 @@ class UpgradeScreen:
         self.active = False
         self.stats = stats
         self.upgrades = load_json_list("game/systems/upgrades.json")
-        self.needed_xp = 10
+        self.needed_xp = 2
         self.cards = []
         self.applied_upgrades = []
 
@@ -50,6 +50,8 @@ class UpgradeScreen:
 
     def apply_upgrade(self, upgrade_data):
         self.applied_upgrades.append(upgrade_data)
+        self.stats.xp.value -= self.needed_xp
+        self.needed_xp = min(2 + 2 * len(self.applied_upgrades), 20)
 
         stat_name = upgrade_data["stat"]
         value = upgrade_data["value"]
@@ -80,7 +82,6 @@ class UpgradeScreen:
         self.toggle_active()
 
     def toggle_active(self):
-        self.stats.xp.value -= self.needed_xp
         self.active = not self.active
 
     def handle_event(self, event):

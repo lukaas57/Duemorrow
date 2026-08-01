@@ -15,17 +15,17 @@
   },
   {
     "name" : "Damage increase",
-    "description" : "+2 damage",
+    "description" : "+3 damage",
     "icon" : "game/assets/textures/icons/damage.png",
     "stat" : "damage",
-    "value" : 2
+    "value" : 3
   },
   {
     "name" : "Speed increase",
-    "description" : "+1 base speed",
+    "description" : "+0.5 base speed",
     "icon" : "game/assets/textures/icons/speed.png",
     "stat" : "base_speed",
-    "value" : 1
+    "value" : 0.5
   },
   {
     "name" : "Defense increase",

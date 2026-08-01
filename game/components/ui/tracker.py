@@ -21,8 +21,11 @@ class ValueTrackerComponent:
 
         self.text = TextComponent(text_x, text_y, str(int(self.value.value)), size=size)
 
-    def update(self) -> None:
-        self.text.set_text(str(int(self.value.value)))
+    def update(self, whole=None) -> None:
+        string = str(round(self.value.value,1))
+        if whole:
+            string = string + f"/{whole}"
+        self.text.set_text(string)
 
     def draw(self, screen: Surface, camera: Camera) -> None:
         self.sprite.draw(screen, camera)
@@ -55,9 +58,12 @@ class StatsTrackerComponent:
 
             current_y += tracker.transform.height + spacing
 
-    def update(self) -> None:
-        for tracker in self.trackers:
-            tracker.update()
+    def update(self, whole=None) -> None:
+        for i, tracker in enumerate(self.trackers):
+            if i == 1:
+                tracker.update(whole=whole)
+            else:
+                tracker.update()
 
     def draw(self, screen: Surface, camera: Camera) -> None:
         for tracker in self.trackers:

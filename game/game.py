@@ -103,14 +103,14 @@ def start_game(username, dev=False):
             main_camera.update()
 
             # STATS
-            ui_stats.update()
+            ui_stats.update(upgrade_screen.needed_xp)
 
             # SPAWNING
             spawn_timer -= dt
             if spawn_timer <= 0:
                 print(len(entity_manager.enemies))
                 if len(entity_manager.enemies) < 100:
-                    for i in range(1 + min(len(upgrade_screen.applied_upgrades)//2, 9)):
+                    for i in range(1 + min(len(upgrade_screen.applied_upgrades)//2, 19)):
                         x = random.randint(TILE_SIZE, TILE_SIZE * 29)
                         y = random.randint(TILE_SIZE, TILE_SIZE * 29)
                         entity_manager.add_enemy(Enemy(x, y, target=player))
