@@ -13,7 +13,7 @@ class Player:
 
     def __init__(self):
         self.transform = TransformComponent(WIDTH//2 - TILE_SIZE//2,HEIGHT//2 - TILE_SIZE//2)
-        self.stats = StatsComponent(100, 4, 10, xp=50,energy=2, defense=0)
+        self.stats = StatsComponent(100, 4, 10, xp=0,energy=2, defense=0)
 
         self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/player.png")
 
