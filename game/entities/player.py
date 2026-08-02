@@ -13,14 +13,15 @@ class Player:
 
     def __init__(self):
         self.transform = TransformComponent(WIDTH//2 - TILE_SIZE//2,HEIGHT//2 - TILE_SIZE//2)
-        self.stats = StatsComponent(100, 4, 10, xp=0,energy=1, defense=0)
-        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color=COLORS[8])
-        self.energy_bar = BarComponent(self.stats.current_energy, self.stats.max_energy, self.transform, height=4,color=COLORS[10], offset_y=1)
+        self.stats = StatsComponent(100, 4, 10, xp=50,energy=2, defense=0)
 
         self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/player.png")
 
         self.movement = MovementComponent(self)
         self.combat = CombatComponent(self)
+
+        self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color=COLORS[8])
+        self.energy_bar = BarComponent(self.stats.current_energy, self.stats.max_energy, self.transform, height=4, color=COLORS[10], offset_y=1, idicator_val=self.combat.energy_cost)
 
         self.death_visual_set = False
 

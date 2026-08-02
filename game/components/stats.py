@@ -15,7 +15,7 @@ class StatsComponent:
 
         self.max_energy = Value(energy)
         self.current_energy = Value(energy)
-        self.energy_regen = 0.5
+        self.energy_regen = 1
 
         self.base_speed = Value(speed)
         self.current_speed = Value(speed)
@@ -28,6 +28,8 @@ class StatsComponent:
 
         self.coins = Value(coins)
 
+        self.total_xp = Value(0)
+
         self.is_dead = False
         self.death_timer = 40
 
@@ -36,6 +38,7 @@ class StatsComponent:
 
     def add_xp(self, value: int) -> None:
         self.xp.value += value
+        self.total_xp.value += value
 
     def heal(self, value: int) -> None:
         self.current_hp.value = min(self.current_hp.value + value, self.max_hp.value)

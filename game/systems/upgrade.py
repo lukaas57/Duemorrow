@@ -51,7 +51,7 @@ class UpgradeScreen:
     def apply_upgrade(self, upgrade_data):
         self.applied_upgrades.append(upgrade_data)
         self.stats.xp.value -= self.needed_xp
-        self.needed_xp = min(2 + 2 * len(self.applied_upgrades), 20)
+        self.needed_xp = min(2 + 2 * len(self.applied_upgrades), 40)
 
         stat_name = upgrade_data["stat"]
         value = upgrade_data["value"]

@@ -30,6 +30,8 @@ def start_game(username, dev=False):
     death_text = TextComponent(WIDTH//2, HEIGHT//2, "You have died!", size=50, color=COLORS[14])
     paused_text = TextComponent(WIDTH//2, HEIGHT//2, "Paused", size=50, color=COLORS[5])
     player_text = TextComponent(20,670, f"Player: {username}")
+    score_text = TextComponent(20, 630, "")
+    upgrade_count_text = TextComponent(20, 590, "")
 
     # OVERLAY
     dark_overlay = pygame.Surface((WIDTH, HEIGHT))
@@ -104,13 +106,15 @@ def start_game(username, dev=False):
 
             # STATS
             ui_stats.update(upgrade_screen.needed_xp)
+            score_text.set_text(f"Score: {player.stats.total_xp.value}")
+            upgrade_count_text.set_text(f"Upgrades: {len(upgrade_screen.applied_upgrades)}")
 
             # SPAWNING
             spawn_timer -= dt
             if spawn_timer <= 0:
                 print(len(entity_manager.enemies))
                 if len(entity_manager.enemies) < 100:
-                    for i in range(1 + min(len(upgrade_screen.applied_upgrades)//2, 19)):
+                    for i in range(1 + min(len(upgrade_screen.applied_upgrades)//2, 40)):
                         x = random.randint(TILE_SIZE, TILE_SIZE * 29)
                         y = random.randint(TILE_SIZE, TILE_SIZE * 29)
                         entity_manager.add_enemy(Enemy(x, y, target=player))
@@ -140,6 +144,8 @@ def start_game(username, dev=False):
 
         # TEXT & OVERLAY
         player_text.draw(screen, static_camera, shadow=True)
+        score_text.draw(screen,static_camera, shadow=True)
+        upgrade_count_text.draw(screen,static_camera,shadow=True)
         if player.stats.is_dead:
             screen.blit(dark_overlay, (0,0))
             death_text.draw(screen, static_camera, center=True, shadow=True)
