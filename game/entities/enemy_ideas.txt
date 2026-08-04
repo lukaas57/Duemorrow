@@ -1,0 +1,5 @@
+poison
+slow
+stun
+armor shred
+weakness

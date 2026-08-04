@@ -8,8 +8,12 @@ def placeholder():
     print("Button has no function yet")
 
 class Button:
-    def __init__(self, x, y, width=TILE_SIZE, height=TILE_SIZE, color=COLORS[1], on_click=placeholder):
+    def __init__(self, x, y, width=TILE_SIZE, height=TILE_SIZE, color=COLORS[1], on_click=placeholder, center=False):
         self.transform = TransformComponent(x, y, width, height)
+
+        if center:
+            self.transform.position -= Vector2(width//2, height//2)
+
         self.color = color
 
         self.surface = pygame.Surface((width, height))
@@ -48,3 +52,4 @@ class Button:
 
     def draw(self, screen):
         screen.blit(self.surface, self.transform.position)
+

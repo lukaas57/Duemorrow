@@ -1,0 +1,16 @@
+health regen
+shield after taking dmg
+energy regen
+thorns
+life steal
+multipliers
+
+scaling with other stats:
+    - scaling knockback with current energy
+    - scaling armor with missing health
+    - scaling with upgrades gained
+    - scaling with coins
+
+every third attack stronger attack
+
+passive income
