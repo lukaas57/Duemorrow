@@ -5,7 +5,7 @@ from pygame import Vector2
 
 from game.components.ui.button import Button
 from game.components.ui.text import TextComponent
-from game.components.ui.tracker import StatsTrackerComponent
+from game.overlays.overlay import MainOverlay
 from game.systems.upgrade import UpgradeScreen
 from game.tools.camera import Camera
 from game.tools.dev_tools import DevTools
@@ -15,164 +15,174 @@ from game.tools.tile_manager import TileMap
 from utils import *
 from game.entities.player import Player
 
-def start_game(username, dev=False):
-    # -- | PYGAME SETUP | --
-    pygame.init()
-    screen = pygame.display.set_mode((WIDTH, HEIGHT))
-    clock = pygame.time.Clock()
-    running = True
+class Game:
+    def __init__(self, username: str, dev=False):
+        # -- | PYGAME SETUP | --
+        pygame.init()
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.clock = pygame.time.Clock()
+        self.running = True
+        self.username = username
+        print(username)
+        self.dev = dev
 
+        # -- | GAME STATE | --
+        self.paused = False
+        self.total_time = 0
 
-    # -- | GAME OBJECTS | --
-    # STATUS
-    paused = False
+        # -- | ASSETS & UI | --
+        # OVERLAY
+        self.main_overlay = None
 
-    # TIMER
-    total_time = 0
+        self.dark_overlay = pygame.Surface((WIDTH, HEIGHT))
+        self.dark_overlay.set_alpha(160)
+        self.dark_overlay.fill((0, 0, 0))
 
-    # TEXT
-    death_text = TextComponent(WIDTH//2, HEIGHT//2, "You have died!", size=50, color=COLORS[14])
-    paused_text = TextComponent(WIDTH//2, HEIGHT//2, "Paused", size=50, color=COLORS[5])
-    player_text = TextComponent(20,670, f"Player: {username}")
-    upgrade_count_text = TextComponent(20, 630, "")
-    score_text = TextComponent(20, 590, "")
-    time_passed = TextComponent(WIDTH//2, 32, "")
+        # TEXT
+        self.death_text = TextComponent(WIDTH // 2, HEIGHT // 2, "You have died!", size=50, color=COLORS[14])
+        self.paused_text = TextComponent(WIDTH // 2, HEIGHT // 2, "Paused", size=50, color=COLORS[5])
 
-    # BUTTONS
-    restart_game = Button(WIDTH//2, HEIGHT*0.7, center=True)
+        # MAP
+        self.world_map = TileMap("game/assets/maps/tileset.png", "game/assets/maps/forest_layer1.csv",
+                            "game/assets/maps/forest_layer2.csv")
 
-    # OVERLAY
-    dark_overlay = pygame.Surface((WIDTH, HEIGHT))
-    dark_overlay.set_alpha(160)
-    dark_overlay.fill((0, 0, 0))
+        # -- | GAME OBJECTS | --
+        # ENTITIES
+        self.player = None
+        self.entity_manager = None
 
-    # MAP
-    world_map = TileMap("game/assets/maps/tileset.png", "game/assets/maps/forest_layer1.csv", "game/assets/maps/forest_layer2.csv")
+        # CAMERAS
+        self.main_camera = None
+        self.static_camera = Camera()
 
-    # ENTITIES
-    player = Player()
-    entity_manager = EntityManager(player)
-    entity_manager.set_obstacles(world_map.get_obstacles())
+        # DEV TOOLS
+        self.dev_tools = None
 
-    # CAMERAS
-    main_camera = Camera(player.transform)
-    static_camera = Camera()
+        # UPGRADE SCREEN
+        self.upgrade_screen = None
 
-    # STATS
-    ui_stats = StatsTrackerComponent(player.stats)
+        # SPAWN TIMER
+        self.spawn_timer = 1
 
-    # DEV TOOLS
-    dev_tools = DevTools(entity_manager.enemies, entity_manager.player, main_camera, enabled=dev)
+        # BUTTONS
+        self.restart_button = Button(WIDTH // 2, HEIGHT * 0.7, center=True)
 
-    # UPGRADE SCREEN
-    upgrade_screen = UpgradeScreen(player.stats)
+        self.restart()
 
-    # SPAWN TIMER
-    spawn_timer = 1
+    def restart(self):
+        self.player = Player()
+        self.entity_manager = EntityManager(self.player)
+        self.entity_manager.set_obstacles(self.world_map.get_obstacles())
 
+        self.main_camera = Camera(self.player.transform)
 
-    # -- | GAME LOOP | --
-    while running:
-        time = clock.tick(FPS)
-        dt = time / 1000.0
+        self.main_overlay = MainOverlay(self.player)
 
+        self.dev_tools = DevTools(self.entity_manager.enemies, self.entity_manager.player, self.main_camera, enabled=self.dev)
+
+        self.upgrade_screen = UpgradeScreen(self.player.stats)
+
+        self.spawn_timer = 1
+
+        self.total_time = 0
+
+        self.restart_button.set_on_click(self.restart)
+
+    def run(self):
+        while self.running:
+            frame_ms = self.clock.tick(FPS)
+            dt = frame_ms / 1000.0
+
+            self.handle_event()
+            self.update(dt)
+            self.draw()
+
+            pygame.display.flip()
+        pygame.quit()
+
+    def handle_event(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                running = False
+                self.running = False
 
-            # -- | HANDLE EVENT | --
-            if not paused and not upgrade_screen.active:
+            if not self.paused and not self.upgrade_screen.active:
                 # ENTITIES
-                entity_manager.handle_event(event)
+                self.entity_manager.handle_event(event)
 
-            if not paused:
+            if not self.paused:
                 # UPGRADE SCREEN
-                upgrade_screen.handle_event(event)
+                self.upgrade_screen.handle_event(event)
 
             # DEV TOOLS
-            dev_tools.handle_event(event)
+            self.dev_tools.handle_event(event)
+
+            # RESTART
+            if self.player.stats.is_dead:
+                self.restart_button.handle_event(event)
 
             # PAUSE
             if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE and not player.stats.is_dead:
-                    paused = not paused
+                if event.key == pygame.K_ESCAPE and not self.player.stats.is_dead:
+                    self.paused = not self.paused
 
 
-        # -- | UPDATE | --
-        if not paused and not upgrade_screen.active:
+    def update(self, dt):
+        mouse_pos = Vector2(pygame.mouse.get_pos())
+
+        if self.player.stats.is_dead:
+            self.restart_button.update(mouse_pos)
+
+        if self.paused:
+            return
+
+        self.upgrade_screen.update(mouse_pos)
+
+        if self.upgrade_screen.active:
+            return
+
+        self.total_time += dt
+
+        self.entity_manager.update(dt, self.world_map)
+        self.main_camera.update()
+        self.main_overlay.update(len(self.upgrade_screen.applied_upgrades), self.total_time, self.upgrade_screen.needed_xp)
+
+        self.spawn_timer -= dt
+        if self.spawn_timer <= 0:
+            if len(self.entity_manager.enemies) < 100:
+                for _ in range(1 + min(len(self.upgrade_screen.applied_upgrades) // 2, 40)):
+                    x = random.randint(TILE_SIZE, TILE_SIZE * 29)
+                    y = random.randint(TILE_SIZE, TILE_SIZE * 29)
+                    self.entity_manager.add_enemy(Enemy(x, y, target=self.player))
+            self.spawn_timer = 15.0
 
 
-            # ENTITIES
-            entity_manager.update(dt, world_map)
-
-            # MOVING CAMERA
-            main_camera.update()
-
-            # STATS
-            ui_stats.update(upgrade_screen.needed_xp)
-            score_text.set_text(f"Score: {player.stats.total_xp.value}")
-            upgrade_count_text.set_text(f"Upgrades: {len(upgrade_screen.applied_upgrades)}")
-
-            total_time += dt
-            time_passed.set_text(f"{int(total_time)}")
-
-            # SPAWNING
-            spawn_timer -= dt
-            if spawn_timer <= 0:
-                if len(entity_manager.enemies) < 100:
-                    for i in range(1 + min(len(upgrade_screen.applied_upgrades)//2, 40)):
-                        x = random.randint(TILE_SIZE, TILE_SIZE * 29)
-                        y = random.randint(TILE_SIZE, TILE_SIZE * 29)
-                        entity_manager.add_enemy(Enemy(x, y, target=player))
-                spawn_timer = 15
-
-        # RESTART BUTTON
-        if player.stats.is_dead:
-            mouse_pos = Vector2(pygame.mouse.get_pos())
-            restart_game.update(mouse_pos)
-
-        if not paused:
-            # UPGRADE SCREEN
-            mouse_pos = Vector2(pygame.mouse.get_pos())
-            upgrade_screen.update(mouse_pos)
-
-
-        # -- | DRAW | --
+    def draw(self):
         # BACKGROUND
-        screen.fill(COLORS[5])
+        self.screen.fill(COLORS[5])
 
         # WORLD 1ST LAYER
-        world_map.draw_layer(world_map.map_layer1, screen, main_camera)
+        self.world_map.draw_layer(self.world_map.map_layer1, self.screen, self.main_camera)
 
         # ENTITIES
-        entity_manager.draw(screen, main_camera)
+        self.entity_manager.draw(self.screen, self.main_camera)
 
         # UI BARS
-        entity_manager.draw_ui(screen, main_camera)
+        self.entity_manager.draw_ui(self.screen, self.main_camera)
 
         # OVERLAY
-        ui_stats.draw(screen, static_camera)
-
-        # TEXT & OVERLAY
-        player_text.draw(screen, static_camera, shadow=True)
-        score_text.draw(screen,static_camera, shadow=True)
-        upgrade_count_text.draw(screen,static_camera,shadow=True)
-        time_passed.draw(screen,static_camera, shadow=True, center=True)
+        self.main_overlay.draw(self.screen, self.static_camera)
 
         # DEATH SCREEN
-        if player.stats.is_dead:
-            screen.blit(dark_overlay, (0,0))
-            death_text.draw(screen, static_camera, center=True, shadow=True)
-            restart_game.draw(screen)
+        if self.player.stats.is_dead:
+            self.screen.blit(self.dark_overlay, (0, 0))
+            self.death_text.draw(self.screen, self.static_camera, center=True, shadow=True)
+            self.restart_button.draw(self.screen)
 
         # UPGRADE SCREEN
-        if upgrade_screen.active:
-            screen.blit(dark_overlay, (0,0))
-        upgrade_screen.draw(screen, static_camera)
+        if self.upgrade_screen.active:
+            self.screen.blit(self.dark_overlay, (0, 0))
+        self.upgrade_screen.draw(self.screen, self.static_camera)
 
-        if paused:
-            screen.blit(dark_overlay, (0,0))
-            paused_text.draw(screen, static_camera, center=True, shadow=True)
-
-        pygame.display.flip()
-    pygame.quit()
+        if self.paused:
+            self.screen.blit(self.dark_overlay, (0, 0))
+            self.paused_text.draw(self.screen, self.static_camera, center=True, shadow=True)

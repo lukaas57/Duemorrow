@@ -2,7 +2,7 @@ import re
 import tkinter as tk
 from tkinter import messagebox
 from database import database
-from game.game import start_game
+from game.game import Game
 
 components = []
 
@@ -43,7 +43,8 @@ def login():
         messagebox.showinfo("Success", "You were logged in!")
         root.destroy()
 
-        start_game(username)
+        game = Game(username)
+        game.run()
     else:
         messagebox.showerror("Error","Wrong login!")
 
