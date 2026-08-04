@@ -1,7 +1,8 @@
-from game.game import start_game
+from game.game import Game
 
 def main_dev():
-    start_game('jano', True)
+    game = Game("jano", True)
+    game.run()
 
 if __name__ == "__main__":
     main_dev()
