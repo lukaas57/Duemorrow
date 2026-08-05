@@ -91,7 +91,7 @@ class Game:
 
         self.spawn_timer = 1
 
-        self.total_time = 290
+        self.total_time = 0
 
         self.restart_button.set_on_click(self.restart)
 
