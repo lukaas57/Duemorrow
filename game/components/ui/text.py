@@ -16,6 +16,9 @@ class TextComponent:
     def set_text(self, text: str) -> None:
         self.text = text
 
+    def set_color(self, color):
+        self.color = color
+
     def draw(self, screen: Surface, camera: Camera, center=False, shadow=False) -> None:
         base_pos = camera.apply(self)
         line_height = self.font.get_linesize() + 4

@@ -29,7 +29,7 @@ class Game:
 
         # -- | GAME STATE | --
         self.paused = False
-        self.total_time = 0
+        self.total_time = 270
 
         # -- | ASSETS & UI | --
         # OVERLAY
@@ -80,22 +80,26 @@ class Game:
 
         self.main_camera = Camera(self.player.transform)
 
-        self.main_overlay = MainOverlay(self.player)
 
         self.dev_tools = DevTools(self.entity_manager.enemies, self.entity_manager.player, self.main_camera, enabled=self.dev)
 
         self.upgrade_screen = UpgradeScreen(self.player.stats)
 
-        self.day_summary = DaySummary(self.player)
-        self.day_summary.next_day_button.set_on_click(self.restart_day)
+        self.restart_button.set_on_click(self.restart)
+
+        self.day_summary = DaySummary(self.player, self.restart_button)
+        self.day_summary.next_day_button.set_on_click(self.next_day)
+
+        self.main_overlay = MainOverlay(self.player, self.day_summary)
 
         self.spawn_timer = 1
 
         self.total_time = 0
 
-        self.restart_button.set_on_click(self.restart)
 
-    def restart_day(self):
+    def next_day(self):
+        self.day_summary.next_day()
+
         self.spawn_timer = 1
 
         self.total_time = 0
@@ -151,6 +155,7 @@ class Game:
 
         if self.player.stats.is_dead:
             self.restart_button.update(mouse_pos)
+            return
 
         if self.paused:
             return
