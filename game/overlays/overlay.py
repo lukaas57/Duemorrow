@@ -17,8 +17,10 @@ class MainOverlay:
 
 
     def update(self, upgrade_count, total_time, needed_xp):
-        minutes = int(total_time // 60)
-        seconds = int(total_time % 60)
+        time = 301 - total_time
+
+        minutes = int(time // 60)
+        seconds = int(time % 60)
 
         self.ui_stats.update(needed_xp)
         self.score_text.set_text(f"Score: {self.player.stats.total_xp.value}")

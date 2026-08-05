@@ -6,6 +6,7 @@ from pygame import Vector2
 from game.components.ui.button import Button
 from game.components.ui.text import TextComponent
 from game.overlays.overlay import MainOverlay
+from game.systems.day import DaySummary
 from game.systems.upgrade import UpgradeScreen
 from game.tools.camera import Camera
 from game.tools.dev_tools import DevTools
@@ -61,6 +62,9 @@ class Game:
         # UPGRADE SCREEN
         self.upgrade_screen = None
 
+        # DAY SUMMARY
+        self.day_summary = None
+
         # SPAWN TIMER
         self.spawn_timer = 1
 
@@ -82,11 +86,24 @@ class Game:
 
         self.upgrade_screen = UpgradeScreen(self.player.stats)
 
+        self.day_summary = DaySummary(self.player)
+        self.day_summary.next_day_button.set_on_click(self.restart_day)
+
+        self.spawn_timer = 1
+
+        self.total_time = 290
+
+        self.restart_button.set_on_click(self.restart)
+
+    def restart_day(self):
         self.spawn_timer = 1
 
         self.total_time = 0
 
-        self.restart_button.set_on_click(self.restart)
+        self.player.transform.position = Vector2(len(self.world_map.map_layer1)*TILE_SIZE//2,len(self.world_map.map_layer1)*TILE_SIZE//2)
+
+        self.entity_manager.enemies = []
+        self.entity_manager.resource_drops = []
 
     def run(self):
         while self.running:
@@ -120,6 +137,9 @@ class Game:
             if self.player.stats.is_dead:
                 self.restart_button.handle_event(event)
 
+            # DAY SUMMARY
+            self.day_summary.handle_event(event)
+
             # PAUSE
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE and not self.player.stats.is_dead:
@@ -136,8 +156,9 @@ class Game:
             return
 
         self.upgrade_screen.update(mouse_pos)
+        self.day_summary.update(self.total_time, mouse_pos)
 
-        if self.upgrade_screen.active:
+        if self.upgrade_screen.active or self.day_summary.active:
             return
 
         self.total_time += dt
@@ -182,6 +203,11 @@ class Game:
         if self.upgrade_screen.active:
             self.screen.blit(self.dark_overlay, (0, 0))
         self.upgrade_screen.draw(self.screen, self.static_camera)
+
+        # DAY SUMMARY
+        if self.day_summary.active:
+            self.screen.blit(self.dark_overlay, (0, 0))
+        self.day_summary.draw(self.screen, self.static_camera)
 
         if self.paused:
             self.screen.blit(self.dark_overlay, (0, 0))
