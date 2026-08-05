@@ -101,7 +101,7 @@ class UpgradeScreen:
             for card in self.cards:
                 card.update(mouse_pos)
 
-    def draw(self, screen, camera=None):
+    def draw(self, screen, camera):
         if self.active:
             for card in self.cards:
                 card.draw(screen, camera)

@@ -5,6 +5,8 @@ class EntityManager:
         self.resource_drops = []
         self.obstacles = []
 
+        self.enemies_killed = 0
+
     def add_enemy(self, enemy):
         self.enemies.append(enemy)
 
@@ -35,6 +37,7 @@ class EntityManager:
             if enemy.stats.death_timer <= 0:
                 self.resource_drops.extend(enemy.drop_resources())
                 self.enemies.remove(enemy)
+                self.enemies_killed += 1
 
 
     def draw(self, screen, camera):

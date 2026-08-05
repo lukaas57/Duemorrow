@@ -2,17 +2,23 @@ import pygame
 from pygame import Vector2
 
 from game.components.transform import TransformComponent
+from game.components.ui.text import TextComponent
 from utils import TILE_SIZE, COLORS
 
 def placeholder():
     print("Button has no function yet")
 
 class Button:
-    def __init__(self, x, y, width=TILE_SIZE, height=TILE_SIZE, color=COLORS[1], on_click=placeholder, center=False):
+    def __init__(self, x, y, width=TILE_SIZE, height=TILE_SIZE, color=COLORS[1], on_click=placeholder, center=False, text=None):
         self.transform = TransformComponent(x, y, width, height)
+
+        if text:
+            self.text = TextComponent(x+width//2, y+height//2, text=text)
 
         if center:
             self.transform.position -= Vector2(width//2, height//2)
+            if text:
+                self.text = TextComponent(x, y, text=text)
 
         self.color = color
 
@@ -46,10 +52,13 @@ class Button:
         if is_mouse_over and not self.hovering:
             self.hovering = True
             self.set_color(COLORS[2])
+            self.text.set_color(COLORS[10])
         elif not is_mouse_over and self.hovering:
             self.hovering = False
             self.set_color(COLORS[1])
+            self.text.set_color(COLORS[4])
 
-    def draw(self, screen):
+    def draw(self, screen, camera):
         screen.blit(self.surface, self.transform.position)
+        self.text.draw(screen,camera, center=True, shadow=True)
 

@@ -77,7 +77,7 @@ class Game:
         self.spawn_timer = 1
 
         # BUTTONS
-        self.restart_button = Button(WIDTH // 2, HEIGHT * 0.7, center=True)
+        self.restart_button = Button(WIDTH // 2, HEIGHT * 0.7, width=3.5*TILE_SIZE, center=True, text="Restart")
 
         self.restart()
 
@@ -211,7 +211,7 @@ class Game:
         if self.player.stats.is_dead:
             self.screen.blit(self.dark_overlay, (0, 0))
             self.death_text.draw(self.screen, self.static_camera, center=True, shadow=True)
-            self.restart_button.draw(self.screen)
+            self.restart_button.draw(self.screen, self.static_camera)
 
         # UPGRADE SCREEN
         if self.upgrade_screen.active:

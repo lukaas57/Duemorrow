@@ -32,7 +32,7 @@ class UpgradeCard:
         self.button.update(mouse_pos)
 
     def draw(self, screen, camera):
-        self.button.draw(screen)
+        self.button.draw(screen, camera)
         self.icon.draw(screen, camera, shadow=True)
         self.name.draw(screen, camera, center=True)
         self.description.draw(screen, camera, center=True)

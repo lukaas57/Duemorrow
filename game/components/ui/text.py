@@ -6,7 +6,7 @@ from utils import resource_path, PIXEL_SIZE, COLORS
 
 
 class TextComponent:
-    def __init__(self, x: int, y: int, text: str, font="game/assets/fonts/PressStart2P.ttf", size=24, color=COLORS[4]):
+    def __init__(self, x, y, text: str, font="game/assets/fonts/PressStart2P.ttf", size=24, color=COLORS[4]):
         self.font = pygame.font.Font(resource_path(font), size)
         self.text = text
         self.x = x

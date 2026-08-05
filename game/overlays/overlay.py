@@ -16,7 +16,7 @@ class MainOverlay:
         self.score_text = TextComponent(20, HEIGHT*0.90, "")
         self.time_passed = TextComponent(WIDTH // 2, 32, "")
         self.day = TextComponent(WIDTH//2, 64, "", size=20)
-        self.min_day_cost = TextComponent(WIDTH//2, 96, "", size=20)
+        self.daily_fee = TextComponent(WIDTH // 2, 96, "", size=20)
 
         self.ui_stats = StatsTrackerComponent(player.stats)
 
@@ -28,7 +28,7 @@ class MainOverlay:
         self.time_passed.set_text(f"{minutes:02d}:{seconds:02d}")
         self.day.set_text(f"Day {self.day_summary.day}")
 
-        self.min_day_cost.set_text(f"Night cost: {self.day_summary.min_day_cost}")
+        self.daily_fee.set_text(f"Daily fee: {self.day_summary.daily_fee}")
 
         self.ui_stats.update(needed_xp)
 
@@ -42,4 +42,4 @@ class MainOverlay:
         self.upgrade_count_text.draw(screen, camera, shadow=True)
         self.time_passed.draw(screen, camera, shadow=True, center=True)
         self.day.draw(screen, camera, shadow=True, center=True)
-        self.min_day_cost.draw(screen, camera, shadow=True, center=True)
+        self.daily_fee.draw(screen, camera, shadow=True, center=True)
