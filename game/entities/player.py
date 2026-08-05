@@ -11,8 +11,8 @@ from  game.tools.camera import Camera
 
 class Player:
 
-    def __init__(self):
-        self.transform = TransformComponent(WIDTH//2 - TILE_SIZE//2,HEIGHT//2 - TILE_SIZE//2)
+    def __init__(self, x=WIDTH//2 - TILE_SIZE//2,y=HEIGHT//2 - TILE_SIZE//2):
+        self.transform = TransformComponent(x,y)
         self.stats = StatsComponent(100, 4, 10, xp=0,energy=2, defense=0)
 
         self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/player.png")
@@ -44,7 +44,7 @@ class Player:
             return
 
         self.movement.update(dt, tilemap)
-        self.combat.update(dt)
+        self.combat.update(dt, tilemap)
 
     def handle_event(self, event, entities):
         if self.stats.is_dead:

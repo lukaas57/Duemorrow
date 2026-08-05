@@ -117,7 +117,7 @@ class CombatComponent:
             self.slash_transform.x = player_center_x - self.slash_transform.width / 2
             self.slash_transform.y = p_transform.y + p_transform.height
 
-    def update(self, dt):
+    def update(self, dt, tilemap):
         if self.is_attacking and self.slash_animation:
             self.slash_animation.update(dt)
 
@@ -141,7 +141,8 @@ class CombatComponent:
             player_vector = self.entity.transform.position
             new_pos = player_vector + move_step
 
-            player_vector.update(new_pos)
+            if not tilemap.tile_collision(new_pos):
+                player_vector.update(new_pos)
 
             if self.dash_duration <= 0:
                 self.is_dashing = False

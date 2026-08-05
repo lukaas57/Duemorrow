@@ -70,7 +70,7 @@ class Game:
         self.restart()
 
     def restart(self):
-        self.player = Player()
+        self.player = Player(x=len(self.world_map.map_layer1)*TILE_SIZE//2,y=len(self.world_map.map_layer1)*TILE_SIZE//2)
         self.entity_manager = EntityManager(self.player)
         self.entity_manager.set_obstacles(self.world_map.get_obstacles())
 

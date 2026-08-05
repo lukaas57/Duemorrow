@@ -37,7 +37,7 @@
   {
     "name" : "Knockback increase",
     "description" : "+3 knockback power",
-    "icon" : "game/assets/textures/placeholder.png",
+    "icon" : "game/assets/textures/icons/knockback.png",
     "stat" : "knockback",
     "value" : 3
   }
