@@ -17,11 +17,14 @@ class MainOverlay:
 
 
     def update(self, upgrade_count, total_time, needed_xp):
+        minutes = int(total_time // 60)
+        seconds = int(total_time % 60)
+
         self.ui_stats.update(needed_xp)
         self.score_text.set_text(f"Score: {self.player.stats.total_xp.value}")
         self.upgrade_count_text.set_text(f"Upgrades: {upgrade_count}")
 
-        self.time_passed.set_text(f"{int(total_time)}")
+        self.time_passed.set_text(f"{minutes:02d}:{seconds:02d}")
 
 
     def draw(self, screen, camera):
