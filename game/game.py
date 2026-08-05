@@ -26,6 +26,14 @@ class Game:
         self.username = username
         print(username)
         self.dev = dev
+        pygame.display.set_caption("GameMDB")
+        pygame.display.set_icon(
+            pygame.transform.scale(
+                pygame.image.load(
+                    resource_path("game/assets/textures/entities/zombie.png")).convert_alpha(),
+                (TILE_SIZE, TILE_SIZE)
+            )
+        )
 
         # -- | GAME STATE | --
         self.paused = False
@@ -105,6 +113,7 @@ class Game:
         self.total_time = 0
 
         self.player.transform.position = Vector2(len(self.world_map.map_layer1)*TILE_SIZE//2,len(self.world_map.map_layer1)*TILE_SIZE//2)
+        self.player.stats.restore_hp()
 
         self.entity_manager.enemies = []
         self.entity_manager.resource_drops = []

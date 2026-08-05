@@ -46,6 +46,9 @@ class StatsComponent:
     def add_max_hp(self, value):
         self.max_hp.value += value
 
+    def restore_hp(self):
+        self.current_hp.value = self.max_hp.value
+
     def add_coins(self, value: int) -> None:
         self.coins.value += value
 

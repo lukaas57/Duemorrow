@@ -34,7 +34,7 @@ class DaySummary:
 
         self.player.stats.coins.value -= self.min_day_cost
 
-        self.min_day_cost *= self.day
+        self.min_day_cost = int(self.min_day_cost * 1.5)
 
 
     def handle_event(self, event):
@@ -81,6 +81,8 @@ class DaySummary:
         self.next_day_button.draw(screen)
         self.shop_button.draw(screen)
 
+
+    #TODO: add skip day mechanics if enough gold
 
 
     # xp earned
