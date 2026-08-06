@@ -39,7 +39,7 @@ class DaySummary:
         self.coins_earned = 0
         self.xp_gained = 0
 
-        self.daily_fee = int(self.daily_fee * 1.5)
+        self.daily_fee = int(self.daily_fee * 2)
 
 
     def handle_event(self, event):

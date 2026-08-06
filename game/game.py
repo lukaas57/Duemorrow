@@ -169,6 +169,7 @@ class Game:
         if self.paused:
             return
 
+        self.main_overlay.update(len(self.upgrade_screen.applied_upgrades), self.total_time, self.upgrade_screen.needed_xp)
         self.upgrade_screen.update(mouse_pos)
         self.day_summary.update(self.total_time, mouse_pos)
 
@@ -179,7 +180,6 @@ class Game:
 
         self.entity_manager.update(dt, self.world_map)
         self.main_camera.update()
-        self.main_overlay.update(len(self.upgrade_screen.applied_upgrades), self.total_time, self.upgrade_screen.needed_xp)
 
         self.spawn_timer -= dt
         if self.spawn_timer <= 0:
