@@ -12,6 +12,8 @@ class Button:
     def __init__(self, x, y, width=TILE_SIZE, height=TILE_SIZE, color=COLORS[1], on_click=placeholder, center=False, text=None):
         self.transform = TransformComponent(x, y, width, height)
 
+        self.text = None
+
         if text:
             self.text = TextComponent(x+width//2, y+height//2, text=text)
 
@@ -52,13 +54,14 @@ class Button:
         if is_mouse_over and not self.hovering:
             self.hovering = True
             self.set_color(COLORS[2])
-            self.text.set_color(COLORS[10])
+            if self.text: self.text.set_color(COLORS[10])
         elif not is_mouse_over and self.hovering:
             self.hovering = False
             self.set_color(COLORS[1])
-            self.text.set_color(COLORS[4])
+            if self.text: self.text.set_color(COLORS[4])
 
     def draw(self, screen, camera):
         screen.blit(self.surface, self.transform.position)
-        self.text.draw(screen,camera, center=True, shadow=True)
+        if self.text:
+            self.text.draw(screen,camera, center=True, shadow=True)
 
