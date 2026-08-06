@@ -28,7 +28,7 @@ class DaySummary:
         self.succeeded_text = TextComponent(WIDTH//2, HEIGHT*0.25, "Day succeeded!", size=30, color=COLORS[8])
         self.failed_text = TextComponent(WIDTH//2, HEIGHT*0.25, "Day failed!", size=30, color=COLORS[14])
 
-        self.daily_fee = 0
+        self.daily_fee = 50
 
         self.failed = True
         self.active = False
@@ -38,8 +38,6 @@ class DaySummary:
         self.upgrade_count = 0
         self.coins_earned = 0
         self.xp_gained = 0
-
-        self.player.stats.coins.value -= self.daily_fee
 
         self.daily_fee = int(self.daily_fee * 1.5)
 
@@ -57,6 +55,8 @@ class DaySummary:
     def update(self, time, mouse_pos):
         if time >= 60 * 5 and not self.active:
             self.active  = True
+            self.player.stats.coins.value -= self.daily_fee
+            print(self.player.stats.coins.value)
             if self.player.stats.coins.value >= self.daily_fee:
                 self.failed = False
             else:
