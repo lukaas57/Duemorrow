@@ -96,6 +96,7 @@ class Game:
 
         self.day_summary = DaySummary(self.player, self.restart_button)
         self.day_summary.next_day_button.set_on_click(self.next_day)
+        self.player.stats.set_day_summary(self.day_summary)
 
         self.main_overlay = MainOverlay(self.player, self.day_summary)
 

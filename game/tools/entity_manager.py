@@ -38,6 +38,7 @@ class EntityManager:
                 self.resource_drops.extend(enemy.drop_resources())
                 self.enemies.remove(enemy)
                 self.enemies_killed += 1
+                self.player.stats.add_kill()
 
 
     def draw(self, screen, camera):

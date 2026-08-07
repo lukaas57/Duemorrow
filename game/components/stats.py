@@ -30,15 +30,33 @@ class StatsComponent:
 
         self.total_xp = Value(0)
 
+        self.total_upgrades = Value(0)
+
+        self.enemies_killed = Value(0)
+
+        self.day_summary = None
+
         self.is_dead = False
         self.death_timer = 40
 
         self.death_sound = SoundComponent("game/assets/sounds/death.mp3")
         self.damage_sound = SoundComponent("game/assets/sounds/damage.mp3")
 
+    def set_day_summary(self, day_summary):
+        self.day_summary = day_summary
+
     def add_xp(self, value: int) -> None:
         self.xp.value += value
         self.total_xp.value += value
+
+        if self.day_summary:
+            self.day_summary.xp_gained += value
+
+    def add_upgrade(self):
+        self.total_upgrades.value += 1
+
+        if self.day_summary:
+            self.day_summary.upgrade_count += 1
 
     def heal(self, value: int) -> None:
         self.current_hp.value = min(self.current_hp.value + value, self.max_hp.value)
@@ -51,6 +69,15 @@ class StatsComponent:
 
     def add_coins(self, value: int) -> None:
         self.coins.value += value
+
+        if self.day_summary:
+            self.day_summary.coins_earned += value
+
+    def add_kill(self):
+        self.enemies_killed.value += 1
+
+        if self.day_summary:
+            self.day_summary.enemies_killed += 1
 
     def add_speed(self, value):
         self.base_speed.value += value

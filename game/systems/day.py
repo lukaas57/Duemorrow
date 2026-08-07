@@ -32,7 +32,7 @@ class DaySummary:
         self.succeeded_text = TextComponent(WIDTH//2, HEIGHT*0.25, "Day succeeded!", size=30, color=COLORS[8])
         self.failed_text = TextComponent(WIDTH//2, HEIGHT*0.25, "Day failed!", size=30, color=COLORS[14])
 
-        self.daily_fee = 50
+        self.daily_fee = 1
 
         self.failed = True
         self.active = False
@@ -47,6 +47,7 @@ class DaySummary:
         self.upgrade_count = 0
         self.coins_earned = 0
         self.xp_gained = 0
+        self.enemies_killed = 0
 
         self.daily_fee = int(self.daily_fee * 2)
 
