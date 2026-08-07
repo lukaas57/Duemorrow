@@ -77,7 +77,7 @@ class Game:
         self.spawn_timer = 1
 
         # BUTTONS
-        self.restart_button = Button(WIDTH // 2, HEIGHT * 0.7, width=3.5*TILE_SIZE, center=True, text="Restart")
+        self.restart_button = Button(WIDTH // 2, HEIGHT * 0.7,height=TILE_SIZE * 0.7, width=3*TILE_SIZE, center=True, text="Restart")
 
         self.restart()
 
@@ -87,7 +87,6 @@ class Game:
         self.entity_manager.set_obstacles(self.world_map.get_obstacles())
 
         self.main_camera = Camera(self.player.transform)
-
 
         self.dev_tools = DevTools(self.entity_manager.enemies, self.entity_manager.player, self.main_camera, enabled=self.dev)
 
@@ -171,9 +170,12 @@ class Game:
 
         self.main_overlay.update(len(self.upgrade_screen.applied_upgrades), self.total_time, self.upgrade_screen.needed_xp)
         self.upgrade_screen.update(mouse_pos)
+        if self.upgrade_screen.active:
+            return
+
         self.day_summary.update(self.total_time, mouse_pos)
 
-        if self.upgrade_screen.active or self.day_summary.active:
+        if self.day_summary.active:
             return
 
         self.total_time += dt
@@ -184,7 +186,7 @@ class Game:
         self.spawn_timer -= dt
         if self.spawn_timer <= 0:
             if len(self.entity_manager.enemies) < 100:
-                for _ in range(1 + min(len(self.upgrade_screen.applied_upgrades) // 2, 40)):
+                for _ in range(self.day_summary.day + min(len(self.upgrade_screen.applied_upgrades) // 2, 40)):
                     x = random.randint(TILE_SIZE, TILE_SIZE * 29)
                     y = random.randint(TILE_SIZE, TILE_SIZE * 29)
                     self.entity_manager.add_enemy(Enemy(x, y, target=self.player))
@@ -211,17 +213,18 @@ class Game:
         if self.player.stats.is_dead:
             self.screen.blit(self.dark_overlay, (0, 0))
             self.death_text.draw(self.screen, self.static_camera, center=True, shadow=True)
-            self.restart_button.draw(self.screen, self.static_camera)
-
-        # UPGRADE SCREEN
-        if self.upgrade_screen.active:
-            self.screen.blit(self.dark_overlay, (0, 0))
-        self.upgrade_screen.draw(self.screen, self.static_camera)
+            self.restart_button.draw(self.screen, self.static_camera, shadow=True)
+            return
 
         # DAY SUMMARY
         if self.day_summary.active:
             self.screen.blit(self.dark_overlay, (0, 0))
         self.day_summary.draw(self.screen, self.static_camera)
+
+        # UPGRADE SCREEN
+        if self.upgrade_screen.active:
+            self.screen.blit(self.dark_overlay, (0, 0))
+        self.upgrade_screen.draw(self.screen, self.static_camera)
 
         if self.paused:
             self.screen.blit(self.dark_overlay, (0, 0))

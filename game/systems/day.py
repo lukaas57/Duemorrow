@@ -1,6 +1,6 @@
 from game.components.ui.button import Button
 from game.components.ui.text import TextComponent
-from utils import COLORS, WIDTH, HEIGHT, TILE_SIZE
+from utils import COLORS, WIDTH, HEIGHT, TILE_SIZE, PIXEL_SIZE
 
 
 class DaySummary:
@@ -8,16 +8,20 @@ class DaySummary:
         self.player = player
         self.shop = None
 
-        self.next_day_button = Button(WIDTH*0.6, HEIGHT * 0.7, width=TILE_SIZE*2, center=True, text="Next")
-        self.shop_button = Button(WIDTH*0.4, HEIGHT * 0.7, width=TILE_SIZE*2, center=True, text="Shop", color=COLORS[0])
+        self.next_day_button = Button(WIDTH*0.6, HEIGHT * 0.7, width=TILE_SIZE*2, height=TILE_SIZE * 0.7, center=True, text="Next")
+        self.shop_button = Button(WIDTH*0.4, HEIGHT * 0.7, width=TILE_SIZE*2, height=TILE_SIZE * 0.7, center=True, text="Shop", color=COLORS[0])
         self.restart_button = restart_button
+
+        self.end_day_button = Button(WIDTH*0.5, HEIGHT-TILE_SIZE//2,height=TILE_SIZE*0.7,width=TILE_SIZE*3,text="End day", center=True)
+        self.end_day_button.set_on_click(self.end_early)
+        self.can_end_early = False
+        self.ended_early = False
 
         self.day = 1
         self.upgrade_count = 0
         self.coins_earned = 0
         self.xp_gained = 0
         self.enemies_killed = 0
-        self.total_score = 0
 
         self.coins_text = TextComponent(WIDTH*0.25, HEIGHT*0.35, "")
         self.xp_text = TextComponent(WIDTH*0.25, HEIGHT*0.4, "")
@@ -33,7 +37,12 @@ class DaySummary:
         self.failed = True
         self.active = False
 
+    def end_early(self):
+        self.ended_early = True
+
     def next_day(self):
+        self.active = False
+
         self.day += 1
         self.upgrade_count = 0
         self.coins_earned = 0
@@ -43,6 +52,9 @@ class DaySummary:
 
 
     def handle_event(self, event):
+        if self.can_end_early:
+            self.end_day_button.handle_event(event)
+
         if self.active:
 
             if self.failed:
@@ -53,17 +65,22 @@ class DaySummary:
             self.shop_button.handle_event(event)
 
     def update(self, time, mouse_pos):
-        if time >= 60 * 5 and not self.active:
+        if self.player.stats.coins.value >= self.daily_fee and not self.active:
+            self.can_end_early = True
+            self.end_day_button.update(mouse_pos)
+        else:
+            self.can_end_early = False
+
+        if (time >= 60 * 5 and not self.active) or self.ended_early:
             self.active  = True
-            self.player.stats.coins.value -= self.daily_fee
-            print(self.player.stats.coins.value)
+            self.ended_early = False
+
             if self.player.stats.coins.value >= self.daily_fee:
                 self.failed = False
             else:
                 self.failed = True
 
-        elif time < 60 * 5 and self.active:
-            self.active = False
+            self.player.stats.coins.value -= self.daily_fee
 
         if self.active:
 
@@ -83,6 +100,9 @@ class DaySummary:
             # self.shop_button.update(mouse_pos)
 
     def draw(self, screen, camera):
+        if self.can_end_early:
+            self.end_day_button.draw(screen,camera, shadow=True)
+
         if not self.active:
             return
 
@@ -94,13 +114,10 @@ class DaySummary:
 
         if self.failed:
             self.failed_text.draw(screen, camera, center=True, shadow=True)
-            self.restart_button.draw(screen, camera)
+            self.restart_button.draw(screen, camera, shadow=True)
             return
 
         self.succeeded_text.draw(screen, camera, center=True, shadow=True)
 
-        self.next_day_button.draw(screen, camera)
-        self.shop_button.draw(screen, camera)
-
-
-    #TODO: add skip day mechanics if enough gold
+        self.next_day_button.draw(screen, camera, shadow=True)
+        self.shop_button.draw(screen, camera, shadow=True)

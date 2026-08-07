@@ -2,7 +2,7 @@ from game.components.sprite import SpriteComponent
 from game.components.transform import TransformComponent
 from game.components.ui.button import Button, placeholder
 from game.components.ui.text import TextComponent
-from utils import TILE_SIZE, COLORS
+from utils import TILE_SIZE, COLORS, PIXEL_SIZE
 
 
 class UpgradeCard:

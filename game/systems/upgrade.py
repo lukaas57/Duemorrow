@@ -21,6 +21,8 @@ class UpgradeScreen:
         self.cards = []
         self.applied_upgrades = []
 
+        self.active_timer = 2
+
     def get_cards(self, on_click):
         upgrades = self.upgrades
 
