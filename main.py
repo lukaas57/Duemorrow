@@ -1,7 +1,8 @@
-from login.login_window import show_login_window
+from game.game import Game
 
-def main():
-    show_login_window()
+def main_dev():
+    game = Game("user", False)
+    game.run()
 
 if __name__ == "__main__":
-    main()
+    main_dev()
