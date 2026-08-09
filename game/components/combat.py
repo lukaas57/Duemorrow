@@ -167,6 +167,6 @@ class AiBasicCombatComponent:
 
             if self.timer <= 0:
                 player.stats.take_damage(self.entity)
-                self.timer = 1.0
+                self.timer = self.attack_cooldown
         else:
             self.timer = 0.30

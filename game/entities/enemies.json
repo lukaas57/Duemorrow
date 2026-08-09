@@ -1,0 +1,67 @@
+{
+  "zombie": {
+    "stats": {
+      "hp": 100,
+      "speed": 3,
+      "damage": 10
+    },
+    "combat": {
+      "type": "basic",
+      "follow_distance" : 500,
+      "attack_cooldown" : 1.0
+    },
+    "drops": {
+      "xp": 2,
+      "coins": [1, 3]
+    },
+    "sprite": {
+      "width": 1,
+      "height": 1,
+      "sprite": "game/assets/textures/entities/zombie.png"
+    }
+  },
+
+  "tank": {
+    "stats": {
+      "hp": 300,
+      "speed": 1.5,
+      "damage": 20
+    },
+    "combat": {
+      "type": "basic",
+      "follow_distance" : 500,
+      "attack_cooldown" : 2.0
+    },
+    "drops": {
+      "xp": 10,
+      "coins": [5, 10]
+    },
+    "sprite": {
+      "width": 2,
+      "height": 2,
+      "sprite": "game/assets/textures/entities/giant_zombie.png"
+    }
+  },
+
+  "fast": {
+    "stats": {
+      "hp": 50,
+      "speed": 7,
+      "damage": 5
+    },
+    "combat": {
+      "type": "basic",
+      "follow_distance" : 300,
+      "attack_cooldown" : 0.3
+    },
+    "drops": {
+      "xp": 5,
+      "coins": [3, 5]
+    },
+    "sprite": {
+      "width": 1,
+      "height": 1,
+      "sprite": "game/assets/textures/placeholder.png"
+    }
+  }
+}

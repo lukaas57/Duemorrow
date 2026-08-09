@@ -1,3 +1,9 @@
+import random
+
+from game.entities.enemy import Enemy
+from utils import load_json_list, resource_path, TILE_SIZE
+
+
 class EntityManager:
     def __init__(self, player):
         self.player = player
@@ -5,9 +11,30 @@ class EntityManager:
         self.resource_drops = []
         self.obstacles = []
 
+        self.enemy_list = load_json_list("game/entities/enemies.json")
+
         self.enemies_killed = 0
 
-    def add_enemy(self, enemy):
+    def add_enemy(self, name):
+        x = random.randint(TILE_SIZE, TILE_SIZE * 29)
+        y = random.randint(TILE_SIZE, TILE_SIZE * 29)
+
+        entity = self.enemy_list[name]
+        sprite = entity["sprite"]
+        stats = entity["stats"]
+        combat = entity["combat"]
+        drops = entity["drops"]
+
+        enemy = Enemy(x,y, width=sprite["width"]*TILE_SIZE, height=sprite["height"]*TILE_SIZE,
+                      sprite=sprite["sprite"],
+                      target=self.player,
+                      hp=stats["hp"], speed=stats["speed"], damage=stats["damage"])
+
+        enemy.movement.following_distance = combat["follow_distance"]
+        enemy.combat.attack_cooldown = combat["attack_cooldown"]
+        enemy.stats.coins.value = random.randint(drops["coins"][0], drops["coins"][1])
+        enemy.stats.xp.value = drops["xp"]
+
         self.enemies.append(enemy)
 
     def add_resource_drop(self, resource):

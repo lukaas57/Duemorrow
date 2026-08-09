@@ -13,9 +13,9 @@ from utils import *
 
 
 class Enemy:
-    def __init__(self, x=200, y=200, target=None):
-        self.transform = TransformComponent(x,y)
-        self.stats = StatsComponent(100, 3, 10)
+    def __init__(self, x=200, y=200, width=TILE_SIZE, height=TILE_SIZE, target=None, hp=100, speed=3, damage=10, sprite="game/assets/textures/entities/zombie.png"):
+        self.transform = TransformComponent(x,y, width, height)
+        self.stats = StatsComponent(hp, speed, damage)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
 
         self.target = target
@@ -25,15 +25,14 @@ class Enemy:
 
         self.combat = AiBasicCombatComponent(self)
 
-        self.sprite = SpriteComponent(self.transform, image_path="game/assets/textures/entities/zombie.png")
+        self.sprite = SpriteComponent(self.transform, sprite)
         self.death_visual_set = False
 
-    def drop_resources(self) -> list[ResourceDrop]:
-        coin_count = random.randint(1,3)
 
+    def drop_resources(self) -> list[ResourceDrop]:
         resources = [
-            ResourceDrop(self.transform, coin_count, "coin"),
-            ResourceDrop(self.transform, 2, "xp"),
+            ResourceDrop(self.transform, self.stats.coins.value, "coin"),
+            ResourceDrop(self.transform, self.stats.xp.value, "xp"),
         ]
         return resources
 

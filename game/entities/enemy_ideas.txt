@@ -3,3 +3,5 @@ slow
 stun
 armor shred
 weakness
+
+add knockback resistance

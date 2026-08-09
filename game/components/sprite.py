@@ -7,6 +7,7 @@ class SpriteComponent:
     def __init__(self, transform, image_path="game/assets/textures/placeholder.png"):
         self.transform = transform
         self.image = None
+        self.shadow_surface = None
         self.set_image(image_path)
 
     def set_image(self, image_path):
@@ -15,14 +16,15 @@ class SpriteComponent:
             (int(self.transform.width), int(self.transform.height))
         )
 
+        mask = pygame.mask.from_surface(self.image)
+        self.shadow_surface = mask.to_surface(setcolor=COLORS[0], unsetcolor=(0, 0, 0, 0))
+
     def draw(self, screen, camera: Camera, shadow=False):
         draw_pos = camera.apply(self.transform)
 
-        if shadow:
-            shadow_draw_pos = draw_pos[0], draw_pos[1] + PIXEL_SIZE
-            mask = pygame.mask.from_surface(self.image)
-            shadow_surface = mask.to_surface(setcolor=COLORS[0], unsetcolor=(0, 0, 0, 0))
-            screen.blit(shadow_surface, shadow_draw_pos)
+        if shadow and self.shadow_surface:
+            shadow_draw_pos = (draw_pos[0], draw_pos[1] + PIXEL_SIZE)
+            screen.blit(self.shadow_surface, shadow_draw_pos)
 
         screen.blit(self.image, draw_pos)
 

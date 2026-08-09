@@ -188,10 +188,13 @@ class Game:
         if self.spawn_timer <= 0:
             if len(self.entity_manager.enemies) < 100:
                 scaler = max(self.day_summary.day * 2, len(self.upgrade_screen.applied_upgrades)//2)
-                for _ in range(self.day_summary.day + min(scaler, 40)):
-                    x = random.randint(TILE_SIZE, TILE_SIZE * 29)
-                    y = random.randint(TILE_SIZE, TILE_SIZE * 29)
-                    self.entity_manager.add_enemy(Enemy(x, y, target=self.player))
+                for i in range(self.day_summary.day + min(scaler, 40)):
+                    if i == 5:
+                        self.entity_manager.add_enemy("tank")
+                    if i == 8:
+                        self.entity_manager.add_enemy("fast")
+                    else:
+                        self.entity_manager.add_enemy("zombie")
             self.spawn_timer = 15.0
 
 
