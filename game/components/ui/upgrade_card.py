@@ -6,12 +6,12 @@ from utils import TILE_SIZE, COLORS, PIXEL_SIZE
 
 
 class UpgradeCard:
-    def __init__(self, x,y, width=TILE_SIZE*3, height=TILE_SIZE*5, icon="game/assets/textures/placeholder.png", on_click=placeholder):
+    def  __init__(self, x,y, width=TILE_SIZE*3, height=TILE_SIZE*5, icon="game/assets/textures/placeholder.png", on_click=placeholder):
         self.button = Button(x,y, width=width, height=height, on_click=on_click)
-        self.icon_transform = TransformComponent(x + TILE_SIZE, y + TILE_SIZE*1.5)
+        self.icon_transform = TransformComponent(TILE_SIZE,TILE_SIZE*1.5)
         self.icon = SpriteComponent(self.icon_transform, icon)
-        self.name = TextComponent(x + width//2 , y + TILE_SIZE//2, "Upgrade name",size=10)
-        self.description = TextComponent(x + width//2, y + TILE_SIZE * 2 + TILE_SIZE*1.5, "Description of the\ncurrent upgrade", size=10, color=COLORS[3])
+        self.name = TextComponent(width//2, TILE_SIZE//2, "Upgrade name",size=10)
+        self.description = TextComponent(width//2, TILE_SIZE * 2 + TILE_SIZE*1.5, "Description of the\ncurrent upgrade", size=10, color=COLORS[3])
 
     def set_icon(self, icon):
         self.icon.set_image(icon)
@@ -33,6 +33,8 @@ class UpgradeCard:
 
     def draw(self, screen, camera):
         self.button.draw(screen, camera)
-        self.icon.draw(screen, camera, shadow=True)
-        self.name.draw(screen, camera, center=True)
-        self.description.draw(screen, camera, center=True)
+        surface = self.button.surface
+
+        self.icon.draw(surface, camera, shadow=True)
+        self.name.draw(surface, camera, center=True)
+        self.description.draw(surface, camera, center=True)

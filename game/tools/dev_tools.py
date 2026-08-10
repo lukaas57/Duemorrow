@@ -6,10 +6,10 @@ from game.tools.camera import Camera
 
 
 class DevTools:
-    def __init__(self, enemies: list[Enemy], player: Player, camera: Camera, enabled=True):
+    def __init__(self, entity_manager, player: Player, camera: Camera, enabled=True):
         self.enabled = enabled
         self.camera = camera
-        self.enemies = enemies
+        self.entity_manager = entity_manager
         self.player = player
 
 
@@ -21,4 +21,14 @@ class DevTools:
             if event.key == pygame.K_F1:
                 mouse_x, mouse_y = pygame.mouse.get_pos()
                 mouse_x, mouse_y = mouse_x + self.camera.x, mouse_y + self.camera.y
-                self.enemies.append(Enemy(mouse_x, mouse_y, self.player))
+                self.entity_manager.add_enemy("zombie", mouse_x, mouse_y)
+
+            if event.key == pygame.K_F2:
+                mouse_x, mouse_y = pygame.mouse.get_pos()
+                mouse_x, mouse_y = mouse_x + self.camera.x, mouse_y + self.camera.y
+                self.entity_manager.add_enemy("giant zombie", mouse_x, mouse_y)
+
+            if event.key == pygame.K_F3:
+                mouse_x, mouse_y = pygame.mouse.get_pos()
+                mouse_x, mouse_y = mouse_x + self.camera.x, mouse_y + self.camera.y
+                self.entity_manager.add_enemy("fast", mouse_x, mouse_y)

@@ -19,9 +19,9 @@ class TextComponent:
     def set_color(self, color):
         self.color = color
 
-    def draw(self, screen: Surface, camera: Camera, center=False, shadow=False) -> None:
+    def draw(self, screen: Surface, camera: Camera, center=False, shadow=False, offset=4) -> None:
         base_pos = camera.apply(self)
-        line_height = self.font.get_linesize() + 4
+        line_height = self.font.get_linesize() + offset
 
         lines = self.text.split('\n')
 

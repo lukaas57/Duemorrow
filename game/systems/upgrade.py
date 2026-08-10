@@ -5,8 +5,8 @@ from pygame import Vector2
 from game.components.stats import StatsComponent
 from game.components.ui.button import Button
 from game.components.ui.upgrade_card import UpgradeCard
-from utils import TILE_SIZE, WIDTH, HEIGHT, load_json_list
-
+from utils import TILE_SIZE, load_json_list, resource_path
+import utils
 
 def add_stat(value, stat):
     stat.value += value
@@ -16,32 +16,27 @@ class UpgradeScreen:
     def __init__(self, stats : StatsComponent):
         self.active = False
         self.stats = stats
-        self.upgrades = load_json_list("game/systems/upgrades.json")
+        self.upgrades = load_json_list(resource_path("game/systems/upgrades.json"))
         self.needed_xp = 2
         self.cards = []
         self.applied_upgrades = []
+
+        self.window_size = Vector2(11 * TILE_SIZE, 5 * TILE_SIZE)
+        self.offset = 4 * TILE_SIZE
+
+        self.last_screen_size = (0,0)
 
         self.active_timer = 2
 
     def get_cards(self, on_click):
         upgrades = self.upgrades
-
         cards = []
 
-        one_width = 3 * TILE_SIZE
-        one_height = 5 * TILE_SIZE
-        offset = one_width + TILE_SIZE
-        width = 3 * one_width + 2 * TILE_SIZE
-        screen_center_x = WIDTH // 2
-        screen_center_y = HEIGHT // 2
-        draw_pos_x = screen_center_x - width // 2
-        draw_pos_y = screen_center_y - one_height // 2
-
         random_upgrades = random.sample(self.upgrades, 3)
-        for i, upgrade in enumerate(random_upgrades):
+        for upgrade in random_upgrades:
             on_click = lambda u=upgrade: self.apply_upgrade(u)
 
-            card = UpgradeCard(draw_pos_x + offset * i, draw_pos_y, on_click=on_click)
+            card = UpgradeCard(0, 0, on_click=on_click)
             card.set_icon(upgrade["icon"])
             card.set_name(upgrade["name"])
             card.set_description(upgrade["description"])
@@ -49,6 +44,13 @@ class UpgradeScreen:
             cards.append(card)
 
         return cards
+
+    def update_position(self, sw, sh):
+        center = Vector2(sw//2, sh//2)
+        draw_position = center - self.window_size//2
+
+        for i, card in enumerate(self.cards):
+            card.button.update_position(draw_position.x + i * self.offset, draw_position.y)
 
     def apply_upgrade(self, upgrade_data):
         self.applied_upgrades.append(upgrade_data)
@@ -106,6 +108,9 @@ class UpgradeScreen:
 
     def draw(self, screen, camera):
         if self.active:
+            if screen.get_size() != self.last_screen_size:
+                self.update_position(screen.get_width(), screen.get_height())
+
             for card in self.cards:
                 card.draw(screen, camera)
 

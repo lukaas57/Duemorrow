@@ -13,15 +13,15 @@ class Button:
     def __init__(self, x, y, width=TILE_SIZE, height=TILE_SIZE, color=COLORS[1], on_click=placeholder, center=False, text=None):
         self.transform = TransformComponent(x, y, width, height)
 
+        self.center = center
+
         self.text = None
 
         if text:
-            self.text = TextComponent(x+width//2, y+height//2, text=text)
+            self.text = TextComponent(width//2, height//2, text=text)
 
         if center:
             self.transform.position -= Vector2(width//2, height//2)
-            if text:
-                self.text = TextComponent(x, y, text=text)
 
         self.color = color
 
@@ -35,6 +35,13 @@ class Button:
         self.set_on_click(on_click)
 
         self.hovering = False
+
+    def update_position(self, x, y):
+        transform = self.transform
+        transform.position = Vector2(x, y)
+
+        if self.center:
+            self.transform.position -= Vector2(transform.width//2, transform.height//2)
 
     def set_color(self, new_color):
         self.color = new_color
@@ -72,5 +79,5 @@ class Button:
 
         screen.blit(self.surface, self.transform.position)
         if self.text:
-            self.text.draw(screen,camera, center=True, shadow=True)
+            self.text.draw(self.surface,camera, center=True, shadow=True)
 

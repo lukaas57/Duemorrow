@@ -3,6 +3,7 @@ import random
 import pygame
 from pygame import Vector2
 
+import utils
 from game.components.ui.button import Button
 from game.components.ui.text import TextComponent
 from game.overlays.overlay import MainOverlay
@@ -10,7 +11,6 @@ from game.systems.day import DaySummary
 from game.systems.upgrade import UpgradeScreen
 from game.tools.camera import Camera
 from game.tools.dev_tools import DevTools
-from game.entities.enemy import Enemy
 from game.tools.entity_manager import EntityManager
 from game.tools.tile_manager import TileMap
 from utils import *
@@ -23,14 +23,15 @@ class Game:
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         self.clock = pygame.time.Clock()
         self.running = True
+        self.fullscreen = False
         self.username = username
         print(username)
         self.dev = dev
-        pygame.display.set_caption("GameMDB")
+        pygame.display.set_caption("Duemorrow")
         pygame.display.set_icon(
             pygame.transform.scale(
                 pygame.image.load(
-                    resource_path("game/assets/textures/entities/zombie.png")).convert_alpha(),
+                    "game/assets/textures/entities/zombie.png").convert_alpha(),
                 (TILE_SIZE, TILE_SIZE)
             )
         )
@@ -88,7 +89,7 @@ class Game:
 
         self.main_camera = Camera(self.player.transform)
 
-        self.dev_tools = DevTools(self.entity_manager.enemies, self.entity_manager.player, self.main_camera, enabled=self.dev)
+        self.dev_tools = DevTools(self.entity_manager, self.entity_manager.player, self.main_camera, enabled=self.dev)
 
         self.upgrade_screen = UpgradeScreen(self.player.stats)
 
@@ -135,6 +136,18 @@ class Game:
             if event.type == pygame.QUIT:
                 self.running = False
 
+            if event.type == pygame.KEYDOWN:
+
+                # FULLSCREEN
+                if event.key == pygame.K_F11:
+                    self.fullscreen = not self.fullscreen
+
+                    if self.fullscreen:
+                        self.screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
+                    else:
+                        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+
+
             if not self.paused and not self.upgrade_screen.active:
                 # ENTITIES
                 self.entity_manager.handle_event(event)
@@ -162,6 +175,20 @@ class Game:
     def update(self, dt):
         mouse_pos = Vector2(pygame.mouse.get_pos())
 
+        # UPDATE UI TO SCREEN SIZE
+        if self.dark_overlay.get_size() != self.screen.get_size():
+            self.dark_overlay = pygame.Surface(self.screen.get_size())
+            self.dark_overlay.set_alpha(160)
+            self.dark_overlay.fill((0, 0, 0))
+
+            sw, sh = self.screen.get_width(), self.screen.get_height()
+
+            self.death_text.x, self.death_text.y = sw // 2, sh // 2
+            self.paused_text.x, self.paused_text.y = sw // 2, sh // 2
+
+            button = self.restart_button
+            button.transform.position = Vector2(sw // 2 - button.transform.width//2, sh * 0.7 - button.transform.height//2)
+
         if self.player.stats.is_dead:
             self.restart_button.update(mouse_pos)
             return
@@ -182,7 +209,7 @@ class Game:
         self.total_time += dt
 
         self.entity_manager.update(dt, self.world_map)
-        self.main_camera.update()
+        self.main_camera.update(self.screen)
 
         self.spawn_timer -= dt
         if self.spawn_timer <= 0:
@@ -190,7 +217,7 @@ class Game:
                 scaler = max(self.day_summary.day * 2, len(self.upgrade_screen.applied_upgrades)//2)
                 for i in range(self.day_summary.day + min(scaler, 40)):
                     if i == 5:
-                        self.entity_manager.add_enemy("tank")
+                        self.entity_manager.add_enemy("giant zombie")
                     if i == 8:
                         self.entity_manager.add_enemy("fast")
                     else:
