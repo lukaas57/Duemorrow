@@ -5,7 +5,7 @@ from utils import PIXEL_SIZE, COLORS
 
 
 class BarComponent:
-    def __init__(self, base, maximum, transform, offset_y=0, width=100, height=8, color=(195,56,70), idicator_val=None):
+    def __init__(self, base, maximum, transform, offset_y=0, width=100, height=8, color=(195,56,70), indicator_val=None):
         self.base = base
         self.maximum = maximum
 
@@ -17,7 +17,7 @@ class BarComponent:
         self.color = color
 
         self.ratio = None
-        self.indicator_val = idicator_val
+        self.indicator_val = indicator_val
 
         self.offset_y = offset_y
 

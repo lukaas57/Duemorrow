@@ -2,9 +2,30 @@ import os
 import sys
 import json
 
-WIDTH = 1000
-HEIGHT = 720
-FPS = 75
+def resource_path(relative_path):
+    if hasattr(sys, '_MEIPASS'):
+        return os.path.join(sys._MEIPASS, relative_path)
+
+    project_base = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(project_base, relative_path)
+
+def load_json_list(file):
+    with open(file, "r", encoding="utf-8") as file:
+        json_list = json.load(file)
+    return json_list
+
+settings = load_json_list("game/assets/settings.json")
+
+if not settings:
+    settings = {
+        "width": 1000,
+        "height": 720,
+        "FPS": 60
+    }
+
+WIDTH = settings["width"]
+HEIGHT = settings["height"]
+FPS = settings["FPS"]
 TILE_SIZE = 64
 TILE_RES = 16
 PIXEL_SIZE = TILE_SIZE // TILE_RES
@@ -26,15 +47,3 @@ COLORS = [
     (195, 56, 70),
     (147, 57, 66)
 ]
-
-def resource_path(relative_path):
-    if hasattr(sys, '_MEIPASS'):
-        return os.path.join(sys._MEIPASS, relative_path)
-
-    project_base = os.path.dirname(os.path.abspath(__file__))
-    return os.path.join(project_base, relative_path)
-
-def load_json_list(file):
-    with open(file, "r", encoding="utf-8") as file:
-        json_list = json.load(file)
-    return json_list

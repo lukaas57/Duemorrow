@@ -1,5 +1,5 @@
 import pygame.transform
-from utils import resource_path, PIXEL_SIZE, COLORS
+from utils import PIXEL_SIZE, COLORS
 from game.tools.camera import Camera
 
 
@@ -12,7 +12,7 @@ class SpriteComponent:
 
     def set_image(self, image_path):
         self.image = pygame.transform.scale(
-            pygame.image.load(resource_path(image_path)).convert_alpha(),
+            pygame.image.load(image_path).convert_alpha(),
             (int(self.transform.width), int(self.transform.height))
         )
 
@@ -43,7 +43,7 @@ class DirectionalSpriteComponent(SpriteComponent):
             return
 
         self.current_path = image_path
-        raw_image = pygame.image.load(resource_path(image_path)).convert_alpha()
+        raw_image = pygame.image.load(image_path).convert_alpha()
 
         raw_sprites = {
             "right": raw_image,

@@ -17,11 +17,12 @@
     "sprite": {
       "width": 1,
       "height": 1,
-      "sprite": "game/assets/textures/entities/zombie.png"
+      "sprite": "game/assets/textures/entities/zombie.png",
+      "dead_sprite": "game/assets/textures/entities/zombie_dead.png"
     }
   },
 
-  "tank": {
+  "giant zombie": {
     "stats": {
       "hp": 300,
       "speed": 1.5,
@@ -39,7 +40,8 @@
     "sprite": {
       "width": 2,
       "height": 2,
-      "sprite": "game/assets/textures/entities/giant_zombie.png"
+      "sprite": "game/assets/textures/entities/giant_zombie.png",
+      "dead_sprite": "game/assets/textures/entities/giant_zombie_dead.png"
     }
   },
 
@@ -51,7 +53,7 @@
     },
     "combat": {
       "type": "basic",
-      "follow_distance" : 300,
+      "follow_distance" : 350,
       "attack_cooldown" : 0.3
     },
     "drops": {
@@ -61,7 +63,8 @@
     "sprite": {
       "width": 1,
       "height": 1,
-      "sprite": "game/assets/textures/placeholder.png"
+      "sprite": "game/assets/textures/placeholder.png",
+      "dead_sprite": "game/assets/textures/placeholder.png"
     }
   }
 }

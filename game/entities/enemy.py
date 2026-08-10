@@ -13,7 +13,7 @@ from utils import *
 
 
 class Enemy:
-    def __init__(self, x=200, y=200, width=TILE_SIZE, height=TILE_SIZE, target=None, hp=100, speed=3, damage=10, sprite="game/assets/textures/entities/zombie.png"):
+    def __init__(self, x=200, y=200, width=TILE_SIZE, height=TILE_SIZE, target=None, hp=100, speed=3, damage=10, sprite="game/assets/textures/entities/zombie.png", dead_sprite="game/assets/textures/entities/zombie_dead.png"):
         self.transform = TransformComponent(x,y, width, height)
         self.stats = StatsComponent(hp, speed, damage)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
@@ -26,6 +26,7 @@ class Enemy:
         self.combat = AiBasicCombatComponent(self)
 
         self.sprite = SpriteComponent(self.transform, sprite)
+        self.dead_sprite = dead_sprite
         self.death_visual_set = False
 
 
@@ -41,7 +42,7 @@ class Enemy:
 
         if self.stats.is_dead:
             if not self.death_visual_set:
-                self.sprite.set_image("game/assets/textures/entities/zombie_dead.png")
+                self.sprite.set_image(self.dead_sprite)
                 self.death_visual_set = True
 
             self.combat_physics.update(dt)

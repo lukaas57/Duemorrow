@@ -2,12 +2,12 @@ import pygame
 from pygame import Surface
 
 from game.tools.camera import Camera
-from utils import resource_path, PIXEL_SIZE, COLORS
+from utils import PIXEL_SIZE, COLORS
 
 
 class TextComponent:
     def __init__(self, x, y, text: str, font="game/assets/fonts/PressStart2P.ttf", size=24, color=COLORS[4]):
-        self.font = pygame.font.Font(resource_path(font), size)
+        self.font = pygame.font.Font(font, size)
         self.text = text
         self.x = x
         self.y = y

@@ -21,7 +21,7 @@ class Player:
         self.combat = CombatComponent(self)
 
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform, color=COLORS[8])
-        self.energy_bar = BarComponent(self.stats.current_energy, self.stats.max_energy, self.transform, height=4, color=COLORS[10], offset_y=1, idicator_val=self.combat.energy_cost)
+        self.energy_bar = BarComponent(self.stats.current_energy, self.stats.max_energy, self.transform, height=4, color=COLORS[10], offset_y=1, indicator_val=self.combat.energy_cost)
 
         self.death_visual_set = False
 

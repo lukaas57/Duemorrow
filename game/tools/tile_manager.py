@@ -7,7 +7,7 @@ from utils import *
 def load_map_layer(layer):
     map_layer = []
 
-    with open(resource_path(layer), 'r') as f:
+    with open(layer, 'r') as f:
         rows = f.read().split('\n')
         for row in rows:
             map_layer.append(row.split(','))
@@ -16,7 +16,7 @@ def load_map_layer(layer):
 
 class TileMap:
     def __init__(self, tileset_img, map_layer1, map_layer2):
-        self.tileset = pygame.image.load(resource_path(tileset_img)) .convert_alpha()
+        self.tileset = pygame.image.load(tileset_img) .convert_alpha()
         set_width, set_height = self.tileset.get_size()
 
         self.tiles = []
@@ -87,6 +87,8 @@ class TileMap:
         return True
 
     def draw_layer(self, layer, screen, camera):
+        sw, sh = screen.get_width(), screen.get_height()
+
         for y, row in enumerate(layer):
             for x, tile in enumerate(row):
                 if tile == -1:
@@ -95,5 +97,5 @@ class TileMap:
                 draw_x = x * TILE_SIZE - camera.x
                 draw_y = y * TILE_SIZE - camera.y
 
-                if -TILE_SIZE < draw_x < WIDTH and -TILE_SIZE < draw_y < HEIGHT:
+                if -TILE_SIZE < draw_x < sw and -TILE_SIZE < draw_y < sh:
                     screen.blit(self.tiles[int(tile)], (draw_x, draw_y))
