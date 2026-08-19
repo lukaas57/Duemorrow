@@ -31,7 +31,7 @@ class CombatComponent:
         self.dash_sound = SoundComponent("game/assets/sounds/dash.mp3")
 
     def handle_event(self, event, entities):
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_x:
+        if (event.type == pygame.KEYDOWN and event.key == pygame.K_x) or (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1):
             if not self.is_attacking and not self.is_dashing and self.entity.stats.use_energy(self.energy_cost):
                 self.start_attack()
 
@@ -44,7 +44,7 @@ class CombatComponent:
                             entity.stats.take_damage(self.entity)
                             entity.combat_physics.apply_knockback(self.entity.transform, self.entity.stats.knockback.value)
 
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_z:
+        if event.type == pygame.KEYDOWN and (event.key == pygame.K_z or event.key == pygame.K_SPACE):
             if not self.is_attacking and not self.is_dashing and self.dash_cooldown <= 0:
                 self.start_dash()
 

@@ -61,33 +61,33 @@ class MovementComponent:
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_LEFT:
+            if event.key == pygame.K_LEFT or event.key == pygame.K_a:
                 self.input_stack.append("left")
-            elif event.key == pygame.K_RIGHT:
+            elif event.key == pygame.K_RIGHT or event.key == pygame.K_d:
                 self.input_stack.append("right")
-            elif event.key == pygame.K_UP:
+            elif event.key == pygame.K_UP or event.key == pygame.K_w:
                 self.input_stack.append("up")
-            elif event.key == pygame.K_DOWN:
+            elif event.key == pygame.K_DOWN or event.key == pygame.K_s:
                 self.input_stack.append("down")
 
         elif event.type == pygame.KEYUP:
-            if event.key == pygame.K_LEFT and "left" in self.input_stack:
+            if (event.key == pygame.K_LEFT or event.key == pygame.K_a) and "left" in self.input_stack:
                 self.input_stack.remove("left")
-            elif event.key == pygame.K_RIGHT and "right" in self.input_stack:
+            elif (event.key == pygame.K_RIGHT or event.key == pygame.K_d) and "right" in self.input_stack:
                 self.input_stack.remove("right")
-            elif event.key == pygame.K_UP and "up" in self.input_stack:
+            elif (event.key == pygame.K_UP or event.key == pygame.K_w) and "up" in self.input_stack:
                 self.input_stack.remove("up")
-            elif event.key == pygame.K_DOWN and "down" in self.input_stack:
+            elif (event.key == pygame.K_DOWN or event.key == pygame.K_s) and "down" in self.input_stack:
                 self.input_stack.remove("down")
 
     def update(self, dt, tilemap=None):
         keys = pygame.key.get_pressed()
 
         move_vector = Vector2(0,0)
-        if keys[pygame.K_LEFT]:  move_vector.x -= 1
-        if keys[pygame.K_RIGHT]: move_vector.x += 1
-        if keys[pygame.K_UP]:    move_vector.y -= 1
-        if keys[pygame.K_DOWN]:  move_vector.y += 1
+        if keys[pygame.K_LEFT] or keys[pygame.K_a]:  move_vector.x -= 1
+        if keys[pygame.K_RIGHT] or keys[pygame.K_d]: move_vector.x += 1
+        if keys[pygame.K_UP] or keys[pygame.K_w]:    move_vector.y -= 1
+        if keys[pygame.K_DOWN] or keys[pygame.K_s]:  move_vector.y += 1
 
         if self.input_stack:
             self.player.transform.direction = self.input_stack[-1]
