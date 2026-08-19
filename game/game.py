@@ -150,56 +150,56 @@ class Game:
         if not self.player or self.player.stats.is_dead:
             self.restart()
 
-
     def handle_event(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
                 return
 
-            self.main_menu.handle_event(event)
-
-            if event.type == pygame.KEYDOWN:
-
-                # FULLSCREEN
-                if event.key == pygame.K_F11:
-                    self.fullscreen = not self.fullscreen
-
-                    if self.fullscreen:
-                        self.screen = pygame.display.set_mode((0,0), pygame.FULLSCREEN)
-                    else:
-                        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
-
+            # MAIN MENU
             if self.main_menu.active:
+                self.main_menu.handle_event(event)
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_F11:
+                    self.fullscreen = not self.fullscreen
+                    self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN) if self.fullscreen else pygame.display.set_mode((WIDTH, HEIGHT))
                 continue
 
-            if not self.paused and not self.upgrade_screen.active:
-                # ENTITIES
-                self.entity_manager.handle_event(event)
-
-            if not self.paused:
-                # UPGRADE SCREEN
-                self.upgrade_screen.handle_event(event)
-                self.quit_to_menu_button.handle_event(event)
-
-
-            # DEV TOOLS
-            self.dev_tools.handle_event(event)
-
-            # RESTART
-            if self.player.stats.is_dead:
-                self.restart_button.handle_event(event)
-
-            # DAY SUMMARY
-            self.day_summary.handle_event(event)
-
-            # PAUSE
+            # FULLSCREEN
             if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_F11:
+                    self.fullscreen = not self.fullscreen
+                    self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN) \
+                    if self.fullscreen else pygame.display.set_mode((WIDTH, HEIGHT))
+
                 if event.key == pygame.K_ESCAPE and not self.player.stats.is_dead:
                     self.paused = not self.paused
 
+            # DEATH SCREEN
+            if self.player.stats.is_dead:
+                self.restart_button.handle_event(event)
+                self.quit_to_menu_button.handle_event(event)
+                continue
+
+            # PAUSE SCREEN
             if self.paused:
                 self.quit_to_menu_button.handle_event(event)
+                continue
+
+            # UPGRADE SCREEN
+            if self.upgrade_screen.active:
+                self.upgrade_screen.handle_event(event)
+                continue
+
+            # DAY SUMMARY & GAMEPLAY
+            self.day_summary.handle_event(event)
+
+            if self.day_summary.active:
+                 continue
+
+            self.entity_manager.handle_event(event)
+
+            if self.dev_tools:
+                 self.dev_tools.handle_event(event)
 
 
     def update(self, dt):

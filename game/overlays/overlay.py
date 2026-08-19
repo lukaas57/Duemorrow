@@ -5,6 +5,7 @@ from game.components.ui.tracker import StatsTrackerComponent
 from game.entities.player import Player
 from game.systems.day import DaySummary
 import utils
+from utils import PIXEL_SIZE
 
 
 class MainOverlay:
@@ -26,7 +27,7 @@ class MainOverlay:
         self.last_screen_size = (sw, sh)
 
         self.score_text.x = 20
-        self.score_text.y = sh * 0.90
+        self.score_text.y = sh * 0.95 - (24 + 2*PIXEL_SIZE)
 
         self.upgrade_count_text.x = 20
         self.upgrade_count_text.y = sh * 0.95
