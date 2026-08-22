@@ -91,6 +91,7 @@ class Game:
         self.player = Player(x=len(self.world_map.map_layer1)*TILE_SIZE//2,y=len(self.world_map.map_layer1)*TILE_SIZE//2)
         self.entity_manager = EntityManager(self.player)
         self.entity_manager.set_obstacles(self.world_map.get_obstacles())
+        self.entity_manager.map_size = (len(self.world_map.map_layer1[0]), len(self.world_map.map_layer1))
 
         self.main_camera = Camera(self.player.transform)
 
@@ -256,7 +257,7 @@ class Game:
                     if i == 5:
                         self.entity_manager.add_enemy("giant zombie")
                     if i == 8:
-                        self.entity_manager.add_enemy("fast")
+                        self.entity_manager.add_enemy("flesh")
                     else:
                         self.entity_manager.add_enemy("zombie")
             self.spawn_timer = 15.0

@@ -14,11 +14,16 @@ class EntityManager:
         self.enemy_list = load_json_list(resource_path("game/entities/enemies.json"))
 
         self.enemies_killed = 0
+        self.map_size = None
 
     def add_enemy(self, name, x=None, y=None):
         if not x and not y:
-            x = random.randint(TILE_SIZE, TILE_SIZE * 29)
-            y = random.randint(TILE_SIZE, TILE_SIZE * 29)
+            x_tiles, y_tiles = 10, 10
+            if self.map_size:
+                x_tiles, y_tiles = self.map_size
+
+            x = random.randint(TILE_SIZE, TILE_SIZE * x_tiles)
+            y = random.randint(TILE_SIZE, TILE_SIZE * y_tiles)
 
         entity = self.enemy_list[name]
         sprite = entity["sprite"]

@@ -31,4 +31,4 @@ class DevTools:
             if event.key == pygame.K_F3:
                 mouse_x, mouse_y = pygame.mouse.get_pos()
                 mouse_x, mouse_y = mouse_x + self.camera.x, mouse_y + self.camera.y
-                self.entity_manager.add_enemy("fast", mouse_x, mouse_y)
+                self.entity_manager.add_enemy("flesh", mouse_x, mouse_y)
