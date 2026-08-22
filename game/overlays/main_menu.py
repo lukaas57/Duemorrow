@@ -1,3 +1,6 @@
+import pygame.transform
+from pygame import Vector2
+
 from game.components.ui.button import Button
 from game.components.ui.text import TextComponent
 from utils import TILE_SIZE, PIXEL_SIZE
@@ -17,6 +20,13 @@ class MainMenu:
 
         self.last_screen_size = (0, 0)
         self.active = True
+
+        self.background = pygame.transform.scale(pygame.image.load("game/assets/maps/forest.png").convert_alpha(), (480 * 4, 480 * 4))
+        self.background_position = Vector2(0,0)
+        self.increment = Vector2(1, 0.5)
+
+        self.overlay = pygame.Surface((480 * 4, 480 * 4), pygame.SRCALPHA)
+        self.overlay.fill((0, 0, 0, 75))
 
     def rebuild_layout(self, sw, sh):
         self.title.x, self.title.y = sw//2, sw*0.1
@@ -40,12 +50,23 @@ class MainMenu:
         if not self.active:
             return
 
+        if self.background_position.x >= 200 or self.background_position.x <= -self.background.get_width() + 500:
+            self.increment.x = -self.increment.x
+
+        if self.background_position.y >= 200 or self.background_position.y <= -self.background.get_height() + 500:
+            self.increment.y = -self.increment.y
+
+        self.background_position += self.increment
+
         for button in self.buttons:
             button.update(mouse_pos)
 
     def draw(self, camera, screen):
         if not self.active:
             return
+
+        screen.blit(self.background, self.background_position)
+        screen.blit(self.overlay, (0,0))
 
         if screen.get_size() != self.last_screen_size:
             self.rebuild_layout(screen.get_width(), screen.get_height())

@@ -3,7 +3,6 @@ import random
 import pygame
 from pygame import Vector2
 
-import utils
 from game.components.ui.button import Button
 from game.components.ui.text import TextComponent
 from game.overlays.main_menu import MainMenu
@@ -261,7 +260,6 @@ class Game:
                     else:
                         self.entity_manager.add_enemy("zombie")
             self.spawn_timer = 15.0
-
 
     def draw(self):
         # BACKGROUND
