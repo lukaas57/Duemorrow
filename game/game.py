@@ -91,7 +91,7 @@ class Game:
         self.player = Player(x=len(self.world_map.map_layer1)*TILE_SIZE//2,y=len(self.world_map.map_layer1)*TILE_SIZE//2)
         self.entity_manager = EntityManager(self.player)
         self.entity_manager.set_obstacles(self.world_map.get_obstacles())
-        self.entity_manager.map_size = (len(self.world_map.map_layer1[0]), len(self.world_map.map_layer1))
+        self.entity_manager.map_size = (len(self.world_map.map_layer1[0])-1, len(self.world_map.map_layer1)-1)
 
         self.main_camera = Camera(self.player.transform)
 

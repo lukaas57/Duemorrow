@@ -26,7 +26,7 @@ class ResourceDrop:
         self.sprite = SpriteComponent(self.transform, image_path=f"game/assets/textures/icons/{self.resource_type}.png")
         self.value = value
 
-        self.sound = SoundComponent("game/assets/sounds/collect3.mp3")
+        self.sound = SoundComponent("game/assets/sounds/collect.wav")
 
         self.expired = False
         self.despawn_timer = 30

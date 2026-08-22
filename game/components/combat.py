@@ -18,7 +18,7 @@ class CombatComponent:
 
         self.energy_cost = 1
 
-        self.slash_sound = SoundComponent("game/assets/sounds/slash.mp3")
+        self.slash_sound = SoundComponent("game/assets/sounds/slash.wav")
 
         self.slash_frames = [f"game/assets/textures/slash/slash{i}.png" for i in range(1, 5)]
 
@@ -28,7 +28,7 @@ class CombatComponent:
         self.dash_speed = 800
         self.dash_direction = Vector2(0,0)
 
-        self.dash_sound = SoundComponent("game/assets/sounds/dash.mp3")
+        self.dash_sound = SoundComponent("game/assets/sounds/dash.wav")
 
     def handle_event(self, event, entities):
         if (event.type == pygame.KEYDOWN and event.key == pygame.K_x) or (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1):
