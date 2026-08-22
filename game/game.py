@@ -58,8 +58,8 @@ class Game:
         self.paused_text = TextComponent(WIDTH // 2, HEIGHT // 2, "Paused", size=50, color=COLORS[5])
 
         # MAP
-        self.world_map = TileMap("game/assets/maps/tileset.png", "game/assets/maps/weird_forest_layer1.csv",
-                            "game/assets/maps/weird_forest_layer2.csv")
+        self.world_map = TileMap("game/assets/maps/tileset.png", "game/assets/maps/forest_layer1.csv",
+                            "game/assets/maps/forest_layer2.csv")
 
         # -- | GAME OBJECTS | --
         # ENTITIES

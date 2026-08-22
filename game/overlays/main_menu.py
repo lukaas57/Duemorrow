@@ -10,6 +10,7 @@ class MainMenu:
 
     def __init__(self):
         self.title = TextComponent(0,0, "Duemorrow", size=50)
+        self.version = TextComponent(0,0, "Alpha 0.1.0")
 
         self.buttons = [
             Button(0,0, height=TILE_SIZE * 0.7, width=TILE_SIZE*4, center=True, text="Play"),
@@ -29,7 +30,8 @@ class MainMenu:
         self.overlay.fill((0, 0, 0, 75))
 
     def rebuild_layout(self, sw, sh):
-        self.title.x, self.title.y = sw//2, sw*0.1
+        self.title.x, self.title.y = sw//2, sh*0.1
+        self.version.x, self.version.y = 10, sh-34
 
         offset = PIXEL_SIZE * 3
         height = len(self.buttons) * self.buttons[0].transform.height + (len(self.buttons)-1) * offset
@@ -72,6 +74,7 @@ class MainMenu:
             self.rebuild_layout(screen.get_width(), screen.get_height())
 
         self.title.draw(screen, camera, center=True, shadow=True)
+        self.version.draw(screen, camera, shadow=True)
 
         for button in self.buttons:
             button.draw(screen, camera, shadow=True)
