@@ -14,8 +14,8 @@ class MainMenu:
 
         self.buttons = [
             Button(0,0, height=TILE_SIZE * 0.7, width=TILE_SIZE*4, center=True, text="Play"),
-            Button(0,0, height=TILE_SIZE * 0.7, width=TILE_SIZE*4, center=True, text="Settings"),
-            Button(0,0, height=TILE_SIZE * 0.7, width=TILE_SIZE*4, center=True, text="Credits"),
+            # Button(0,0, height=TILE_SIZE * 0.7, width=TILE_SIZE*4, center=True, text="Settings"),
+            # Button(0,0, height=TILE_SIZE * 0.7, width=TILE_SIZE*4, center=True, text="Credits"),
             Button(0,0, height=TILE_SIZE * 0.7, width=TILE_SIZE*4, center=True, text="Quit")
         ]
 

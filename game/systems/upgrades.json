@@ -2,7 +2,7 @@
   {
     "name" : "Health increase",
     "description" : "+5 maximum and\ncurrent health",
-    "icon" : "game/assets/textures/icons/health_increase.png",
+    "icon" : "game/assets/textures/icons/hp.png",
     "stat" : "max_hp",
     "value" : 5
   },

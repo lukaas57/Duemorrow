@@ -44,7 +44,7 @@ class CombatComponent:
                             entity.stats.take_damage(self.entity)
                             entity.combat_physics.apply_knockback(self.entity.transform, self.entity.stats.knockback.value)
 
-        if event.type == pygame.KEYDOWN and (event.key == pygame.K_z or event.key == pygame.K_SPACE):
+        if event.type == pygame.KEYDOWN and (event.key == pygame.K_z or event.key == pygame.K_y or event.key == pygame.K_SPACE):
             if not self.is_attacking and not self.is_dashing and self.dash_cooldown <= 0:
                 self.start_dash()
 

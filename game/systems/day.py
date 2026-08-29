@@ -49,7 +49,7 @@ class DaySummary:
         self.shop_button.update_position(sw * 0.4, sh * 0.7)
         self.end_day_button.update_position(sw * 0.5, sh - TILE_SIZE // 2)
 
-        self.summary_text.x, self.summary_text.y = sw//2, sh//2 - (5 * (30 + PIXEL_SIZE*3)//2)
+        self.summary_text.x, self.summary_text.y = sw//2 - 576//2, sh//2 - (5 * (30 + PIXEL_SIZE*3)//2)
 
         title_x = sw // 2
         title_y = sh * 0.25
@@ -127,7 +127,7 @@ class DaySummary:
         if not self.active:
             return
 
-        self.summary_text.draw(screen, camera, shadow=True, offset=PIXEL_SIZE * 4, center=True)
+        self.summary_text.draw(screen, camera, shadow=True, offset=PIXEL_SIZE * 4)
 
         if self.failed:
             self.failed_text.draw(screen, camera, center=True, shadow=True)
