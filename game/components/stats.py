@@ -40,7 +40,7 @@ class StatsComponent:
         self.death_timer = 40
 
         self.death_sound = SoundComponent("game/assets/sounds/death.wav")
-        self.damage_sound = SoundComponent("game/assets/sounds/hitHurt.wav")
+        self.damage_sound = SoundComponent("game/assets/sounds/hurt.wav")
 
     def set_day_summary(self, day_summary):
         self.day_summary = day_summary
