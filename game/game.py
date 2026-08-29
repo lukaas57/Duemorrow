@@ -221,7 +221,7 @@ class Game:
             button.transform.position = Vector2(sw // 2 - button.transform.width//2, sh * 0.7 - button.transform.height//2)
             button2.transform.position = Vector2(sw // 2 - button2.transform.width//2, sh * 0.7 - button2.transform.height//2 + TILE_SIZE)
 
-        self.main_menu.update(mouse_pos)
+        self.main_menu.update(mouse_pos, dt)
         if self.main_menu.active:
             return
 

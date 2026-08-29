@@ -24,7 +24,7 @@ class MainMenu:
 
         self.background = pygame.transform.scale(pygame.image.load("game/assets/maps/forest.png").convert_alpha(), (480 * 4, 480 * 4))
         self.background_position = Vector2(0,0)
-        self.increment = Vector2(1, 0.5)
+        self.increment = Vector2(80, 40)
 
         self.overlay = pygame.Surface((480 * 4, 480 * 4), pygame.SRCALPHA)
         self.overlay.fill((0, 0, 0, 75))
@@ -48,7 +48,7 @@ class MainMenu:
         for button in self.buttons:
             button.handle_event(event)
 
-    def update(self, mouse_pos):
+    def update(self, mouse_pos, dt):
         if not self.active:
             return
 
@@ -58,7 +58,7 @@ class MainMenu:
         if self.background_position.y >= 200 or self.background_position.y <= -self.background.get_height() + 500:
             self.increment.y = -self.increment.y
 
-        self.background_position += self.increment
+        self.background_position += self.increment * dt
 
         for button in self.buttons:
             button.update(mouse_pos)
