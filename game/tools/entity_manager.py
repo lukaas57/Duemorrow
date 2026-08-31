@@ -5,7 +5,7 @@ from utils import load_json_list, TILE_SIZE, resource_path
 
 
 class EntityManager:
-    def __init__(self, player):
+    def __init__(self, player, map=None):
         self.player = player
         self.enemies = []
         self.resource_drops = []
@@ -15,15 +15,13 @@ class EntityManager:
 
         self.enemies_killed = 0
         self.map_size = None
+        self.map = map
 
     def add_enemy(self, name, x=None, y=None):
         if not x and not y:
-            x_tiles, y_tiles = 10, 10
-            if self.map_size:
-                x_tiles, y_tiles = self.map_size
-
-            x = random.randint(TILE_SIZE, TILE_SIZE * x_tiles)
-            y = random.randint(TILE_SIZE, TILE_SIZE * y_tiles)
+            y, x = self.map.get_free_tile(self.player.transform.position, distance=8)
+            x *= TILE_SIZE
+            y *= TILE_SIZE
 
         entity = self.enemy_list[name]
         sprite = entity["sprite"]

@@ -1,3 +1,5 @@
+import random
+
 import pygame
 from pygame import Vector2
 
@@ -30,9 +32,35 @@ class TileMap:
         self.map_layer1 = load_map_layer(map_layer1)
         self.map_layer2 = load_map_layer(map_layer2)
 
+        self.free_tiles = None
+
         self.noncollide_tiles = ['11', '3', '4']
         self.obstacle = ['40', '31']
         self.obstacle_parts = ['30',]
+
+        self.load_free_tiles()
+
+    def load_free_tiles(self):
+        self.free_tiles = []
+
+        for y, row in enumerate(self.map_layer1):
+            for x, tile in enumerate(row):
+                if tile in self.noncollide_tiles:
+                    self.free_tiles.append((y, x))
+
+
+    def get_free_tile(self, vector=None, distance=1):
+        if not self.free_tiles:
+            print("No free tiles initialized!")
+            return None
+
+        if not vector:
+            return random.choice(self.free_tiles)
+        else:
+            x, y = vector.x //TILE_SIZE, vector.y//TILE_SIZE
+            new_free_tiles = [tile for tile in self.free_tiles if max(abs(x - tile[1]), abs(y - tile[0])) > distance]
+            return random.choice(new_free_tiles)
+
 
     def obstacle_collision(self, entity_pos: Vector2, move_vector: Vector2):
         player_center = entity_pos + Vector2(TILE_SIZE // 2, TILE_SIZE // 2)
