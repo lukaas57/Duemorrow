@@ -89,7 +89,7 @@ class Game:
 
     def restart(self):
         self.player = Player(x=len(self.world_map.map_layer1)*TILE_SIZE//2,y=len(self.world_map.map_layer1)*TILE_SIZE//2)
-        self.entity_manager = EntityManager(self.player)
+        self.entity_manager = EntityManager(self.player, self.world_map)
         self.entity_manager.set_obstacles(self.world_map.get_obstacles())
         self.entity_manager.map_size = (len(self.world_map.map_layer1[0])-1, len(self.world_map.map_layer1)-1)
 
@@ -155,6 +155,9 @@ class Game:
             if event.type == pygame.QUIT:
                 self.running = False
                 return
+
+            elif event.type == pygame.WINDOWFOCUSLOST and not self.main_menu.active:
+                self.paused = True
 
             # MAIN MENU
             if self.main_menu.active:

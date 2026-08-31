@@ -10,7 +10,7 @@ class MainMenu:
 
     def __init__(self):
         self.title = TextComponent(0,0, "Duemorrow", size=50)
-        self.version = TextComponent(0,0, "Alpha 0.1.0")
+        self.version = TextComponent(0,0, "Alpha 0.1.1")
 
         self.buttons = [
             Button(0,0, height=TILE_SIZE * 0.7, width=TILE_SIZE*4, center=True, text="Play"),
