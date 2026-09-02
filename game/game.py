@@ -10,6 +10,7 @@ from game.overlays.overlay import MainOverlay
 from game.systems.day import DaySummary
 from game.systems.upgrade import UpgradeScreen
 from game.tools.camera import Camera
+from game.tools.cursor import Cursor
 from game.tools.dev_tools import DevTools
 from game.tools.entity_manager import EntityManager
 from game.tools.tile_manager import TileMap
@@ -46,6 +47,9 @@ class Game:
         self.total_time = 270
 
         # -- | ASSETS & UI | --
+        # CURSOR
+        self.cursor = Cursor()
+
         # OVERLAY
         self.main_overlay = None
 
@@ -207,6 +211,8 @@ class Game:
 
     def update(self, dt):
         mouse_pos = Vector2(pygame.mouse.get_pos())
+
+        self.cursor.update()
 
         # UPDATE UI TO SCREEN SIZE
         if self.dark_overlay.get_size() != self.screen.get_size():
