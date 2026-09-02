@@ -13,11 +13,11 @@ class Cursor:
         self.sprite = SpriteComponent(self.transform,"game/assets/textures/cursor.png")
 
     def update(self):
-        if not self.active:
-            return
-
         mouse_pos = pygame.mouse.get_pos()
         self.transform.x, self.transform.y = mouse_pos[0], mouse_pos[1]
 
     def draw(self, screen, camera):
+        if not self.active:
+            return
+
         self.sprite.draw(screen, camera)

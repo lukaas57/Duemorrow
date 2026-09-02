@@ -1,5 +1,6 @@
 import random
 
+import pygame
 from pygame import Vector2
 
 from game.components.stats import StatsComponent
@@ -28,6 +29,10 @@ class UpgradeScreen:
 
         self.active_timer = 2
 
+        self.dark_overlay = pygame.Surface((0, 0))
+        self.dark_overlay.set_alpha(160)
+        self.dark_overlay.fill((0, 0, 0))
+
     def get_cards(self, on_click):
         upgrades = self.upgrades
         cards = []
@@ -45,7 +50,13 @@ class UpgradeScreen:
 
         return cards
 
-    def update_position(self, sw, sh):
+    def update_position(self, screen, sw, sh):
+        if screen.get_size() != self.last_screen_size:
+            self.last_screen_size = (sw,sh)
+            self.dark_overlay = pygame.Surface(self.last_screen_size)
+            self.dark_overlay.set_alpha(160)
+            self.dark_overlay.fill((0, 0, 0))
+
         center = Vector2(sw//2, sh//2)
         draw_position = center - self.window_size//2
 
@@ -108,8 +119,9 @@ class UpgradeScreen:
 
     def draw(self, screen, camera):
         if self.active:
-            if screen.get_size() != self.last_screen_size:
-                self.update_position(screen.get_width(), screen.get_height())
+            self.update_position(screen ,screen.get_width(), screen.get_height())
+
+            screen.blit(self.dark_overlay, (0, 0))
 
             for card in self.cards:
                 card.draw(screen, camera)
