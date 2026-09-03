@@ -50,6 +50,9 @@ class DaySummary:
     def rebuild_layout(self, sw, sh):
         self.last_screen_size = (sw, sh)
 
+        button = self.restart_button
+        button.transform.position = Vector2(sw // 2 - button.transform.width // 2, sh * 0.7 - button.transform.height // 2)
+
         self.dark_overlay = pygame.Surface(self.last_screen_size)
         self.dark_overlay.set_alpha(160)
         self.dark_overlay.fill((0, 0, 0))
