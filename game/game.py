@@ -5,6 +5,7 @@ from pygame import Vector2
 
 from game.components.ui.button import Button
 from game.components.ui.text import TextComponent
+from game.overlays.game_state_screen import DeathScreen, PauseScreen
 from game.overlays.main_menu import MainMenu
 from game.overlays.overlay import MainOverlay
 from game.systems.day import DaySummary
@@ -43,7 +44,6 @@ class Game:
         self.main_menu.buttons[0].set_on_click(self.play)
 
         # -- | GAME STATE | --
-        self.paused = False
         self.total_time = 270
 
         # -- | ASSETS & UI | --
@@ -52,14 +52,8 @@ class Game:
 
         # OVERLAY
         self.main_overlay = None
-
-        self.dark_overlay = pygame.Surface((WIDTH, HEIGHT))
-        self.dark_overlay.set_alpha(160)
-        self.dark_overlay.fill((0, 0, 0))
-
-        # TEXT
-        self.death_text = TextComponent(WIDTH // 2, HEIGHT // 2, "You have died!", size=50, color=COLORS[14])
-        self.paused_text = TextComponent(WIDTH // 2, HEIGHT // 2, "Paused", size=50, color=COLORS[5])
+        self.pause_screen = None
+        self.death_screen = None
 
         # MAP
         self.world_map = TileMap("game/assets/maps/tileset.png", "game/assets/maps/forest_layer1.csv",
@@ -86,10 +80,6 @@ class Game:
         # SPAWN TIMER
         self.spawn_timer = 1
 
-        # BUTTONS
-        self.restart_button = Button(WIDTH // 2, HEIGHT * 0.7,height=TILE_SIZE * 0.7, width=3*TILE_SIZE, center=True, text="Restart")
-        self.quit_to_menu_button = Button(WIDTH // 2, HEIGHT * 0.7 + TILE_SIZE,height=TILE_SIZE * 0.7, width=3*TILE_SIZE, center=True, text="Quit")
-        self.quit_to_menu_button.set_on_click(self.quit_to_main_menu)
 
     def restart(self):
         self.player = Player(x=len(self.world_map.map_layer1)*TILE_SIZE//2,y=len(self.world_map.map_layer1)*TILE_SIZE//2)
@@ -97,15 +87,21 @@ class Game:
         self.entity_manager.set_obstacles(self.world_map.get_obstacles())
         self.entity_manager.map_size = (len(self.world_map.map_layer1[0])-1, len(self.world_map.map_layer1)-1)
 
+        self.death_screen = DeathScreen(self.player)
+        self.pause_screen = PauseScreen(self.player, self.main_menu)
+
+        self.death_screen.restart_button.set_on_click(self.restart)
+        self.death_screen.quit_to_menu_button.set_on_click(self.quit_to_main_menu)
+        self.pause_screen.restart_button.set_on_click(self.restart)
+        self.pause_screen.quit_to_menu_button.set_on_click(self.quit_to_main_menu)
+
         self.main_camera = Camera(self.player.transform)
 
         self.dev_tools = DevTools(self.entity_manager, self.entity_manager.player, self.main_camera, enabled=self.dev)
 
         self.upgrade_screen = UpgradeScreen(self.player.stats)
 
-        self.restart_button.set_on_click(self.restart)
-
-        self.day_summary = DaySummary(self.player, self.restart_button)
+        self.day_summary = DaySummary(self.player, self.death_screen.restart_button)
         self.day_summary.next_day_button.set_on_click(self.next_day)
         self.player.stats.set_day_summary(self.day_summary)
 
@@ -146,11 +142,10 @@ class Game:
 
     def quit_to_main_menu(self):
         self.main_menu.active = True
-        self.paused = False
+        self.pause_screen.active = False
 
     def play(self):
         self.main_menu.active = False
-        print(self.main_menu.active)
         if not self.player or self.player.stats.is_dead:
             self.restart()
 
@@ -159,9 +154,6 @@ class Game:
             if event.type == pygame.QUIT:
                 self.running = False
                 return
-
-            elif event.type == pygame.WINDOWFOCUSLOST and not self.main_menu.active:
-                self.paused = True
 
             # MAIN MENU
             if self.main_menu.active:
@@ -176,20 +168,15 @@ class Game:
                 if event.key == pygame.K_F11:
                     self.fullscreen = not self.fullscreen
                     self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN) \
-                    if self.fullscreen else pygame.display.set_mode((WIDTH, HEIGHT))
+                        if self.fullscreen else pygame.display.set_mode((WIDTH, HEIGHT))
 
-                if event.key == pygame.K_ESCAPE and not self.player.stats.is_dead:
-                    self.paused = not self.paused
-
-            # DEATH SCREEN
-            if self.player.stats.is_dead:
-                self.restart_button.handle_event(event)
-                self.quit_to_menu_button.handle_event(event)
+            self.pause_screen.handle_event(event)
+            if self.pause_screen.active:
                 continue
 
-            # PAUSE SCREEN
-            if self.paused:
-                self.quit_to_menu_button.handle_event(event)
+            # DEATH SCREEN
+            if self.death_screen.active:
+                self.death_screen.handle_event(event)
                 continue
 
             # UPGRADE SCREEN
@@ -199,14 +186,13 @@ class Game:
 
             # DAY SUMMARY & GAMEPLAY
             self.day_summary.handle_event(event)
-
             if self.day_summary.active:
-                 continue
+                continue
 
             self.entity_manager.handle_event(event)
 
             if self.dev_tools:
-                 self.dev_tools.handle_event(event)
+                self.dev_tools.handle_event(event)
 
 
     def update(self, dt):
@@ -214,33 +200,16 @@ class Game:
 
         self.cursor.update()
 
-        # UPDATE UI TO SCREEN SIZE
-        if self.dark_overlay.get_size() != self.screen.get_size():
-            self.dark_overlay = pygame.Surface(self.screen.get_size())
-            self.dark_overlay.set_alpha(160)
-            self.dark_overlay.fill((0, 0, 0))
-
-            sw, sh = self.screen.get_width(), self.screen.get_height()
-
-            self.death_text.x, self.death_text.y = sw // 2, sh // 2
-            self.paused_text.x, self.paused_text.y = sw // 2, sh // 2
-
-            button = self.restart_button
-            button2 = self.quit_to_menu_button
-            button.transform.position = Vector2(sw // 2 - button.transform.width//2, sh * 0.7 - button.transform.height//2)
-            button2.transform.position = Vector2(sw // 2 - button2.transform.width//2, sh * 0.7 - button2.transform.height//2 + TILE_SIZE)
-
         self.main_menu.update(mouse_pos, dt)
         if self.main_menu.active:
             return
 
-        if self.player.stats.is_dead:
-            self.restart_button.update(mouse_pos)
-            self.quit_to_menu_button.update(mouse_pos)
+        self.death_screen.update(mouse_pos)
+        if self.death_screen.active:
             return
 
-        if self.paused:
-            self.quit_to_menu_button.update(mouse_pos)
+        if self.pause_screen.active:
+            self.pause_screen.update(mouse_pos)
             return
 
         self.main_overlay.update(len(self.upgrade_screen.applied_upgrades), self.total_time, self.upgrade_screen.needed_xp)
@@ -276,41 +245,33 @@ class Game:
         self.screen.fill(COLORS[5])
 
         # MAIN MENU
-        self.main_menu.draw(self.static_camera, self.screen)
         if self.main_menu.active:
-            return
+            self.main_menu.draw(self.static_camera, self.screen)
+        else:
+            # WORLD 1ST LAYER
+            self.world_map.draw_layer(self.world_map.map_layer1, self.screen, self.main_camera)
 
-        # WORLD 1ST LAYER
-        self.world_map.draw_layer(self.world_map.map_layer1, self.screen, self.main_camera)
+            # ENTITIES
+            self.entity_manager.draw(self.screen, self.main_camera)
 
-        # ENTITIES
-        self.entity_manager.draw(self.screen, self.main_camera)
+            # UI BARS
+            self.entity_manager.draw_ui(self.screen, self.main_camera)
 
-        # UI BARS
-        self.entity_manager.draw_ui(self.screen, self.main_camera)
+            # OVERLAY
+            self.main_overlay.draw(self.screen, self.static_camera)
 
-        # OVERLAY
-        self.main_overlay.draw(self.screen, self.static_camera)
+            if self.player:
 
-        # DEATH SCREEN
-        if self.player.stats.is_dead:
-            self.screen.blit(self.dark_overlay, (0, 0))
-            self.death_text.draw(self.screen, self.static_camera, center=True, shadow=True)
-            self.restart_button.draw(self.screen, self.static_camera, shadow=True)
-            self.quit_to_menu_button.draw(self.screen, self.static_camera, shadow=True)
-            return
+                # DAY SUMMARY
+                self.day_summary.draw(self.screen, self.static_camera)
 
-        # DAY SUMMARY
-        if self.day_summary.active:
-            self.screen.blit(self.dark_overlay, (0, 0))
-        self.day_summary.draw(self.screen, self.static_camera)
+                # DEATH SCREEN
+                self.death_screen.draw(self.screen, self.static_camera)
 
-        # UPGRADE SCREEN
-        if self.upgrade_screen.active:
-            self.screen.blit(self.dark_overlay, (0, 0))
-        self.upgrade_screen.draw(self.screen, self.static_camera)
+                # UPGRADE SCREEN
+                self.upgrade_screen.draw(self.screen, self.static_camera)
 
-        if self.paused:
-            self.screen.blit(self.dark_overlay, (0, 0))
-            self.paused_text.draw(self.screen, self.static_camera, center=True, shadow=True)
-            self.quit_to_menu_button.draw(self.screen, self.static_camera, shadow=True)
+                # PAUSE SCREEN
+                self.pause_screen.draw(self.screen, self.static_camera)
+
+        self.cursor.draw(self.screen, self.static_camera)

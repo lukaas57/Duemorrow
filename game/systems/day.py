@@ -1,3 +1,4 @@
+import pygame
 from pygame import Vector2
 
 from game.components.ui.button import Button
@@ -37,6 +38,10 @@ class DaySummary:
         self.succeeded_text = TextComponent(0, 0, "Day succeeded!", size=30, color=COLORS[8])
         self.failed_text = TextComponent(0, 0, "Day failed!", size=30, color=COLORS[14])
 
+        self.dark_overlay = pygame.Surface((0, 0))
+        self.dark_overlay.set_alpha(160)
+        self.dark_overlay.fill((0, 0, 0))
+
         self.daily_fee = 50
 
         self.failed = True
@@ -44,6 +49,13 @@ class DaySummary:
 
     def rebuild_layout(self, sw, sh):
         self.last_screen_size = (sw, sh)
+
+        button = self.restart_button
+        button.transform.position = Vector2(sw // 2 - button.transform.width // 2, sh * 0.7 - button.transform.height // 2)
+
+        self.dark_overlay = pygame.Surface(self.last_screen_size)
+        self.dark_overlay.set_alpha(160)
+        self.dark_overlay.fill((0, 0, 0))
 
         self.next_day_button.update_position(sw * 0.6, sh * 0.7)
         self.shop_button.update_position(sw * 0.4, sh * 0.7)
@@ -127,6 +139,7 @@ class DaySummary:
         if not self.active:
             return
 
+        screen.blit(self.dark_overlay, (0, 0))
         self.summary_text.draw(screen, camera, shadow=True, offset=PIXEL_SIZE * 4)
 
         if self.failed:
