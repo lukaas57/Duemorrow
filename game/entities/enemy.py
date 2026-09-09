@@ -1,10 +1,12 @@
 import random
 
+from pygame import Vector2
+
 from game.collectibles.resource import ResourceDrop
 from game.components.combat import AiBasicCombatComponent
 from game.components.movement import AiMovementComponent
 from game.components.physics import CombatPhysicsComponent
-from game.components.sprite import SpriteComponent
+from game.components.sprite import SpriteComponent, AnimationComponent, EntitySpriteComponent
 from game.components.stats import StatsComponent
 from game.components.transform import TransformComponent
 from game.components.ui.bar import BarComponent
@@ -13,7 +15,7 @@ from utils import *
 
 
 class Enemy:
-    def __init__(self, x=200, y=200, width=TILE_SIZE, height=TILE_SIZE, target=None, hp=100, speed=3, damage=10, sprite="game/assets/textures/entities/zombie.png", dead_sprite="game/assets/textures/entities/zombie_dead.png"):
+    def __init__(self, x=200, y=200, width=TILE_SIZE, height=TILE_SIZE, target=None, hp=100, speed=3, damage=10, sprite="game/assets/textures/entities/zombie.png"):
         self.transform = TransformComponent(x,y, width, height)
         self.stats = StatsComponent(hp, speed, damage)
         self.hp_bar = BarComponent(self.stats.current_hp, self.stats.max_hp, self.transform)
@@ -25,9 +27,7 @@ class Enemy:
 
         self.combat = AiBasicCombatComponent(self)
 
-        self.sprite = SpriteComponent(self.transform, sprite)
-        self.dead_sprite = dead_sprite
-        self.death_visual_set = False
+        self.sprite = EntitySpriteComponent(self.transform, self.movement, self.stats, sprite)
 
 
     def drop_resources(self) -> list[ResourceDrop]:
@@ -40,15 +40,12 @@ class Enemy:
     def update(self, dt, entities, tilemap=None):
         self.stats.update(dt)
 
-        if self.stats.is_dead:
-            if not self.death_visual_set:
-                self.sprite.set_image(self.dead_sprite)
-                self.death_visual_set = True
-
-            self.combat_physics.update(dt)
-            return
+        self.sprite.update(dt)
 
         self.combat_physics.update(dt)
+
+        if self.stats.is_dead:
+            return
 
         if self.combat_physics.is_being_knocked_back():
             return

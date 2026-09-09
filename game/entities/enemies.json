@@ -17,8 +17,7 @@
     "sprite": {
       "width": 1,
       "height": 1,
-      "sprite": "game/assets/textures/entities/zombie.png",
-      "dead_sprite": "game/assets/textures/entities/zombie_dead.png"
+      "sprite": "game/assets/textures/entities/zombie.png"
     }
   },
 
@@ -40,8 +39,7 @@
     "sprite": {
       "width": 2,
       "height": 2,
-      "sprite": "game/assets/textures/entities/giant_zombie.png",
-      "dead_sprite": "game/assets/textures/entities/giant_zombie_dead.png"
+      "sprite": "game/assets/textures/entities/giant_zombie.png"
     }
   },
 
@@ -63,8 +61,7 @@
     "sprite": {
       "width": 1,
       "height": 1,
-      "sprite": "game/assets/textures/entities/flesh.png",
-      "dead_sprite": "game/assets/textures/entities/flesh_dead.png"
+      "sprite": "game/assets/textures/entities/flesh.png"
     }
   }
 }
