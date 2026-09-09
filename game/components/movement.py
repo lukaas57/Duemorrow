@@ -59,6 +59,11 @@ class MovementComponent:
         self.velocity = Vector2(0,0)
         self.input_stack = []
 
+    @property
+    def is_moving(self) -> bool:
+        return self.velocity != (0, 0)
+
+
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_LEFT or event.key == pygame.K_a:
@@ -136,15 +141,21 @@ class AiMovementComponent:
         self.timer = 0
         self.destination = Vector2(0,0)
 
+        self.last_position = Vector2(entity.transform.position)
+        self.is_moving = False
+
         self.target = target
         self.following_distance = following_distance
 
     def update(self, dt, entities, tilemap=None):
-        if self.target:
-            if self.entity.transform.get_distance(self.target.transform) <= self.following_distance and not self.target.stats.is_dead:
+        if self.target and not self.target.stats.is_dead and self.entity.transform.get_distance(self.target.transform) <= self.following_distance :
                 move_towards_with_separation(self.entity.transform.position, self.target.transform.position, self.entity.stats.current_speed.value, entities,  dt, tilemap=tilemap)
-                return
-        self.random_movement(dt, entities, tilemap=tilemap)
+        else:
+            self.random_movement(dt, entities, tilemap=tilemap)
+
+        current_pos = self.entity.transform.position
+        self.is_moving = current_pos.distance_to(self.last_position) > 0.001
+        self.last_position = Vector2(current_pos)
 
     def random_movement(self, dt, entities, tilemap=None):
         if self.timer <= 0:

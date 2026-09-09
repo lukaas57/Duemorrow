@@ -73,7 +73,7 @@ class DeathScreen(GameStateScreen):
         self.player = player
 
     def update(self, mouse_pos):
-        if self.player.stats.is_dead:
+        if self.player.stats.death_timer - 30 <= 0:
             self.active = True
 
         super().update(mouse_pos)

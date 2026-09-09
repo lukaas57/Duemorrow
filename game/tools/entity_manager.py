@@ -30,7 +30,7 @@ class EntityManager:
         drops = entity["drops"]
 
         enemy = Enemy(x,y, width=sprite["width"]*TILE_SIZE, height=sprite["height"]*TILE_SIZE,
-                      sprite=sprite["sprite"], dead_sprite=sprite["dead_sprite"],
+                      sprite=sprite["sprite"],
                       target=self.player,
                       hp=stats["hp"], speed=stats["speed"], damage=stats["damage"])
 
