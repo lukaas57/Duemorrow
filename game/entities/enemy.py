@@ -27,15 +27,7 @@ class Enemy:
 
         self.combat = AiBasicCombatComponent(self)
 
-        # TODO: make it so it changes according to the enemy
-        # movement_frames = [f"game/assets/textures/entities/player_run_{i}.png" for i in range(1, 3)]
-        # self.movement_sprite = AnimationComponent(movement_frames, 0.25, True)
-        # self.sprite = SpriteComponent(self.transform, sprite)
         self.sprite = EntitySpriteComponent(self.transform, self.movement, self.stats, sprite)
-
-        #
-        # self.dead_sprite = dead_sprite
-        # self.death_visual_set = False
 
 
     def drop_resources(self) -> list[ResourceDrop]:
@@ -55,19 +47,6 @@ class Enemy:
         if self.stats.is_dead:
             return
 
-        # if self.stats.is_dead:
-        #     if not self.death_visual_set:
-        #         self.sprite.set_image(self.dead_sprite)
-        #         self.death_visual_set = True
-        #
-        #     self.combat_physics.update(dt)
-        #     return
-        #
-        # if self.movement.destination != Vector2(0,0):
-        #     self.movement_sprite.update(dt)
-
-        # self.combat_physics.update(dt)
-
         if self.combat_physics.is_being_knocked_back():
             return
 
@@ -77,10 +56,6 @@ class Enemy:
             self.combat.update(self.target, dt)
 
     def draw(self, screen, camera: Camera):
-        # if self.movement.destination != Vector2(0,0):
-        #     self.sprite.set_image(self.movement_sprite.get_current_path())
-        # else:
-        #     self.sprite.set_image("game/assets/textures/entities/player.png")
         self.sprite.draw(screen, camera)
 
     def draw_ui(self, screen, camera: Camera):
