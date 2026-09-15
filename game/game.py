@@ -1,10 +1,6 @@
-import random
-
 import pygame
 from pygame import Vector2
 
-from game.components.ui.button import Button
-from game.components.ui.text import TextComponent
 from game.overlays.game_state_screen import DeathScreen, PauseScreen
 from game.overlays.main_menu import MainMenu
 from game.overlays.overlay import MainOverlay

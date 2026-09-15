@@ -11,7 +11,11 @@ class StatsComponent:
         self.max_hp = Value(hp)
         self.current_hp = Value(hp)
 
+        self.coins = Value(coins)
         self.xp = Value(xp)
+        self.total_xp = Value(0)
+        self.total_upgrades = Value(0)
+        self.enemies_killed = Value(0)
 
         self.max_energy = Value(energy)
         self.current_energy = Value(energy)
@@ -21,23 +25,15 @@ class StatsComponent:
         self.current_speed = Value(speed)
 
         self.damage = Value(damage)
-
         self.defense = Value(defense)
-
         self.knockback = Value(knockback)
-
-        self.coins = Value(coins)
-
-        self.total_xp = Value(0)
-
-        self.total_upgrades = Value(0)
-
-        self.enemies_killed = Value(0)
 
         self.day_summary = None
 
         self.is_dead = False
         self.death_timer = 40
+
+        self.effects = []
 
         self.death_sound = SoundComponent("game/assets/sounds/death.wav")
         self.damage_sound = SoundComponent("game/assets/sounds/hurt.wav")
@@ -126,10 +122,10 @@ class StatsComponent:
         if self.is_dead and self.death_timer > 0:
             self.death_timer -= 1
 
+        for effect in self.effects[:]:
+            effect.update()
+
+            if not effect.active:
+                self.effects.remove(effect)
+
         self.restore_energy(dt)
-
-
-class LevelingComponent:
-    def __init__(self, xp, level, coefficient=1.5):
-        self.total_xp = Value(xp)
-        self.level = Value(level)
