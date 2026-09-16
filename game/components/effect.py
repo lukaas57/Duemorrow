@@ -1,3 +1,6 @@
+from game.components.sprite import SpriteComponent
+
+
 class EffectComponent:
 
     # shield, regen, poison, weakness, slow, swiftness,
@@ -15,3 +18,5 @@ class EffectComponent:
     def update(self, dt):
         if self.timer > 0:
             self.timer -= dt
+
+        print(self.timer)

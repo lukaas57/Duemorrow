@@ -1,3 +1,4 @@
+from game.components.effect import EffectComponent
 from game.components.sound import SoundComponent
 
 
@@ -37,6 +38,14 @@ class StatsComponent:
 
         self.death_sound = SoundComponent("game/assets/sounds/death.wav")
         self.damage_sound = SoundComponent("game/assets/sounds/hurt.wav")
+
+    def add_effect(self, duration=1, type="shield"):
+        for effect in self.effects:
+            if effect.effect == type:
+                effect.timer = duration
+                return
+
+        self.effects.append(EffectComponent(duration, type))
 
     def set_day_summary(self, day_summary):
         self.day_summary = day_summary
@@ -109,6 +118,10 @@ class StatsComponent:
         if self.is_dead:
             return
 
+        for effect in self.effects:
+            if effect.effect == "shield":
+                return
+
         dmg = max(attacker.stats.damage.value - self.defense.value, 1)
         self.current_hp.value = max(0, self.current_hp.value - dmg)
 
@@ -123,7 +136,7 @@ class StatsComponent:
             self.death_timer -= 1
 
         for effect in self.effects[:]:
-            effect.update()
+            effect.update(dt)
 
             if not effect.active:
                 self.effects.remove(effect)
