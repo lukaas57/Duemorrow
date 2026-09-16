@@ -15,7 +15,7 @@ class Player:
 
     def __init__(self, x=WIDTH//2 - TILE_SIZE//2,y=HEIGHT//2 - TILE_SIZE//2):
         self.transform = TransformComponent(x,y)
-        self.stats = StatsComponent(100, 4, 10, xp=40, energy=2, defense=0)
+        self.stats = StatsComponent(100, 4, 10, xp=0, energy=2, defense=0)
 
         self.movement = MovementComponent(self)
         self.combat = CombatComponent(self)
